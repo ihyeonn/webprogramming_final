@@ -1,0 +1,54 @@
+body {
+  font-family: 'Noto Sans KR', 'Noto Serif KR', sans-serif;
+  background-color: #f6f7f4;
+  color: #1a1e1d;
+  line-height: 1.5;
+}
+
+article {
+  padding: 20px 10%;
+}
+
+h1 {
+  font-size: 32px;
+}
+h2 {
+  font-size: 24px;
+}
+h3 {
+  font-size: 18px;
+}
+
+/*링크 모양*/
+article a {
+  color: #1a1e1d;
+  text-decoration: none;
+}
+
+article a:hover {
+  font-weight: 600;
+}
+
+/*리스트 모양*/
+article ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*이미지 너비 제한*/
+article img {
+  max-width: 100%;
+}
+
+/*버튼 모양*/
+article button {
+  background-color: #f6f7f4;
+  border: 0;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+article button:hover {
+  font-weight: 600;
+}
