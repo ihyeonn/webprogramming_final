@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="team" content="14팀 NAC">
+    <title>NAC COMMUNITY</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="14_NAC_community.css">
+    <script src="14_NAC_community.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header" id="top">
+        <div class="header-inner">
+
+            <a href="#top" class="brand">
+                <span class="brand-logo">NAC<span>.</span></span>
+            </a>
+
+            <nav class="header-nav">
+                <a href="#top">별자리</a>
+                <a href="#stories">갤러리</a>
+                <a href="#community">커뮤니티</a>
+            </nav>
+
+            <a href="#community" class="login-link">로그인</a>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN BANNER -->
+    <section class="hero">
+
+        <svg class="hero-route" viewBox="0 0 1440 480" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 55 350 L 210 270 L 520 285 L 830 310 L 1160 170 L 1320 280" />
+
+            <circle cx="145" cy="305" r="18" class="route-point route-point-main" />
+            <circle cx="520" cy="285" r="13" class="route-point" />
+            <circle cx="830" cy="310" r="13" class="route-point" />
+            <circle cx="1160" cy="170" r="15" class="route-point" />
+        </svg>
+
+        <div class="hero-content">
+            <h1 class="hero-logo">NAC<span>.</span></h1>
+        </div>
+
+        <div class="hero-scroll">
+            SCROLL
+            <span>↓</span>
+        </div>
+
+    </section>
+
+
+    <main>
+
+        <!-- PAGE INTRO -->
+        <section class="page-intro" id="community">
+
+            <p class="intro-copy">
+                발아래 운무 깔고 구름길 더 올라,<br>
+                하늘과 맞닿은 곳 나만의 산수유람
+            </p>
+
+            <div class="intro-stat">
+                <span class="stat-label">NAC COMMUNITY</span>
+                <strong>4,440<span>+</span></strong>
+                <span class="stat-caption">함께하는 산행의 기록</span>
+            </div>
+
+        </section>
+
+
+        <!-- SERVICE INTRO -->
+        <section class="service-section">
+
+            <div class="service-heading">
+                <p class="section-label">OUR SERVICE</p>
+
+                <h2>
+                    자연에서 얻은 영감을 공유하며<br>
+                    함께 성장하는 공간
+                    <span>— SHARE &amp; GROW</span>
+                </h2>
+            </div>
+
+            <div class="service-description">
+
+                <div class="service-column">
+                    <h3>산을 통해 만나는 새로운 경험</h3>
+
+                    <p>
+                        산을 오르는 순간은 단순히 정상에 도착하는 과정이 아닙니다.
+                        자연 속에서 새로운 풍경을 발견하고, 자신만의 속도로
+                        걸으며 일상에서 벗어나는 시간을 경험합니다.
+                    </p>
+                </div>
+
+                <div class="service-column">
+                    <h3>함께 나누는 산행의 이야기</h3>
+
+                    <p>
+                        NAC는 산을 좋아하는 사람들이 모여 각자의 경험과 정보를
+                        공유하는 공간입니다. 서로의 산행을 응원하고 새로운
+                        사람들과 함께 걸으며 더 많은 순간을 만들어 갑니다.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BRAND BANNER -->
+        <section class="brand-band">
+            <div class="brand-band-logo">
+                NAC<span>.</span>
+                <small>NATURE AND COMMUNITY</small>
+            </div>
+        </section>
+
+
+        <!-- CATEGORY MENU -->
+        <section class="community-tools">
+
+            <div class="category-list">
+                <button class="category-btn active" data-category="전체">전체</button>
+                <button class="category-btn" data-category="산행 후기">산행 후기</button>
+                <button class="category-btn" data-category="등산 정보">등산 정보</button>
+                <button class="category-btn" data-category="질문">질문</button>
+                <button class="category-btn" data-category="자유 이야기">자유 이야기</button>
+            </div>
+
+            <div class="tool-right">
+                <input type="text" id="searchInput" placeholder="게시글 검색">
+                <button type="button" id="writeBtn" class="write-btn">글쓰기 +</button>
+            </div>
+
+        </section>
+
+
+        <!-- WRITE FORM -->
+        <form id="postForm" class="write-form hidden">
+
+            <h3>새로운 이야기 작성</h3>
+
+            <input type="text" id="postTitle" placeholder="제목을 입력하세요." required>
+
+            <select id="postCategory">
+                <option value="산행 후기">산행 후기</option>
+                <option value="등산 정보">등산 정보</option>
+                <option value="질문">질문</option>
+                <option value="자유 이야기">자유 이야기</option>
+            </select>
+
+            <textarea id="postContent" placeholder="산에서의 경험이나 이야기를 공유해 주세요." required></textarea>
+
+            <div class="form-bottom">
+                <button type="button" id="cancelWrite" class="cancel-btn">취소</button>
+                <button type="submit" class="submit-btn">등록하기</button>
+            </div>
+
+        </form>
+
+
+        <!-- COMMUNITY FEED -->
+        <section class="story-section" id="stories">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-label">CHALLENGE GALLERY</p>
+
+                    <h2>100개의 명산과 함께 우리는 올라갑니다.</h2>
+
+                    <p>
+                        다양한 산행 경험과 등산 정보를 나누고
+                        NAC 멤버들의 산행 기록을 만나보세요.
+                    </p>
+                </div>
+
+                <span class="heading-more">NAC PEOPLE</span>
+
+            </div>
+
+            <div id="postFeed" class="post-grid">
+                게시글을 불러오는 중입니다.
+            </div>
+
+        </section>
+
+
+        <!-- TOGETHER HIKING -->
+        <section class="together-section" id="hiking">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-label">TOGETHER HIKING</p>
+
+                    <h2>같이 산행해요</h2>
+
+                    <p>
+                        혼자 가기 망설여졌던 산, 새로운 지기와 함께 올라가요.
+                    </p>
+                </div>
+
+                <button type="button" id="myApplicationBtn" class="my-application-btn">
+                    내 지기 신청 내역 +
+                </button>
+
+            </div>
+
+            <div id="hikingList" class="hiking-grid">
+                산행 정보를 불러오는 중입니다.
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- APPLICATION DRAWER -->
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+
+    <aside id="applicationDrawer" class="application-drawer" aria-hidden="true">
+
+        <div class="drawer-heading">
+
+            <div>
+                <p class="section-label">MY ACTIVITY</p>
+                <h2>내 지기 신청</h2>
+            </div>
+
+            <button type="button" id="closeDrawer" class="close-btn">×</button>
+
+        </div>
+
+        <p class="drawer-description">
+            내가 신청한 산행을 확인할 수 있어요.
+        </p>
+
+        <div id="applicationList" class="application-list"></div>
+
+    </aside>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="footer">
+
+        <div class="footer-inner">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <h2>NAC<span>.</span></h2>
+
+                    <strong>NATURE AND COMMUNITY</strong>
+
+                    <p>
+                        자연에서 얻은 영감을 공유하며<br>
+                        함께 성장하는 공간.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <div>
+                        <a href="#top">HOME</a>
+                        <a href="#stories">GALLERY</a>
+                        <a href="#community">COMMUNITY</a>
+                    </div>
+
+                    <div>
+                        <a href="#stories">산행 이야기</a>
+                        <a href="#hiking">지기 모집</a>
+                        <a href="#footer">CONTACT</a>
+                    </div>
+
+                </div>
+
+
+                <a href="#top" class="top-button">↑</a>
+
+            </div>
+
+
+            <div class="footer-bottom">
+                <p>개인정보처리방침　　이용약관</p>
+                <p>Copyright © 2026 NAC COMMUNITY. ALL RIGHTS RESERVED.</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
