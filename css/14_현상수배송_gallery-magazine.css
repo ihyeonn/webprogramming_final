@@ -206,3 +206,57 @@ article button:hover {
   padding: 12px 40px;
   border: 1px solid #111618;
 }
+
+/*메거진 카테고리 버튼 (==갤러리 필터)*/
+#magazine-filters {
+  display: flex;
+  margin-bottom: 16px;
+}
+#magasize-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/*카드 하나*/
+#magasize-list li {
+  width: 30%;
+  flex-grow: 1;
+  padding: 0 8px 24px;
+  box-sizing: border-box;
+}
+
+/*사진*/
+#magasize-list figure {
+  margin: 0;
+}
+
+#magasize-list img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background-color: #e7eae5;
+}
+
+/*카드 글자*/
+#magasize-list .category {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #1a1e1d;
+}
+
+#magasize-list h3 {
+  /*한 줄 넘치면 밑에 줄로 가게*/
+  margin: 4px 0 6px;
+}
+
+#magasize-list p {
+  margin: 0;
+  color: #1a1e1d;
+}
+
+#magasize {
+  margin-bottom: 56px;
+}
