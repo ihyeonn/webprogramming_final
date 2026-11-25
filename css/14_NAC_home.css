@@ -1,0 +1,120 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* 1440px 데스크톱 시안 기준. 반응형 및 장면 전환은 다음 단계입니다. */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 720px;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #344438;
+}
+
+.hero-background,
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-background {
+  background-image: url("../images/14_banner_midnight.jpg");
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.hero-overlay {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.32));
+  z-index: 1;
+}
+
+.hero-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  z-index: 2;
+}
+
+.hero-logo h1 {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 160px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -9.6px;
+  color: #000;
+}
+
+.hero-logo img {
+  width: 28px;
+  height: 28px;
+}
+
+.ridge-navigation {
+  position: absolute;
+  width: 1312px;
+  height: 340px;
+  right: 64px;
+  bottom: 110px;
+  z-index: 3;
+}
+
+.ridge {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  pointer-events: none;
+}
+
+.point {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: default;
+}
+
+.point img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.point:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.point1 {
+  left: 58.4px;
+  top: 210.29px;
+}
+
+.point2 {
+  left: 413.73px;
+  top: 76.57px;
+}
+
+.point3 {
+  left: 769.07px;
+  top: 164px;
+}
+
+.point4 {
+  left: 1124.4px;
+  top: -16px;
+}

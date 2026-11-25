@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NAC | Home</title>
+    <link href="https://fonts.googleapis.com" />
+    <link href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/14_NAC_home.css" />
+  </head>
+
+  <body>
+    <main>
+      <section class="hero" aria-labelledby="hero-title" data-scene="midnight">
+        <!-- 배경 → 그라데이션 → 로고 → 능선 순서로 겹침. -->
+
+        <!-- 로고 -->
+        <div class="hero-background" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-logo">
+          <h1 id="hero-title" aria-label="NAC, Noonsong Alpine Club">NAC</h1>
+          <img
+            src="./images/14_banner_redpoint.svg"
+            width="28"
+            height="28"
+            alt=""
+          />
+        </div>
+
+        <div
+          class="ridge-navigation"
+          role="group"
+          aria-label="배너 장면 (정적 미리보기)"
+        >
+          <img
+            class="ridge"
+            src="./images/14_banner_dashedline.svg"
+            width="1314"
+            height="291"
+            alt=""
+          />
+          <button
+            type="button"
+            class="point point1 active"
+            data-scene="midnight"
+            aria-label="Midnight"
+            aria-current="true"
+            aria-disabled="true"
+          >
+            <img
+              src="./images/14_banner_point_filled.svg"
+              width="80"
+              height="80"
+              alt=""
+            />
+          </button>
+          <button
+            type="button"
+            class="point point2"
+            data-scene="morning"
+            aria-label="Morning"
+            aria-disabled="true"
+          >
+            <img
+              src="./images/14_banner_point_unfilled.svg"
+              width="80"
+              height="80"
+              alt=""
+            />
+          </button>
+          <button
+            type="button"
+            class="point point3"
+            data-scene="midnight"
+            aria-label="Midnight"
+            aria-disabled="true"
+          >
+            <img
+              src="./images/14_banner_point_unfilled.svg"
+              width="80"
+              height="80"
+              alt=""
+            />
+          </button>
+          <button
+            type="button"
+            class="point point4"
+            data-scene="night"
+            aria-label="Night"
+            aria-disabled="true"
+          >
+            <img
+              src="./images/14_banner_point_unfilled.svg"
+              width="80"
+              height="80"
+              alt=""
+            />
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
