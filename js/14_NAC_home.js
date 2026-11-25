@@ -109,3 +109,33 @@ function startLogoAnimation() {
 }
 
 window.addEventListener("load", startLogoAnimation);
+
+// 배경 전환 및 로고 등장과 독립적으로 아이콘만 움직입니다.
+const scrollIcon = document.querySelector(".scroll-icon");
+
+let scrollOffset = 0;
+let scrollDirection = 1;
+
+function animateScroll() {
+  if (!scrollIcon) {
+    return;
+  }
+
+  scrollOffset = scrollOffset + scrollDirection * 0.25;
+
+  if (scrollOffset >= 8) {
+    scrollOffset = 8;
+    scrollDirection = -1;
+  }
+
+  if (scrollOffset <= 0) {
+    scrollOffset = 0;
+    scrollDirection = 1;
+  }
+
+  scrollIcon.style.top = scrollOffset + "px";
+
+  setTimeout(animateScroll, 25);
+}
+
+window.addEventListener("load", animateScroll);

@@ -143,4 +143,43 @@ body {
   background-color: rgba(255, 255, 255, 0.3);
 }
 
+.scroll-guide {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: #fff;
+  text-decoration: none;
+  z-index: 5;
+}
+
+.scroll-guide:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 10px;
+}
+
+.scroll-icon {
+  position: relative;
+  top: 0;
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.intro {
+  min-height: 100vh;
+  padding: 80px 24px;
+}
+
+.intro h2 {
+  margin: 0;
+}
+
 

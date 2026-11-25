@@ -11,9 +11,15 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./css/14_NAC_home.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/14_NAC_header.css" />
   </head>
 
   <body>
+    <div id="header"></div>
     <main>
       <section class="hero" aria-labelledby="hero-title" data-scene="midnight">
         <!-- 배경 → 그라데이션 → 로고 → 능선 순서로 겹침. -->
@@ -99,8 +105,23 @@
             />
           </button>
         </div>
+        <a class="scroll-guide" href="#intro">
+          <span>SCROLL</span>
+          <img
+            class="scroll-icon"
+            src="./images/14_banner_scroll.svg"
+            width="24"
+            height="24"
+            alt="아래로 이동"
+          />
+        </a>
+      </section>
+      <section id="intro" class="intro" aria-labelledby="intro-title">
+        <h2 id="intro-title">산수유람</h2>
+        <!-- 산수유람 콘텐츠를 이곳에 추가합니다. -->
       </section>
     </main>
     <script src="./js/14_NAC_home.js"></script>
+    <script src="./js/14_NAC_header.js"></script>
   </body>
 </html>
