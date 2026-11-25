@@ -31,11 +31,7 @@
           />
         </div>
 
-        <div
-          class="ridge-navigation"
-          role="group"
-          aria-label="배너 장면 (정적 미리보기)"
-        >
+        <div class="ridge-navigation" role="group" aria-label="배너 장면 선택">
           <img
             class="ridge"
             src="./images/14_banner_dashedline.svg"
@@ -48,8 +44,7 @@
             class="point point1 active"
             data-scene="midnight"
             aria-label="Midnight"
-            aria-current="true"
-            aria-disabled="true"
+            aria-pressed="true"
           >
             <img
               src="./images/14_banner_point_filled.svg"
@@ -63,7 +58,7 @@
             class="point point2"
             data-scene="morning"
             aria-label="Morning"
-            aria-disabled="true"
+            aria-pressed="false"
           >
             <img
               src="./images/14_banner_point_unfilled.svg"
@@ -75,9 +70,9 @@
           <button
             type="button"
             class="point point3"
-            data-scene="midnight"
-            aria-label="Midnight"
-            aria-disabled="true"
+            data-scene="afternoon"
+            aria-label="Afternoon"
+            aria-pressed="false"
           >
             <img
               src="./images/14_banner_point_unfilled.svg"
@@ -91,7 +86,7 @@
             class="point point4"
             data-scene="night"
             aria-label="Night"
-            aria-disabled="true"
+            aria-pressed="false"
           >
             <img
               src="./images/14_banner_point_unfilled.svg"
@@ -103,5 +98,6 @@
         </div>
       </section>
     </main>
+    <script src="./js/14_NAC_home.js"></script>
   </body>
 </html>

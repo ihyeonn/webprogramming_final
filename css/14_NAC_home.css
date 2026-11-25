@@ -6,7 +6,6 @@ body {
   margin: 0;
 }
 
-/* 1440px 데스크톱 시안 기준. 반응형 및 장면 전환은 다음 단계입니다. */
 .hero {
   position: relative;
   width: 100%;
@@ -24,7 +23,6 @@ body {
 }
 
 .hero-background {
-  background-image: url("../images/14_banner_midnight.jpg");
   background-size: cover;
   background-position: center;
   z-index: 0;
@@ -48,7 +46,7 @@ body {
 
 .hero-logo h1 {
   margin: 0;
-  font-family: "Inter", sans-serif;
+  font-family: "Noto Sans KR";
   font-size: 160px;
   font-weight: 900;
   line-height: 1;
@@ -85,7 +83,8 @@ body {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  cursor: default;
+  cursor: pointer;
+  transition: transform 0.3s;
 }
 
 .point img {
@@ -118,3 +117,12 @@ body {
   left: 1124.4px;
   top: -16px;
 }
+.point:hover {
+  transform: scale(1.15);
+}
+
+.point:active {
+  transform: scale(0.95);
+}
+
+
