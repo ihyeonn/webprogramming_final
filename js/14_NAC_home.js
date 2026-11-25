@@ -1,18 +1,12 @@
-const scenes = [
-  "./images/14_banner_midnight.jpg",
-  "./images/14_banner_morning.jpg",
-  "./images/14_banner_afternoon.jpg",
-  "./images/14_banner_night.jpg"
-];
-
-// 배너 위 활성 / 비활성 점
 const activePointImage = "./images/14_banner_point_filled.svg";
 const inactivePointImage = "./images/14_banner_point_unfilled.svg";
-let currentScene = 0;
 
 const hero = document.querySelector(".hero");
-const background = document.querySelector(".hero-background");
+const backgrounds = document.querySelectorAll(".hero-background");
 const points = document.querySelectorAll(".point");
+
+let currentScene = 0;
+let isAnimating = false;
 
 function updateNavigation(index) {
   for (let i = 0; i < points.length; i++) {
@@ -31,18 +25,87 @@ function updateNavigation(index) {
 }
 
 function changeScene(index) {
-  currentScene = index;
-  background.style.backgroundImage = `url("${scenes[currentScene]}")`;
-  hero.setAttribute("data-scene", points[currentScene].dataset.scene);
-  updateNavigation(currentScene);
+  // 전환 중 입력과 현재 장면의 재선택은 무시합니다.
+  if (isAnimating || currentScene === index) {
+    return;
+  }
+
+  isAnimating = true;
+
+  let oldBackground = backgrounds[currentScene];
+  let newBackground = backgrounds[index];
+
+  oldBackground.style.zIndex = 0;
+  newBackground.style.zIndex = 1;
+  newBackground.style.opacity = 0;
+
+  let opacity = 0;
+
+  // 스톱워치 실습처럼 setTimeout으로 자기 자신을 다시 호출합니다.
+  function fade() {
+    opacity = opacity + 0.05;
+
+    if (opacity >= 1) {
+      newBackground.style.opacity = 1;
+      oldBackground.style.opacity = 0;
+
+      currentScene = index;
+      isAnimating = false;
+    } else {
+      // 기존 배경은 그대로 두어 전환 도중 빈 화면이 보이지 않게 합니다.
+      newBackground.style.opacity = opacity;
+      setTimeout(fade, 30);
+    }
+  }
+
+  hero.setAttribute("data-scene", points[index].dataset.scene);
+  updateNavigation(index);
+  setTimeout(fade, 30);
 }
 
-// click으로 작동 eventlisnter 사용함.
 for (let i = 0; i < points.length; i++) {
+  points[i].addEventListener("mouseover", function () {
+    changeScene(i);
+  });
+
+  // 모바일 터치와 키보드 버튼 실행도 지원합니다.
   points[i].addEventListener("click", function () {
     changeScene(i);
   });
 }
 
-// 최초 화면: 점 순서대로.
-changeScene(1);
+// changeScene(0)은 같은 장면이므로 초기 포인트는 직접 설정합니다.
+updateNavigation(0);
+
+// Animate the whole logo once when the page finishes loading.
+const logo = document.querySelector(".hero-logo");
+
+let logoOpacity = 0;
+let logoTop = 56;
+
+function animateLogo() {
+  logoOpacity = logoOpacity + 0.025;
+  logoTop = logoTop - 0.15;
+
+  if (logoOpacity >= 1) {
+    logo.style.opacity = 1;
+    logo.style.top = "50%";
+  } else {
+    logo.style.opacity = logoOpacity;
+    logo.style.top = logoTop + "%";
+
+    setTimeout(animateLogo, 25);
+  }
+}
+
+function startLogoAnimation() {
+  logo.style.opacity = 0;
+  logo.style.top = "56%";
+
+  logoOpacity = 0;
+  logoTop = 56;
+
+  setTimeout(animateLogo, 25);
+}
+
+window.addEventListener("load", startLogoAnimation);
