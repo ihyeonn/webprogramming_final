@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="14_NAC_challenge.css">
 </head>
 <body class="cp-body" data-cp-view="map">
-  <!-- 팀 공통 헤더 자리 (통합 시 교체). 링크는 팀원 파일명과 맞추세요 -->
+  <!-- 팀 공통 헤더 자리 (통합 시 교체) -->
   <header class="cp-site-header">
-    <a href="14_NAC_index.html" class="cp-logo">TEAM BAC</a>
+    <a href="14_NAC_index.html" class="cp-logo">NAC</a>
     <nav aria-label="주 메뉴">
       <a href="14_NAC_index.html">홈</a><a href="14_NAC_challenge.html" aria-current="page">챌린지</a>
       <a href="14_NAC_magazine.html">매거진</a><a href="14_NAC_mate.html">지기 신청</a>
@@ -74,7 +74,7 @@
         <button type="button" role="tab" disabled>트레일런</button>
       </div>
       <div class="cp-gps-body">
-        <p class="cp-help" id="cpGpsHelp" hidden>내 위치에서 인증 반경(명산100 200m, 오늘도런 100m · 시연용 값) 안에 있는 인증지만 "GPS 발도장"이 활성화됩니다. 기록은 이 브라우저(localStorage)에만 저장됩니다.</p>
+        <p class="cp-help" id="cpGpsHelp" hidden>내 위치에서 인증 반경(명산100 200m, 오늘도런 100m) 안에 있는 인증지만 "GPS 발도장"이 활성화됩니다. <!-- 기록은 이 로컬에만 저장됩니다.--> </p> 
         <div class="cp-gps-bar">
           <button type="button" id="cpLocate" class="cp-btn cp-btn-primary">내 위치 찾기</button>
           <span id="cpLocStatus" class="cp-status" role="status"></span>
@@ -95,9 +95,10 @@
   </div>
 
   <div id="cpToast" class="cp-toast" role="status" aria-live="polite"></div>
+  <!-- 팀 공통 푸터 자리 (통합 시 교체) -->
   <footer class="cp-site-footer">© 2026 웹프로그래밍 팀프로젝트 · BAC(블랙야크알파인클럽) 벤치마킹 학습용</footer>
 
-  <!-- YOUR_JS_APP_KEY 를 (내꺼) 카카오 디벨로퍼스 JavaScript 키로 교체함 -->
+  <!-- YOUR_JS_APP_KEY 를 (내꺼) 카카오 디벨로퍼스 JavaScript 키로 교체함 ==> 카카오지도 api 가져옴 -->
   <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=98e3712d8adb7f214dbd7c45e0b54dcd&libraries=services,clusterer&autoload=false"></script>
   <script src="14_NAC_challenge.js"></script>
 </body>
