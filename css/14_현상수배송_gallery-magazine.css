@@ -10,13 +10,33 @@ article {
 }
 
 h1 {
-  font-size: 32px;
+  font-size: 42px;
 }
 h2 {
-  font-size: 24px;
+  font-size: 26px;
 }
 h3 {
   font-size: 18px;
+}
+
+/*중앙 정렬*/
+#top h1,
+#gallery h2,
+#magazine h2 {
+  text-align: center;
+}
+
+#anchor-tabs,
+#gallery-filters,
+#magazine-filters {
+  justify-content: center;
+}
+
+#anchor-tabs li,
+#gallery-filters li,
+#magazine-filters li {
+  margin: 0 4px;
+  padding: 0 20px;
 }
 
 /*링크 모양*/
@@ -63,10 +83,6 @@ article button:hover {
   margin-bottom: 28px;
 }
 
-#anchor-tabs li {
-  margin-right: 8px;
-}
-
 /* 히어로 : 대표 기사, 인기 인증샷 촤라락*/
 #hero {
   display: flex;
@@ -97,6 +113,11 @@ article button:hover {
   padding: 20px 24px;
   background-color: #111618;
   color: #eff2ee;
+  opacity: 0;
+}
+
+#hero-main:hover figcaption {
+  opacity: 1;
 }
 
 #hero-main figcaption h2 {
