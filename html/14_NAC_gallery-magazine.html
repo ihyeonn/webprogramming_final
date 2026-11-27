@@ -88,14 +88,15 @@
         <h2>인증 갤러리</h2>
 
         <ul id="gallery-filters">
-          <li><button type="button">최신</button></li>
-          <li><button type="button">인기</button></li>
-          <li><button type="button">산 이름</button></li>
-          <li><button type="button">프로그램</button></li>
+          <li>
+            <button type="button" class="on" data-filter="all">전체</button>
+          </li>
+          <li><button type="button" data-filter="new">최신</button></li>
+          <li><button type="button" data-filter="popular">인기</button></li>
         </ul>
 
         <ul id="gallery-list">
-          <li class="big">
+          <li class="big" data-category="popular">
             <a href="#">
               <figure>
                 <img
@@ -112,7 +113,7 @@
             </a>
           </li>
 
-          <li>
+          <li data-category="popular">
             <a href="#">
               <figure>
                 <img
@@ -129,7 +130,7 @@
             </a>
           </li>
 
-          <li>
+          <li data-category="new">
             <a href="#">
               <figure>
                 <img
@@ -146,7 +147,7 @@
             </a>
           </li>
 
-          <li>
+          <li data-category="new">
             <a href="#">
               <figure>
                 <img
@@ -163,7 +164,7 @@
             </a>
           </li>
 
-          <li>
+          <li data-category="normal">
             <a href="#">
               <figure>
                 <img
@@ -180,7 +181,7 @@
             </a>
           </li>
 
-          <li class="big">
+          <li class="big" data-category="new">
             <a href="#">
               <figure>
                 <img
@@ -197,7 +198,7 @@
             </a>
           </li>
 
-          <li>
+          <li data-category="popular">
             <a href="#">
               <figure>
                 <img
@@ -214,7 +215,7 @@
             </a>
           </li>
 
-          <li>
+          <li data-category="normal">
             <a href="#">
               <figure>
                 <img
@@ -242,15 +243,21 @@
         <h2>매거진</h2>
 
         <ul id="magazine-filters">
-          <li><button type="button">전체</button></li>
-          <li><button type="button">프로그램 가이드</button></li>
-          <li><button type="button">NAC NEWS</button></li>
-          <li><button type="button">NEW GEAR</button></li>
-          <li><button type="button">NAC PEOPLE</button></li>
+          <li>
+            <button type="button" class="on" data-filter="all">전체</button>
+          </li>
+          <li>
+            <button type="button" data-filter="program">프로그램 가이드</button>
+          </li>
+          <li><button type="button" data-filter="news">NAC NEWS</button></li>
+          <li><button type="button" data-filter="gear">NEW GEAR</button></li>
+          <li>
+            <button type="button" data-filter="people">NAC PEOPLE</button>
+          </li>
         </ul>
 
         <ul id="magasize-list">
-          <li>
+          <li data-category="program">
             <a href="#">
               <figure>
                 <img
@@ -270,7 +277,7 @@
             </a>
           </li>
 
-          <li>
+          <li data-category="news">
             <a href="#">
               <figure>
                 <img
@@ -290,7 +297,7 @@
             </a>
           </li>
 
-          <li>
+          <li data-category="gear">
             <a href="#">
               <figure>
                 <img
@@ -310,7 +317,7 @@
             </a>
           </li>
 
-          <li>
+          <li data-category="people">
             <a href="#">
               <figure>
                 <img
@@ -330,7 +337,7 @@
             </a>
           </li>
 
-          <li>
+          <li data-category="program">
             <a href="#">
               <figure>
                 <img
@@ -350,7 +357,7 @@
             </a>
           </li>
 
-          <li>
+          <li data-category="news">
             <a href="#">
               <figure>
                 <img
@@ -379,5 +386,6 @@
         </p>
       </section>
     </article>
+    <script src="../js/14_NAC_gallery-magazine.js"></script>
   </body>
 </html>
