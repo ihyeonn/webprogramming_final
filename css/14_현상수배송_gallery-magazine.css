@@ -100,6 +100,12 @@ article img {
   max-width: 100%;
 }
 
+#hero-main img,
+#hero-side img,
+#gallery-list img,
+#magasize-list img {
+  border-radius: 2px;
+}
 /*버튼 모양*/
 article button {
   background-color: #f6f7f4;
@@ -150,6 +156,7 @@ article button:hover {
   background-color: #111618;
   color: #eff2ee;
   opacity: 0;
+  transition: opacity 0.5s ease; /*애니메이션, 천천히 뜨게*/
 }
 
 #hero-main:hover figcaption {
@@ -164,6 +171,7 @@ article button:hover {
   color: #eff2ee;
   border: 1px solid #eff2ee;
   padding: 6px 14px;
+  transition: opacity 0.5s ease; /*애니메이션, 천천히 뜨게*/
 }
 
 #hero-main figcaption a:hover {
@@ -174,7 +182,7 @@ article button:hover {
 /*인기인증샷 (오른쪽 2*2) */
 #hero-side {
   display: flex;
-  flex-direction: column;
+  flex-direction: column; /*남은 너비 꽉꽉 채워라*/
   width: 32%;
 }
 
