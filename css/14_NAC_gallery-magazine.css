@@ -12,7 +12,7 @@ body {
 article {
   max-width: 1380px;
   margin: 0 auto;
-  padding: 0 35px;
+  padding-bottom: 100px;
 }
 /*링크 모양*/
 article a {
@@ -38,22 +38,60 @@ article figure {
   margin: 0;
 }
 /*---- # 요소 틀 상세----*/
+#banner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 440px;
+  background: #777; /*나중에 이쁘게 수정하기!!!!!!!!!!*/
+}
+
 #top {
-  padding: 85px;
+  padding-top: 100px;
 }
 #top h1 {
   font-size: 37px;
   text-align: center;
   margin: 0 0 65px;
 }
+#gallery,
+#magazine {
+  margin: 0;
+  padding-top: 200px;
+}
 #gallery h2,
 #magazine h2 {
   font-size: 29px;
   text-align: center;
-  text-align: center;
+  margin: 0 0 35px;
 }
 h3 {
   font-size: 18px;
+}
+
+/*-------배너--------*/
+#banner-content {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 35px 65px;
+  color: white;
+}
+
+#banner-content p {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 1.5px; /*자간 넓게*/
+}
+
+#banner-content h1 {
+  margin: 18px 0;
+  font-size: 40px;
+  line-height: 1.4;
+}
+#banner-content span {
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
 /*-----앵커 탭, 필터-----*/
