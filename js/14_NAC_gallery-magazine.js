@@ -87,3 +87,28 @@ setupList(
   3,
   3,
 );
+
+/*--------좋아요 버튼-------*/
+const likeButtons = document.querySelectorAll('.like-btn');
+const likeCounts = document.querySelectorAll('.like-count');
+const likeHearts = document.querySelectorAll('.like-heart');
+
+for (let i = 0; i < likeButtons.length; i++) {
+  likeButtons[i].addEventListener('click', () => {
+    /*글자 250 댓글을 숫자로 바꿈*/
+    let count = parseInt(likeCounts[i].innerText);
+    /*이미 눌러져있으면 취소 및 -1*/
+    if (likeButtons[i].getAttribute('class') === 'like-btn on') {
+      likeButtons[i].setAttribute('class', 'like-btn');
+      likeHearts[i].innerText = '♡';
+      count = count - 1;
+    } else {
+      /*안눌려져있으면 추가 및 +1*/
+      likeButtons[i].setAttribute('class', 'like-btn on');
+      likeHearts[i].innerText = '❤';
+      count = count + 1;
+    }
+
+    likeCounts[i].innerText = count;
+  });
+}
