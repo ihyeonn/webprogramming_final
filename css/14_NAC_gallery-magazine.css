@@ -255,19 +255,19 @@ h3 {
 }
 
 /*더 보기 버튼*/
-#gallery-more-box {
+.more-box {
   text-align: center;
   margin-top: 35px;
 }
 
-#gallery-more {
+.more-btn {
   padding: 12px 40px;
   font-size: 12px;
   background: white;
   border: 1px solid #333;
   border-radius: 5px;
 }
-#gallery-more:hover {
+.more-btn:hover {
   background-color: #252525;
   color: white;
 }

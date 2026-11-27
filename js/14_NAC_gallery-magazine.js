@@ -1,8 +1,53 @@
-/*-----------필터---------------*/
+/*-----------필터
+buttonSelector -> 필터 버튼
+itemSelector -> 거를 li 
+moreSelector -> 더보기
+firstCount -> 처음 보이는 카드 수
+step -> 더보기 누르면 더 보이게
+---------------*/
+
 /*----선택자에 맞는 요소 모두 가져오기------*/
-function setupFilter(buttonSelector, itemSelector) {
+function setupList(
+  buttonSelector,
+  itemSelector,
+  moreSelector,
+  firstCount,
+  step,
+) {
   const buttons = document.querySelectorAll(buttonSelector);
   const items = document.querySelectorAll(itemSelector);
+  const moreButton = document.querySelector(moreSelector);
+
+  let selected = 'all'; /*지금 선택된 필터*/
+  let limit = firstCount; /*지금 보여 줄 카드 수*/
+
+  function update() {
+    let matched = 0; /*필터와 일치하는 카드 수*/
+    let shown = 0; /*실제로 보이는 카드 수*/
+
+    for (let k = 0; k < items.length; k++) {
+      const category = items[k].getAttribute('data-category');
+
+      if (selected === 'all' || selected === category) {
+        matched++;
+        if (shown < limit) {
+          items[k].style.display = 'block'; /*limit보다 적으면 보이게*/
+          shown++;
+        } else {
+          items[k].style.display = 'none'; /*limit 넘으면 안보임*/
+        }
+      } else {
+        items[k].style.display = 'none'; /*필터랑 다르면 안보임*/
+      }
+    }
+
+    /*matched>limit일때만 더보기 버튼 보임*/
+    if (matched > limit) {
+      moreButton.parentElement.style.display = 'block';
+    } else {
+      moreButton.parentElement.style.display = 'none';
+    }
+  }
 
   /*---------버튼마다 클릭 이벤트 붙이기-----------*/
   for (let i = 0; i < buttons.length; i++) {
@@ -16,19 +61,29 @@ function setupFilter(buttonSelector, itemSelector) {
       buttons[i].setAttribute('class', 'on');
 
       /*클릭한 버튼 읽기*/
-      const selected = buttons[i].getAttribute('data-filter');
-
-      for (let k = 0; k < items.length; k++) {
-        const category = items[k].getAttribute('data-category');
-
-        if (selected === 'all' || selected === category) {
-          items[k].style.display = 'block';
-        } else {
-          items[k].style.display = 'none';
-        }
-      }
+      selected = buttons[i].getAttribute('data-filter');
+      limit = firstCount;
+      update();
     });
   }
+
+  moreButton.addEventListener('click', () => {
+    limit = limit + step;
+    update();
+  });
+  update();
 }
-setupFilter('#gallery-filters button', '#gallery-list li');
-setupFilter('#magazine-filters button', '#magasize-list li');
+setupList(
+  '#gallery-filters button',
+  '#gallery-list li',
+  '#gallery .more-btn',
+  4,
+  4,
+);
+setupList(
+  '#magazine-filters button',
+  '#magasize-list li',
+  '#magazine .more-btn',
+  3,
+  3,
+);
