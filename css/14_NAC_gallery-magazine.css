@@ -318,7 +318,7 @@ h3 {
 #magasize-list img {
   display: block;
   width: 100%;
-  aspect-ratio: 1.45;
+  height: 300px;
   object-fit: cover;
   border-radius: 5px;
   background-color: #e7e9e2;
