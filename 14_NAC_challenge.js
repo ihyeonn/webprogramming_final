@@ -1,3 +1,4 @@
+// 인증지 파일, 인증 기준, 지도에서 쓰는 상태를 모아둠.
 const DATA_URL = "14_NAC_challenge.json";
 const STORAGE_KEY = "nacCertRecords";
 const PROGRAM_ID = "m100";
@@ -34,6 +35,7 @@ function getRecords() {
   return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 }
 
+// 실제 인증과 데모 기록은 따로 집계함.
 function isCurrentRecord(record) {
   return record.programId === PROGRAM_ID && Boolean(record.demo) === demoMode;
 }
@@ -42,6 +44,7 @@ function isCertified(placeId) {
   return getRecords().some(record => record.placeId === placeId && isCurrentRecord(record));
 }
 
+// 위도와 경도로 지구 표면을 따라 잰 두 지점 사이의 거리를 m로 구함.
 function getDistance(lat1, lng1, lat2, lng2) {
   const R = 6371000;
   const toRad = (deg) => deg * Math.PI / 180;
@@ -57,6 +60,7 @@ function formatDistance(meter) {
   return Math.round(meter / 100) / 10 + "km";
 }
 
+// 지도를 만들고 인증지마다 마커와 목록 항목을 붙임.
 function initMap() {
   map = new kakao.maps.Map(document.getElementById("cpMap"), {
     center: new kakao.maps.LatLng(35.9367, 126.8088),
@@ -114,6 +118,7 @@ function createItem(place) {
   paintItem(item);
 }
 
+// 이름이나 주소로 목록을 검색하고, 인증 기록으로 진행률을 표시함.
 function searchPlaces(event) {
   event.preventDefault();
   if (!map) return;
@@ -137,10 +142,11 @@ function updateProgress() {
     <span class="cp-bar"><span style="width: ${percent}%;"></span></span>`;
 }
 
+// 지도나 목록에서 인증지를 고르면 상세 팝업을 띄움.
 function makeOverlay(item) {
   const place = item.place;
   const done = isCertified(place.id);
-  let stateHtml = `<p>미인증 · 시연 기준 반경 ${CERT_RADIUS}m</p>`;
+  let stateHtml = `<p>미인증 (시연 기준 반경 ${CERT_RADIUS}m)</p>`;
   if (done) stateHtml = '<p class="cp-ov-done">인증 완료</p>';
 
   let demoHtml = "";
@@ -203,6 +209,7 @@ function paintItem(item) {
   if (openItem === item) item.overlay.setContent(makeOverlay(item));
 }
 
+// GPS로 받은 위치나 데모에서 고른 위치를 지도에 표시함.
 function setStatus(message, isError) {
   const status = document.getElementById("cpLocStatus");
   status.innerText = message;
@@ -221,6 +228,7 @@ function locate() {
     setStatus("이 브라우저에서는 위치를 확인할 수 없습니다.", true);
     return;
   }
+  // 다시 요청하거나 데모로 전환한 뒤에 도착한 이전 GPS 응답은 무시함.
   const request = ++locationRequest;
   myPos = null;
   if (myOverlay) myOverlay.setMap(null);
@@ -245,7 +253,7 @@ function locate() {
 
 function setMyPosition(pos) {
   myPos = pos;
-  let text = `위치 확인됨 · 정확도 ±${Math.round(pos.accuracy)}m`;
+  let text = `위치 확인됨 (정확도 ±${Math.round(pos.accuracy)}m)`;
   if (pos.demo) text = "[데모] " + text;
   setStatus(text, false);
   const latlng = new kakao.maps.LatLng(pos.lat, pos.lng);
@@ -258,6 +266,7 @@ function setMyPosition(pos) {
   renderNearby();
 }
 
+// 인증 창에는 고른 장소를 보여주고, 고른 곳이 없으면 가까운 곳부터 보여줌.
 function openGpsPanel(place) {
   if (!map) return;
   selectedPlace = place;
@@ -324,7 +333,9 @@ function renderNearby() {
   }
 }
 
+// 발도장을 저장하고 지도, 진행률, 인증 내역에 반영함.
 function certify(place) {
+  // 버튼을 띄운 뒤 위치가 바뀔 수 있어서 저장 직전에 한 번 더 확인함.
   if (!myPos || myPos.demo !== demoMode || isCertified(place.id)) return;
   const distance = getDistance(myPos.lat, myPos.lng, place.lat, place.lng);
   if (distance > CERT_RADIUS) return;
@@ -356,7 +367,7 @@ function renderHistory() {
   document.getElementById("cpHistory").innerHTML = records.slice(0, 10).map(record => {
     let demoText = "";
     if (record.demo) demoText = " (데모)";
-    return `<li>${record.name} · ${record.date} · ${record.distance}m${demoText}</li>`;
+    return `<li>${record.name}, ${record.date}, ${record.distance}m${demoText}</li>`;
   }).join("");
 }
 
@@ -372,6 +383,7 @@ function resetRecords() {
   showToast("인증 기록을 초기화했습니다.");
 }
 
+// 주변 인증지를 지도에 모아 보여주고, 모바일에서 지도와 목록을 전환함.
 function showNearbyOnMap() {
   if (!myPos) {
     showToast('먼저 "내 위치 찾기"를 눌러 주세요.');
@@ -407,6 +419,7 @@ function setMobileView(view) {
   if (view === "map") relayoutMap();
 }
 
+// 검색이나 버튼 클릭에 맞춰 위에서 만든 함수를 연결함.
 document.getElementById("cpSearchForm").addEventListener("submit", searchPlaces);
 
 document.getElementById("cpMobileToggle").addEventListener("click", () => {
@@ -444,6 +457,7 @@ document.addEventListener("keydown", (event) => {
 
 window.addEventListener("resize", relayoutMap);
 
+// JSON에서 인증지 데이터를 불러온 뒤 지도를 초기화함.
 fetch(DATA_URL)
   .then(function (response) {
     if (!response.ok) throw new Error("인증지 데이터를 불러오지 못했습니다.");

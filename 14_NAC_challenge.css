@@ -175,6 +175,7 @@
 .cp-body .cp-ov-close { border: 0; background-color: transparent; color: #6B716E; font-size: 12px; }
 .cp-ov-done { color: #C64932; font-weight: bold; }
 .cp-ov-demo {
+  display: block;
   width: 100%;
   margin-top: 8px;
   padding: 6px;
