@@ -7,11 +7,13 @@
     <link href="https://fonts.googleapis.com" />
     <link href="https://fonts.gstatic.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=Noto+Serif+KR:wght@200;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=Noto+Serif+KR:wght@200;400;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./css/14_NAC_home.css" />
     <link rel="stylesheet" href="./css/14_NAC_service.css" />
+    <link rel="stylesheet" href="./css/14_NAC_challenge.css" />
+    <link rel="stylesheet" href="./css/14_NAC_gallery.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap"
       rel="stylesheet"
@@ -210,27 +212,109 @@
           </div>
         </div>
       </section>
-      <!-- 팀원의 실제 배너가 완성되면 아래 영역을 교체하고 id를 유지하세요. -->
       <section
         id="challenge"
-        class="service-destination"
+        class="challenge"
         aria-labelledby="challenge-title"
       >
-        <h2 id="challenge-title">챌린지</h2>
-        <p>함께 도전할 산행 프로그램을 준비하고 있습니다.</p>
-        <a href="#our-service">서비스 소개로 돌아가기</a>
+        <div class="challenge-header">
+          <p class="challenge-label">Challenge | 챌린지</p>
+          <!-- 가이드에 제목 원문이 없어 작성한 임시 문구입니다. -->
+          <h2 id="challenge-title" class="challenge-title">
+            산과 산을 잇는, 우리의 도전
+          </h2>
+        </div>
+        <!-- 산 이름과 참여 인원은 가이드의 시안 값입니다. -->
+        <div class="challenge-content">
+          <article class="mountain-card card-1">
+            <div class="mountain-image">
+              <!-- 전용 사진 확정 전 기존 산 배경 이미지를 재사용합니다. -->
+              <img
+                src="./images/14_banner_morning.jpg"
+                alt="구름 사이로 펼쳐진 산 능선"
+                width="560"
+                height="651"
+                loading="lazy"
+              />
+            </div>
+            <div class="mountain-info">
+              <h3>금강산</h3>
+              <p>245,213명이 함께</p>
+            </div>
+          </article>
+          <div class="connection path-1" aria-hidden="true">
+            <div class="line-dashed"></div>
+            <div class="line-solid"></div>
+          </div>
+          <article class="mountain-card card-2">
+            <div class="mountain-image">
+              <!-- 전용 사진 확정 전 기존 산 배경 이미지를 재사용합니다. -->
+              <img
+                src="./images/14_banner_morning.jpg"
+                alt="구름 사이로 펼쳐진 산 능선"
+                width="560"
+                height="651"
+                loading="lazy"
+              />
+            </div>
+            <div class="mountain-info">
+              <h3>금강산</h3>
+              <p>245,213명이 함께</p>
+            </div>
+          </article>
+          <div class="connection path-2" aria-hidden="true">
+            <div class="line-dashed"></div>
+            <div class="line-solid"></div>
+          </div>
+          <article class="mountain-card card-3">
+            <div class="mountain-image">
+              <!-- 전용 사진 확정 전 기존 산 배경 이미지를 재사용합니다. -->
+              <img
+                src="./images/14_banner_morning.jpg"
+                alt="구름 사이로 펼쳐진 산 능선"
+                width="560"
+                height="651"
+                loading="lazy"
+              />
+            </div>
+            <div class="mountain-info">
+              <h3>금강산</h3>
+              <p>245,213명이 함께</p>
+            </div>
+          </article>
+        </div>
       </section>
-      <section
-        id="gallery"
-        class="service-destination"
-        aria-labelledby="gallery-title"
-      >
-        <h2 id="gallery-title">갤러리</h2>
-        <p>산행의 풍경과 기록을 나눌 공간을 준비하고 있습니다.</p>
-        <a href="#our-service">서비스 소개로 돌아가기</a>
+      <!-- Frame 4 + 5 share a single coordinate system. -->
+      <section id="gallery" class="gallery" aria-labelledby="gallery-title">
+        <div class="gallery-canvas">
+          <div class="gallery-header">
+            <h2 id="gallery-title">Gallery | 갤러리</h2>
+            <p>우리에게 보여주는<br />당신의 기록</p>
+          </div>
+          <div class="gallery-words" aria-label="SHARE TRADITIONAL KOREA">
+            <span class="gallery-word share" aria-hidden="true">SHARE</span>
+            <span class="gallery-word traditional" aria-hidden="true">TRADITIONAL</span>
+            <span class="gallery-word korea" aria-hidden="true">KOREA</span>
+          </div>
+          <a class="gallery-photo gallery-photo-hanok" href="./images/14_gallery_hanok.jpg" aria-label="한옥 사진 확대 보기" aria-haspopup="dialog">
+            <img src="./images/14_gallery_hanok.jpg" alt="한국 전통 한옥 건축" width="196" height="196" loading="lazy" />
+          </a>
+          <a class="gallery-photo gallery-photo-jar" href="./images/14_gallery_jar.jpg" aria-label="달항아리 사진 확대 보기" aria-haspopup="dialog">
+            <img src="./images/14_gallery_jar.jpg" alt="한국 전통 도자기 달항아리" width="196" height="196" loading="lazy" />
+          </a>
+        </div>
       </section>
+      <dialog class="gallery-dialog" aria-labelledby="gallery-caption">
+        <button class="gallery-close" type="button" autofocus aria-label="확대 사진 닫기">닫기 ×</button>
+        <figure>
+          <img class="gallery-expanded" alt="" />
+          <figcaption id="gallery-caption"></figcaption>
+        </figure>
+      </dialog>
     </main>
     <script src="./js/14_NAC_home.js"></script>
     <script src="./js/14_NAC_header.js"></script>
+    <script src="./js/14_NAC_challenge.js"></script>
+    <script src="./js/14_NAC_gallery.js"></script>
   </body>
 </html>
