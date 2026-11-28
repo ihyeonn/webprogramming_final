@@ -1,515 +1,460 @@
-/* =========================================================
-   챌린지 프로그램 페이지 스크립트
-   - 인증지 데이터: JSON 파일을 fetch로 불러옴
-   - 인증 기록: localStorage에 저장
-   ========================================================= */
+const DATA_URL = "14_NAC_challenge.json";
+const STORAGE_KEY = "nacCertRecords";
+const PROGRAM_ID = "m100";
+const CERT_RADIUS = 200; // 시연용 반경(m)
 
-// JSON 파일명을 바꾸면 여기도 같이 수정
-const CP_DATA_URL = '14_NAC_challenge.json';
+let places = [];
+let items = [];
+let itemById = {};
+let map, zoneCircle, myOverlay;
+let openItem = null;
+let myPos = null;
+let demoMode = false;
+let mobileView = "map";
+let selectedPlace = null;
+let locationRequest = 0;
 
-// JSON을 불러온 뒤 채워지는 데이터
-let CP_PROGRAMS = {};
-let CP_PLACES = [];
-
-/* ---------- 공용 함수 ---------- */
-function cpEsc(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function showToast(message) {
+  const toast = document.getElementById("cpToast");
+  toast.innerText = message;
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 2500);
 }
 
-function cpToast(msg) {
-  const t = document.getElementById('cpToast');
-  t.textContent = msg;
-  t.classList.add('is-show');
-  clearTimeout(cpToast.timer);
-  cpToast.timer = setTimeout(() => t.classList.remove('is-show'), 2600);
+function getSpotText(place) {
+  if (place.alt > 0) return `${place.spot} | ${place.alt}m`;
+  return place.spot;
 }
 
-/* ---------- 1. 인증 기록 저장 (localStorage) ---------- */
-const CPStore = (() => {
-  const KEY = 'cp.certRecords.v1';
-  const read = () => {
-    try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; }
-    catch (e) { return []; }
-  };
-  const write = (list) => {
-    try { localStorage.setItem(KEY, JSON.stringify(list)); return true; }
-    catch (e) { cpToast('브라우저 저장소에 기록하지 못했습니다.'); return false; }
-  };
-  return {
-    getAll: read,
-    has: (placeId) => read().some((r) => r.placeId === placeId),
-    count: (programId) => read().filter((r) => r.programId === programId).length,
-    add(rec) {
-      const list = read();
-      if (list.some((r) => r.placeId === rec.placeId)) return false; // 인증지당 1회
-      list.push(rec);
-      return write(list);
-    },
-    clear: () => localStorage.removeItem(KEY)
-  };
-})();
+function isMobile() {
+  return window.innerWidth <= 768;
+}
 
-/* ---------- 2. 위치 확인 · 거리 계산 ---------- */
-const CPGeo = (() => {
-  const R = 6371000; // 지구 반지름(m)
-  const rad = (d) => (d * Math.PI) / 180;
-  function distance(lat1, lng1, lat2, lng2) { // Haversine 공식
-    const dLat = rad(lat2 - lat1), dLng = rad(lng2 - lng1);
-    const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
-    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  }
-  const formatDist = (m) => (m < 1000 ? `${Math.round(m)}m` : `${(m / 1000).toFixed(m < 10000 ? 1 : 0)}km`);
-  const ERR = {
-    1: '위치 권한이 거부되었습니다. 주소창 왼쪽 사이트 설정에서 위치를 "허용"으로 바꿔 주세요.',
-    2: '현재 위치를 확인할 수 없습니다. GPS·네트워크 상태를 확인해 주세요.',
-    3: '위치 확인 시간이 초과되었습니다. 다시 시도해 주세요.'
-  };
-  function locate() {
-    return new Promise((resolve, reject) => {
-      if (!('geolocation' in navigator)) return reject({ code: 0, message: '이 브라우저는 위치 정보를 지원하지 않습니다.' });
-      if (!window.isSecureContext) return reject({ code: 0, message: 'HTTPS 또는 localhost에서만 위치 정보를 사용할 수 있습니다.' });
-      navigator.geolocation.getCurrentPosition(
-        (p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude, accuracy: p.coords.accuracy, demo: false }),
-        (e) => reject({ code: e.code, message: ERR[e.code] || e.message }),
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-      );
-    });
-  }
-  async function permissionState() {
-    try {
-      if (!navigator.permissions) return 'unknown';
-      return (await navigator.permissions.query({ name: 'geolocation' })).state; // granted | denied | prompt
-    } catch (e) { return 'unknown'; }
-  }
-  return { distance, formatDist, locate, permissionState };
-})();
+function getRecords() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+}
 
-/* ---------- 3. GPS 인증 패널 ---------- */
-const CPGps = (() => {
-  const $ = (s) => document.querySelector(s);
-  let pos = null, demo = false, lastFocus = null;
+function isCurrentRecord(record) {
+  return record.programId === PROGRAM_ID && Boolean(record.demo) === demoMode;
+}
 
-  function open() {
-    lastFocus = document.activeElement;
-    $('#cpGps').hidden = false;
-    document.body.classList.add('cp-no-scroll');
-    $('#cpLocate').focus();
-    renderNearby(); renderHistory(); checkPermission();
-  }
-  function close() {
-    $('#cpGps').hidden = true;
-    document.body.classList.remove('cp-no-scroll');
-    if (lastFocus) lastFocus.focus();
-  }
-  function setStatus(msg, isError = false) {
-    const s = $('#cpLocStatus');
-    s.textContent = msg;
-    s.classList.toggle('is-error', isError);
-  }
-  async function checkPermission() {
-    const st = await CPGeo.permissionState();
-    $('#cpNotice').textContent = st === 'denied'
-      ? 'ⓘ 위치 권한이 차단되어 있습니다. 사이트 설정에서 위치를 허용하거나, 지도 좌상단 데모 모드로 시연하세요.'
-      : st === 'granted' ? 'ⓘ 위치 권한이 허용되어 있습니다.' : 'ⓘ GPS 정보 활용을 위해 위치 정보 접근을 허용해 주세요.';
-  }
-  async function locate() {
-    if (demo) {
-      cpToast('데모 모드: 지도를 클릭하거나 오버레이의 "여기로 가상 이동"으로 위치를 정하세요.');
-      if (pos) renderNearby();
-      return;
-    }
-    setStatus('위치 확인 중…');
-    try { setPosition(await CPGeo.locate()); }
-    catch (e) { setStatus(e.message, true); checkPermission(); }
-  }
-  function setPosition(p) {
-    pos = p;
-    const acc = Math.round(p.accuracy);
-    setStatus(`${p.demo ? '[데모] ' : ''}위치 확인됨 · 정확도 ±${acc}m${acc > 100 ? ' (정확도가 낮아 판정이 부정확할 수 있음)' : ''}`);
-    CPMap.setMyLocation(p, !p.demo);
-    renderNearby();
-    if (p.demo) cpToast('가상 위치가 설정되었습니다.');
-  }
-  function nearby(limit = 10) {
-    const f = CPMap.getFilter();
-    return CP_PLACES
-      .filter((pl) => f === 'all' || CP_PROGRAMS[pl.programId].type === f)
-      .map((pl) => ({ pl, d: CPGeo.distance(pos.lat, pos.lng, pl.lat, pl.lng) }))
-      .sort((a, b) => a.d - b.d)
-      .slice(0, limit);
-  }
-  function renderNearby() {
-    const ul = $('#cpNear');
-    if (!pos) { ul.innerHTML = '<li class="cp-near-empty">"내 위치 찾기"를 눌러 주변 인증지를 불러오세요.</li>'; return; }
-    ul.innerHTML = '';
-    nearby().forEach(({ pl, d }) => {
-      const prog = CP_PROGRAMS[pl.programId];
-      const done = CPStore.has(pl.id), inRange = d <= prog.radius;
-      const li = document.createElement('li');
-      li.className = 'cp-near-card';
-      li.innerHTML = `
-        <div class="cp-near-top"><span class="cp-chip" style="--chip:${prog.color}">${prog.name}</span>
-          <span class="cp-near-dist">내 위치에서 ${CPGeo.formatDist(d)}</span></div>
-        <strong class="cp-near-name">[${cpEsc(pl.name)}] ${cpEsc(pl.spot)}</strong>
-        <button type="button" class="cp-stamp" ${done || !inRange ? 'disabled' : ''}>${done ? '✔ 인증 완료' : 'GPS 발도장'}</button>
-        <small class="cp-near-hint">${done ? '이미 인증한 인증지입니다.' : inRange ? '인증 반경 안에 있습니다.' : `인증 반경 ${prog.radius}m 밖입니다.`}</small>`;
-      li.querySelector('.cp-stamp').addEventListener('click', () => certify(pl));
-      ul.appendChild(li);
-    });
-  }
-  function certify(pl) {
-    if (!pos) return;
-    const prog = CP_PROGRAMS[pl.programId];
-    const d = CPGeo.distance(pos.lat, pos.lng, pl.lat, pl.lng); // 버튼을 누른 시점에 다시 검증
-    if (d > prog.radius) { cpToast(`인증 반경(${prog.radius}m) 밖입니다. 현재 ${CPGeo.formatDist(d)}`); renderNearby(); return; }
-    const ok = CPStore.add({
-      placeId: pl.id, name: pl.name, programId: pl.programId, programName: prog.name,
-      certifiedAt: new Date().toISOString(), lat: +pos.lat.toFixed(6), lng: +pos.lng.toFixed(6),
-      distance: Math.round(d), accuracy: Math.round(pos.accuracy), demo: !!pos.demo
-    });
-    cpToast(ok ? `🎉 ${pl.name} GPS 발도장 완료!` : '이미 인증한 인증지입니다.');
-    CPMap.refreshCert(pl.id);
-    renderNearby(); renderHistory();
-  }
-  function renderHistory() {
-    const list = CPStore.getAll().slice().reverse();
-    $('#cpHistCount').textContent = `(${list.length})`;
-    $('#cpHistory').innerHTML = list.length
-      ? list.slice(0, 10).map((r) => `<li>[${cpEsc(r.programName)}] ${cpEsc(r.name)} · ${new Date(r.certifiedAt).toLocaleString('ko-KR')} · ${r.distance}m${r.demo ? ' (데모)' : ''}</li>`).join('')
-      : '<li>아직 인증 기록이 없습니다.</li>';
-  }
-  function reset() {
-    if (!confirm('모든 인증 기록을 삭제할까요?')) return;
-    CPStore.clear();
-    CPMap.refreshAll();
-    renderNearby(); renderHistory();
-    cpToast('인증 기록을 초기화했습니다.');
-  }
-  function showOnMap() {
-    if (!pos) { cpToast('먼저 "내 위치 찾기"를 눌러 주세요.'); return; }
-    close();
-    CPMap.showNearby(pos, nearby(5).map((x) => x.pl.id));
-  }
-  function bind() {
-    $('#cpOpenGps').addEventListener('click', open);
-    $('#cpGpsClose').addEventListener('click', close);
-    $('#cpLocate').addEventListener('click', locate);
-    $('#cpReset').addEventListener('click', reset);
-    $('#cpBanner').addEventListener('click', showOnMap);
-    $('#cpGpsHelpBtn').addEventListener('click', (e) => {
-      const h = $('#cpGpsHelp'); h.hidden = !h.hidden;
-      e.currentTarget.setAttribute('aria-expanded', String(!h.hidden));
-    });
-    $('#cpGps').addEventListener('click', (e) => { if (e.target.id === 'cpGps') close(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#cpGps').hidden) close(); });
-    $('#cpDemo').addEventListener('change', (e) => {
-      demo = e.target.checked;
-      document.body.classList.toggle('cp-demo-on', demo);
-      CPMap.refreshOpen();
-      cpToast(demo ? '데모 모드 ON: 지도를 클릭하면 그 지점이 내 위치가 됩니다.' : '데모 모드 OFF: 실제 GPS를 사용합니다.');
-    });
-  }
-  bind();
-  return { setPosition, renderNearby, getPosition: () => pos, isDemo: () => demo };
-})();
+function isCertified(placeId) {
+  return getRecords().some(record => record.placeId === placeId && isCurrentRecord(record));
+}
 
-/* ---------- 4. 카카오맵 · 마커 · 목록 ---------- */
-const CPMap = (() => {
-  const CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
-  const BASIC = { 'ㄲ': 'ㄱ', 'ㄸ': 'ㄷ', 'ㅃ': 'ㅂ', 'ㅆ': 'ㅅ', 'ㅉ': 'ㅈ' };
-  const INDEX = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ','#'];
-  const TITLES = { all: '전체 프로그램 (등산 + 러닝)', hike: '명산100', run: '오늘도런' };
-  const DONE_COLOR = '#1F9D55';
-  const $ = (s) => document.querySelector(s);
-  const items = [], lines = [];
-  let map = null, clusterer, myOverlay, accCircle, zoneCircle, openItem = null, filter = 'all', ignoreZoomUntil = 0;
+function getDistance(lat1, lng1, lat2, lng2) {
+  const R = 6371000;
+  const toRad = (deg) => deg * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a = Math.pow(Math.sin(dLat / 2), 2)
+          + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.pow(Math.sin(dLng / 2), 2);
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
 
-  const getCho = (str) => {
-    const c = str.charCodeAt(0) - 0xac00;
-    if (c < 0 || c > 11171) return '#'; // 숫자로 시작하는 러닝 인증지
-    const ch = CHO[Math.floor(c / 588)];
-    return BASIC[ch] || ch;
-  };
-  const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
-  const visibleItems = () => items.filter((i) => filter === 'all' || i.prog.type === filter);
-  const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
+function formatDistance(meter) {
+  if (meter < 1000) return Math.round(meter) + "m";
+  return Math.round(meter / 100) / 10 + "km";
+}
 
-  function markerImage(p) {
-    const done = CPStore.has(p.id);
-    const color = done ? DONE_COLOR : CP_PROGRAMS[p.programId].color;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="25" height="30" viewBox="0 0 25 30">
-      <path d="M12.5 0C5.6 0 0 5.5 0 12.3 0 21.5 12.5 30 12.5 30S25 21.5 25 12.3C25 5.5 19.4 0 12.5 0z" fill="${color}"/>
-      <circle cx="12.5" cy="12" r="${done ? 6 : 4.5}" fill="#fff"/>
-      ${done ? `<path d="M9.5 12l2 2 4-4" stroke="${color}" stroke-width="2" fill="none"/>` : ''}</svg>`;
-    return new kakao.maps.MarkerImage('data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg),
-      new kakao.maps.Size(25, 30), { offset: new kakao.maps.Point(12, 30) });
-  }
+function initMap() {
+  map = new kakao.maps.Map(document.getElementById("cpMap"), {
+    center: new kakao.maps.LatLng(35.9367, 126.8088),
+    level: 13
+  });
+  map.addControl(new kakao.maps.MapTypeControl(), kakao.maps.ControlPosition.TOPRIGHT);
+  map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+  const clusterer = new kakao.maps.MarkerClusterer({ map: map, averageCenter: true, minLevel: 10 });
+  zoneCircle = new kakao.maps.Circle({
+    center: map.getCenter(), radius: CERT_RADIUS, strokeWeight: 2, strokeColor: "#2D635C",
+    strokeOpacity: 0.9, strokeStyle: "dash", fillColor: "#2D635C", fillOpacity: 0.12
+  });
 
-  function init() {
-    map = new kakao.maps.Map($('#cpMap'), { center: new kakao.maps.LatLng(35.9367, 126.8088), level: 13 });
-    map.addControl(new kakao.maps.MapTypeControl(), kakao.maps.ControlPosition.TOPRIGHT);
-    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
-    clusterer = new kakao.maps.MarkerClusterer({ map, averageCenter: true, minLevel: 10 });
-    CP_PLACES.forEach(createItem);
-    createLines();
-    kakao.maps.event.addListener(map, 'zoom_changed', () => { if (Date.now() > ignoreZoomUntil) closeOverlay(); });
-    kakao.maps.event.addListener(map, 'click', (e) => {
-      if (CPGps.isDemo()) CPGps.setPosition({ lat: e.latLng.getLat(), lng: e.latLng.getLng(), accuracy: 5, demo: true });
-    });
-    bindUI();
-    applyFilter('all');
-    window.addEventListener('resize', debounce(() => relayoutKeepCenter(), 200));
-  }
+  for (const place of places) createItem(place);
+  clusterer.addMarkers(items.map(item => item.marker));
 
-  function createItem(p) {
-    const prog = CP_PROGRAMS[p.programId];
-    const pos = new kakao.maps.LatLng(p.lat, p.lng);
-    const marker = new kakao.maps.Marker({ position: pos, image: markerImage(p), title: p.name });
-    const overlay = new kakao.maps.CustomOverlay({ position: pos, yAnchor: 1.35, zIndex: 3, clickable: true });
-    const li = document.createElement('li');
-    li.className = 'cp-card' + (CPStore.has(p.id) ? ' is-done' : '');
-    li.dataset.cho = getCho(p.name);
-    li.innerHTML = `<button type="button" class="cp-card-btn">
+  kakao.maps.event.addListener(map, "click", (mouseEvent) => {
+    if (demoMode) setMyPosition({ lat: mouseEvent.latLng.getLat(), lng: mouseEvent.latLng.getLng(), accuracy: 5, demo: true });
+  });
+
+  const bounds = new kakao.maps.LatLngBounds();
+  for (const item of items) bounds.extend(item.position);
+  if (items.length) map.setBounds(bounds);
+  updateProgress();
+}
+
+function getMarkerImage(place) {
+  const src = isCertified(place.id) ? "14_marker_done.svg" : "14_marker_hike.svg";
+  return new kakao.maps.MarkerImage(src, new kakao.maps.Size(25, 30), { offset: new kakao.maps.Point(12, 30) });
+}
+
+function createItem(place) {
+  const position = new kakao.maps.LatLng(place.lat, place.lng);
+  const marker = new kakao.maps.Marker({ position: position, image: getMarkerImage(place), title: place.name });
+  const overlay = new kakao.maps.CustomOverlay({ position: position, yAnchor: 1.3, zIndex: 3, clickable: true });
+
+  const li = document.createElement("li");
+  li.innerHTML = `
+    <button type="button" class="cp-card-btn">
       <span class="cp-card-text">
-        <span class="cp-chip" style="--chip:${prog.color}">${prog.name}</span>
-        <strong class="cp-card-name">${cpEsc(p.name)}</strong>
-        <span class="cp-card-meta">${cpEsc(p.spot)}${p.alt ? ' | ' + p.alt + 'm' : ''}</span>
-        <span class="cp-card-addr">${cpEsc(p.addr)}</span>
+        <strong class="cp-card-name">${place.name}</strong>
+        <span class="cp-card-meta">${getSpotText(place)}</span>
+        <span class="cp-card-addr">${place.addr}</span>
         <span class="cp-badge">인증 완료</span>
       </span>
-      <span class="cp-thumb" aria-hidden="true"${p.image ? ` style="background-image:url('${encodeURI(p.image)}')"` : ''}>${p.image ? '' : (prog.type === 'hike' ? '⛰️' : '🏃')}</span>
     </button>`;
-    const item = { p, prog, pos, marker, overlay, li };
-    kakao.maps.event.addListener(marker, 'click', () => { openOverlay(item); showZone(item); scrollToItem(item); });
-    li.querySelector('.cp-card-btn').addEventListener('click', () => focusPlace(p.id));
-    items.push(item);
-    $('#cpCards').appendChild(li);
-  }
 
-  function createLines() { // 러닝 코스: 같은 코스 번호(앞 2자리)끼리 순서대로 연결
-    const groups = {};
-    items.filter((i) => i.prog.line).forEach((i) => {
-      const key = i.p.programId + ':' + i.p.name.slice(0, 2);
-      (groups[key] = groups[key] || []).push(i);
-    });
-    Object.values(groups).forEach((g) => {
-      g.sort((a, b) => a.p.name.localeCompare(b.p.name));
-      lines.push({ type: g[0].prog.type, line: new kakao.maps.Polyline({
-        path: g.map((i) => i.pos), strokeWeight: 5, strokeColor: g[0].prog.color, strokeOpacity: 0.7, strokeStyle: 'solid' }) });
-    });
-  }
+  const item = { place: place, position: position, marker: marker, overlay: overlay, li: li };
+  kakao.maps.event.addListener(marker, "click", () => openOverlay(item));
+  li.querySelector(".cp-card-btn").addEventListener("click", () => focusPlace(item));
 
-  function applyFilter(f) {
-    filter = f;
-    closeOverlay();
-    const vis = visibleItems();
-    clusterer.clear();
-    clusterer.addMarkers(vis.map((i) => i.marker));
-    lines.forEach((l) => l.line.setMap(f === 'all' || f === l.type ? map : null));
-    items.forEach((i) => { i.li.hidden = !vis.includes(i); });
-    $('#cpTitle').textContent = TITLES[f];
-    $('#cpIntro').innerHTML = Object.values(CP_PROGRAMS)
-      .filter((pr) => f === 'all' || pr.type === f).map((pr) => cpEsc(pr.intro)).join('<br><br>');
-    document.querySelectorAll('.cp-tab').forEach((t) => {
-      const on = t.dataset.filter === f;
-      t.classList.toggle('is-active', on);
-      t.setAttribute('aria-selected', String(on));
-    });
-    buildIndex(vis);
-    fitBounds(vis.map((i) => i.pos));
-    updateProgress();
-    if (CPGps.getPosition()) CPGps.renderNearby();
-  }
+  items.push(item);
+  itemById[place.id] = item;
+  document.getElementById("cpCards").appendChild(li);
+  paintItem(item);
+}
 
-  function fitBounds(list) {
-    if (!list.length) return;
-    const b = new kakao.maps.LatLngBounds();
-    list.forEach((ll) => b.extend(ll));
-    ignoreZoomUntil = Date.now() + 600;
-    map.setBounds(b);
+function searchPlaces(event) {
+  event.preventDefault();
+  if (!map) return;
+  const keyword = document.getElementById("cpSearch").value.trim();
+  let count = 0;
+  for (const item of items) {
+    const matches = item.place.name.includes(keyword) || item.place.addr.includes(keyword);
+    item.li.hidden = !matches;
+    if (matches) count++;
   }
+  document.getElementById("cpSearchStatus").textContent = count ? "" : "검색 결과가 없습니다.";
+}
 
-  function buildIndex(vis) {
-    const has = new Set(vis.map((i) => i.li.dataset.cho));
-    const wrap = $('#cpIndex');
-    wrap.innerHTML = '';
-    ['소개', ...INDEX].forEach((ch) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'cp-index-btn';
-      b.textContent = ch === '#' ? '러닝' : ch;
-      b.disabled = ch !== '소개' && !has.has(ch);
-      b.addEventListener('click', () => {
-        const hit = vis.find((i) => i.li.dataset.cho === ch);
-        const target = ch === '소개' ? $('#cpIntro') : hit && hit.li;
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-      wrap.appendChild(b);
+function updateProgress() {
+  const label = demoMode ? "시연 진행률" : "인증 진행률";
+  const records = getRecords().filter(isCurrentRecord);
+  const count = places.filter(place => records.some(record => record.placeId === place.id)).length;
+  const percent = places.length ? Math.round(count / places.length * 100) : 0;
+  document.getElementById("cpProgress").innerHTML = `
+    ${label} ${count}/${places.length}
+    <span class="cp-bar"><span style="width: ${percent}%;"></span></span>`;
+}
+
+function makeOverlay(item) {
+  const place = item.place;
+  const done = isCertified(place.id);
+  let stateHtml = `<p>미인증 · 시연 기준 반경 ${CERT_RADIUS}m</p>`;
+  if (done) stateHtml = '<p class="cp-ov-done">인증 완료</p>';
+
+  let demoHtml = "";
+  if (demoMode) demoHtml = '<button type="button" class="cp-ov-demo">여기로 가상 이동 (데모)</button>';
+
+  const box = document.createElement("div");
+  box.setAttribute("class", "cp-ov");
+  box.innerHTML = `
+    <div class="cp-ov-head">
+      <strong>${place.name}</strong>
+      <button type="button" class="cp-ov-close">닫기</button>
+    </div>
+    <p>${getSpotText(place)}</p>
+    <p class="cp-ov-sub">${place.addr}</p>
+    ${stateHtml}
+    <button type="button" class="cp-btn cp-btn-primary cp-ov-cert">${done ? "인증 보기" : "이 장소 인증하기"}</button>
+    ${demoHtml}`;
+
+  box.querySelector(".cp-ov-close").addEventListener("click", closeOverlay);
+  box.querySelector(".cp-ov-cert").addEventListener("click", () => openGpsPanel(place));
+  if (demoMode) {
+    box.querySelector(".cp-ov-demo").addEventListener("click", () => {
+      setMyPosition({ lat: place.lat, lng: place.lng, accuracy: 5, demo: true });
     });
   }
+  return box;
+}
 
-  function findByName(q) {
-    const vis = visibleItems();
-    return vis.find((i) => i.p.name.startsWith(q)) || vis.find((i) => i.p.name.includes(q));
-  }
+function openOverlay(item) {
+  closeOverlay();
+  openItem = item;
+  paintItem(item);
+  item.overlay.setMap(map);
+  zoneCircle.setPosition(item.position);
+  zoneCircle.setMap(map);
+}
 
-  function overlayEl(item) {
-    const { p, prog } = item;
-    const done = CPStore.has(p.id);
-    const el = document.createElement('div');
-    el.className = 'cp-ov';
-    el.innerHTML = `
-      <div class="cp-ov-head"><span class="cp-chip" style="--chip:${prog.color}">${prog.name}</span>
-        <strong>${cpEsc(p.name)}</strong><button type="button" class="cp-ov-close" aria-label="닫기">×</button></div>
-      <p>${cpEsc(p.spot)}${p.alt ? ' | ' + p.alt + 'm' : ''}</p>
-      <p class="cp-ov-sub">${cpEsc(p.addr)} | ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</p>
-      <p class="cp-ov-state${done ? ' is-done' : ''}">${done ? '✔ 인증 완료' : `미인증 · 반경 ${prog.radius}m 안에서 GPS 발도장`}</p>
-      ${CPGps.isDemo() ? '<button type="button" class="cp-ov-demo">📍 여기로 가상 이동 (데모)</button>' : ''}`;
-    el.querySelector('.cp-ov-close').addEventListener('click', closeOverlay);
-    const demoBtn = el.querySelector('.cp-ov-demo');
-    if (demoBtn) demoBtn.addEventListener('click', () => CPGps.setPosition({ lat: p.lat, lng: p.lng, accuracy: 5, demo: true }));
-    return el;
-  }
-
-  function openOverlay(item) {
-    closeOverlay();
-    item.overlay.setContent(overlayEl(item));
-    item.overlay.setMap(map);
-    openItem = item;
-    items.forEach((i) => i.li.classList.toggle('is-selected', i === item));
-  }
-  function closeOverlay() {
-    if (openItem) { openItem.overlay.setMap(null); openItem = null; }
-  }
-  function scrollToItem(item) {
-    if (!item.li.hidden) item.li.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  function showZone(item) { // 선택한 인증지의 인증 반경 원
-    if (!zoneCircle) {
-      zoneCircle = new kakao.maps.Circle({ center: item.pos, radius: item.prog.radius, strokeWeight: 2,
-        strokeColor: '#6C3CE1', strokeOpacity: 0.9, strokeStyle: 'dash', fillColor: '#6C3CE1', fillOpacity: 0.12 });
-    }
-    zoneCircle.setPosition(item.pos);
-    zoneCircle.setRadius(item.prog.radius);
-    zoneCircle.setMap(map);
-  }
-
-  function focusPlace(id) {
-    const item = items.find((i) => i.p.id === id);
-    if (!item || !map) return;
-    if (!visibleItems().includes(item)) applyFilter('all');
-    if (isMobile() && document.body.dataset.cpView === 'list') setMobileView('map');
-    ignoreZoomUntil = Date.now() + 600;
-    if (map.getLevel() > 6) map.setLevel(6);
-    map.panTo(item.pos);
-    openOverlay(item);
-    showZone(item);
-    scrollToItem(item);
-  }
-
-  function setMyLocation(pos, pan = true) {
-    if (!map) return;
-    const ll = new kakao.maps.LatLng(pos.lat, pos.lng);
-    if (!myOverlay) {
-      myOverlay = new kakao.maps.CustomOverlay({ position: ll, content: '<div class="cp-me" title="내 위치"></div>', zIndex: 5 });
-      accCircle = new kakao.maps.Circle({ center: ll, radius: 10, strokeWeight: 1, strokeColor: '#2F6BFF',
-        strokeOpacity: 0.6, fillColor: '#2F6BFF', fillOpacity: 0.12 });
-      myOverlay.setMap(map);
-      accCircle.setMap(map);
-    }
-    myOverlay.setPosition(ll);
-    accCircle.setPosition(ll);
-    accCircle.setRadius(Math.max(pos.accuracy || 10, 5)); // 정확도 원
-    if (pan) map.panTo(ll);
-  }
-
-  function showNearby(pos, ids) {
-    if (!map) return;
-    if (isMobile()) setMobileView('map');
-    const list = ids.map((id) => items.find((i) => i.p.id === id)).filter(Boolean);
-    const b = new kakao.maps.LatLngBounds();
-    b.extend(new kakao.maps.LatLng(pos.lat, pos.lng));
-    list.forEach((i) => b.extend(i.pos));
-    ignoreZoomUntil = Date.now() + 600;
-    map.setBounds(b, 60, 60, 60, 60);
-    if (list[0]) { openOverlay(list[0]); showZone(list[0]); }
-  }
-
-  function paint(item) {
-    const done = CPStore.has(item.p.id);
-    item.marker.setImage(markerImage(item.p));
-    item.li.classList.toggle('is-done', done);
-    if (openItem === item) item.overlay.setContent(overlayEl(item));
-  }
-  function refreshCert(id) {
-    const it = items.find((i) => i.p.id === id);
-    if (it) paint(it);
-    updateProgress();
-  }
-  function refreshAll() { items.forEach(paint); updateProgress(); }
-  function refreshOpen() { if (openItem) openItem.overlay.setContent(overlayEl(openItem)); }
-
-  function updateProgress() {
-    $('#cpProgress').innerHTML = Object.values(CP_PROGRAMS).map((pr) => {
-      const total = CP_PLACES.filter((p) => p.programId === pr.id).length;
-      const n = CPStore.count(pr.id);
-      return `<span class="cp-prog"><span class="cp-chip" style="--chip:${pr.color}">${pr.name}</span>${n}/${total}
-        <span class="cp-bar" role="progressbar" aria-label="${pr.name} 진행률" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${n}">
-        <i style="width:${Math.round((n / total) * 100)}%"></i></span></span>`;
-    }).join('');
-  }
-
-  function relayoutKeepCenter() {
-    if (!map) return;
-    const c = map.getCenter();
-    map.relayout(); // 컨테이너 크기 변경 후 필수
-    map.setCenter(c);
-  }
-  function setMobileView(view) {
-    document.body.dataset.cpView = view;
-    $('#cpMobileToggle').textContent = view === 'list' ? '지도 보기' : '목록 보기';
-    if (view === 'map') relayoutKeepCenter();
-  }
-
-  function bindUI() {
-    document.querySelectorAll('.cp-tab').forEach((t) => t.addEventListener('click', () => applyFilter(t.dataset.filter)));
-    $('#cpSearchForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const q = $('#cpSearch').value.trim();
-      if (!q) return;
-      const hit = findByName(q);
-      if (hit) focusPlace(hit.p.id); else cpToast(`'${q}' 인증지를 찾을 수 없습니다.`);
-    });
-    $('#cpSearch').addEventListener('input', debounce((e) => { // 입력 중 접두어로 목록 스크롤
-      const q = e.target.value.trim();
-      const hit = q && findByName(q);
-      if (hit) { items.forEach((i) => i.li.classList.toggle('is-selected', i === hit)); scrollToItem(hit); }
-    }, 250));
-    $('#cpMobileToggle').addEventListener('click', () => setMobileView(document.body.dataset.cpView === 'list' ? 'map' : 'list'));
-  }
-
-  return { init, focusPlace, setMyLocation, showNearby, refreshCert, refreshAll, refreshOpen, getFilter: () => filter };
-})();
-
-/* ---------- 5. 시작: JSON을 불러온 뒤 지도 만들기 ---------- */
-async function cpBoot() {
-  const mapEl = document.getElementById('cpMap');
-  try {
-    const res = await fetch(CP_DATA_URL);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    CP_PROGRAMS = data.programs;
-    CP_PLACES = data.places;
-  } catch (err) {
-    console.error(err);
-    mapEl.innerHTML = '<p class="cp-map-error">인증지 데이터(JSON)를 불러오지 못했습니다.<br>파일을 더블클릭(file://)하지 말고 Live Server(http://localhost)로 열어 주세요.</p>';
-    return;
-  }
-  if (window.kakao && kakao.maps) {
-    kakao.maps.load(CPMap.init); // autoload=false 패턴
-  } else {
-    mapEl.innerHTML = '<p class="cp-map-error">카카오맵 SDK를 불러오지 못했습니다.<br>① appkey(JavaScript 키) ② 플랫폼 Web 도메인 등록 ③ http://localhost로 실행 ④ 카카오맵 사용 설정 여부를 확인하세요.</p>';
+function closeOverlay() {
+  if (openItem) {
+    const oldItem = openItem;
+    openItem.overlay.setMap(null);
+    openItem = null;
+    paintItem(oldItem);
+    zoneCircle.setMap(null);
   }
 }
-cpBoot();
+
+function focusPlace(item) {
+  if (isMobile() && mobileView === "list") setMobileView("map");
+  if (map.getLevel() > 6) map.setLevel(6);
+  map.panTo(item.position);
+  openOverlay(item);
+}
+
+function paintItem(item) {
+  item.li.className = "cp-card";
+  item.li.classList.toggle("is-done", isCertified(item.place.id));
+  item.li.classList.toggle("is-selected", openItem === item);
+  item.marker.setImage(getMarkerImage(item.place));
+  if (openItem === item) item.overlay.setContent(makeOverlay(item));
+}
+
+function setStatus(message, isError) {
+  const status = document.getElementById("cpLocStatus");
+  status.innerText = message;
+  if (isError) status.style.color = "#C64932";
+  else status.style.color = "#6B716E";
+}
+
+function locate() {
+  if (demoMode) {
+    closeGpsPanel();
+    if (isMobile()) setMobileView("map");
+    showToast("지도에서 가상 위치를 선택하세요.");
+    return;
+  }
+  if (!navigator.geolocation) {
+    setStatus("이 브라우저에서는 위치를 확인할 수 없습니다.", true);
+    return;
+  }
+  const request = ++locationRequest;
+  myPos = null;
+  if (myOverlay) myOverlay.setMap(null);
+  renderNearby();
+  setStatus("위치 확인 중…", false);
+  navigator.geolocation.getCurrentPosition(
+    function (position) {
+      if (request !== locationRequest) return;
+      setMyPosition({
+        lat: position.coords.latitude,
+        lng: position.coords.longitude,
+        accuracy: position.coords.accuracy,
+        demo: false
+      });
+    },
+    function () {
+      if (request === locationRequest) setStatus("위치 권한을 확인한 뒤 다시 시도하세요.", true);
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+  );
+}
+
+function setMyPosition(pos) {
+  myPos = pos;
+  let text = `위치 확인됨 · 정확도 ±${Math.round(pos.accuracy)}m`;
+  if (pos.demo) text = "[데모] " + text;
+  setStatus(text, false);
+  const latlng = new kakao.maps.LatLng(pos.lat, pos.lng);
+  if (!myOverlay) {
+    myOverlay = new kakao.maps.CustomOverlay({ map: map, position: latlng, content: '<div class="cp-me"></div>', zIndex: 5 });
+  }
+  myOverlay.setPosition(latlng);
+  myOverlay.setMap(map);
+  if (!pos.demo) map.panTo(latlng);
+  renderNearby();
+}
+
+function openGpsPanel(place) {
+  if (!map) return;
+  selectedPlace = place;
+  document.getElementById("cpGps").style.display = "flex";
+  renderNearby();
+  renderHistory();
+}
+
+function closeGpsPanel() {
+  document.getElementById("cpGps").style.display = "none";
+}
+
+function getNearby(limit) {
+  const list = [];
+  for (const place of places) {
+    list.push({ place: place, distance: getDistance(myPos.lat, myPos.lng, place.lat, place.lng) });
+  }
+  list.sort(function (a, b) { return a.distance - b.distance; });
+  return list.slice(0, limit);
+}
+
+function renderNearby() {
+  const nearList = document.getElementById("cpNear");
+  document.getElementById("cpNearTitle").textContent = selectedPlace ? "선택한 인증지" : "주변 인증지";
+  if (!myPos && !selectedPlace) {
+    nearList.innerHTML = '<li class="cp-near-empty">위치를 선택하면 가까운 인증지를 볼 수 있습니다.</li>';
+    return;
+  }
+  nearList.innerHTML = "";
+
+  let nearby = [];
+  if (selectedPlace) {
+    const distance = myPos ? getDistance(myPos.lat, myPos.lng, selectedPlace.lat, selectedPlace.lng) : null;
+    nearby.push({ place: selectedPlace, distance: distance });
+  } else {
+    nearby = getNearby(10);
+  }
+  for (const near of nearby) {
+    const place = near.place;
+    const done = isCertified(place.id);
+    const inRange = near.distance !== null && near.distance <= CERT_RADIUS;
+
+    let buttonText = "GPS 발도장";
+    let hint = `인증 반경 ${CERT_RADIUS}m 밖입니다.`;
+    if (near.distance === null) hint = demoMode ? "가상 위치를 먼저 선택하세요." : "내 위치를 먼저 확인하세요.";
+    if (inRange) hint = "인증 반경 안에 있습니다.";
+    if (done) {
+      buttonText = "인증 완료";
+      hint = "이미 인증한 인증지입니다.";
+    }
+
+    const li = document.createElement("li");
+    li.setAttribute("class", "cp-near-card");
+    li.innerHTML = `
+      <span class="cp-near-dist">${near.distance === null ? "거리 확인 전" : "내 위치에서 " + formatDistance(near.distance)}</span>
+      <strong class="cp-near-name">[${place.name}] ${place.spot}</strong>
+      <button type="button" class="cp-stamp">${buttonText}</button>
+      <small class="cp-near-hint">${hint}</small>`;
+
+    const stampButton = li.querySelector(".cp-stamp");
+    stampButton.disabled = done || !inRange;
+    stampButton.addEventListener("click", () => certify(place));
+    nearList.appendChild(li);
+  }
+}
+
+function certify(place) {
+  if (!myPos || myPos.demo !== demoMode || isCertified(place.id)) return;
+  const distance = getDistance(myPos.lat, myPos.lng, place.lat, place.lng);
+  if (distance > CERT_RADIUS) return;
+  try {
+    const records = getRecords();
+    records.push({
+      placeId: place.id,
+      name: place.name,
+      programId: PROGRAM_ID,
+      date: new Date().toLocaleString("ko-KR"),
+      distance: Math.round(distance),
+      demo: demoMode
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  } catch {
+    setStatus("인증 기록을 저장하지 못했습니다. 다시 시도하세요.", true);
+    return;
+  }
+  showToast(`${place.name} GPS 발도장 완료`);
+  paintItem(itemById[place.id]);
+  updateProgress();
+  renderNearby();
+  renderHistory();
+}
+
+function renderHistory() {
+  const records = getRecords().filter(isCurrentRecord).reverse();
+  document.getElementById("cpHistCount").innerText = `(${records.length})`;
+  document.getElementById("cpHistory").innerHTML = records.slice(0, 10).map(record => {
+    let demoText = "";
+    if (record.demo) demoText = " (데모)";
+    return `<li>${record.name} · ${record.date} · ${record.distance}m${demoText}</li>`;
+  }).join("");
+}
+
+function resetRecords() {
+  const label = demoMode ? "시연" : "GPS";
+  if (!confirm(label + " 인증 기록을 삭제할까요?")) return;
+  const remaining = getRecords().filter(record => !isCurrentRecord(record));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(remaining));
+  for (const item of items) paintItem(item);
+  updateProgress();
+  renderNearby();
+  renderHistory();
+  showToast("인증 기록을 초기화했습니다.");
+}
+
+function showNearbyOnMap() {
+  if (!myPos) {
+    showToast('먼저 "내 위치 찾기"를 눌러 주세요.');
+    return;
+  }
+  closeGpsPanel();
+  if (isMobile()) setMobileView("map");
+
+  const nearList = getNearby(5);
+  if (!nearList.length) return;
+  const bounds = new kakao.maps.LatLngBounds();
+  bounds.extend(new kakao.maps.LatLng(myPos.lat, myPos.lng));
+  for (const near of nearList) bounds.extend(itemById[near.place.id].position);
+  map.setBounds(bounds, 60, 60, 60, 60);
+
+  const nearest = itemById[nearList[0].place.id];
+  openOverlay(nearest);
+}
+
+function relayoutMap() {
+  if (!map) return;
+  const center = map.getCenter();
+  map.relayout();
+  map.setCenter(center);
+}
+
+function setMobileView(view) {
+  mobileView = view;
+  document.body.setAttribute("class", "cp-body cp-view-" + view);
+  const toggleButton = document.getElementById("cpMobileToggle");
+  if (view === "list") toggleButton.innerText = "지도 보기";
+  else toggleButton.innerText = "인증지 검색";
+  if (view === "map") relayoutMap();
+}
+
+document.getElementById("cpSearchForm").addEventListener("submit", searchPlaces);
+
+document.getElementById("cpMobileToggle").addEventListener("click", () => {
+  if (mobileView === "list") setMobileView("map");
+  else setMobileView("list");
+});
+
+document.getElementById("cpOpenGps").addEventListener("click", () => openGpsPanel(null));
+document.getElementById("cpGpsClose").addEventListener("click", closeGpsPanel);
+document.getElementById("cpLocate").addEventListener("click", locate);
+document.getElementById("cpReset").addEventListener("click", resetRecords);
+document.getElementById("cpBanner").addEventListener("click", showNearbyOnMap);
+
+document.getElementById("cpGpsHelpBtn").addEventListener("click", () => {
+  const help = document.getElementById("cpGpsHelp");
+  if (help.style.display === "none") help.style.display = "block";
+  else help.style.display = "none";
+});
+
+document.getElementById("cpDemo").addEventListener("change", () => {
+  demoMode = document.getElementById("cpDemo").checked;
+  document.getElementById("cpLocate").textContent = demoMode ? "가상 위치 선택" : "내 위치 찾기";
+  locationRequest++;
+  myPos = null;
+  if (myOverlay) myOverlay.setMap(null);
+  for (const item of items) paintItem(item);
+  if (map) updateProgress();
+  setStatus(demoMode ? "지도에서 가상 위치를 선택하세요." : "", false);
+  renderNearby();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeGpsPanel();
+});
+
+window.addEventListener("resize", relayoutMap);
+
+fetch(DATA_URL)
+  .then(function (response) {
+    if (!response.ok) throw new Error("인증지 데이터를 불러오지 못했습니다.");
+    return response.json();
+  })
+  .then(data => {
+    places = data;
+    kakao.maps.load(initMap);
+  })
+  .catch(function () {
+    const message = "지도 또는 인증지를 불러오지 못했습니다. 페이지를 새로고침해 주세요.";
+    document.getElementById("cpMap").innerHTML = '<p class="cp-map-error">' + message + '</p>';
+    document.getElementById("cpSearchStatus").textContent = message;
+  });

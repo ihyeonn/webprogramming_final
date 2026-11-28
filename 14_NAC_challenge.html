@@ -3,102 +3,84 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- 팀원 정보 (과제 필수): 팀번호·팀명·이름·담당을 실제 정보로 바꾸세요 -->
   <meta name="author" content="14팀 NAC | 김민주(메인 홈), 이유민(챌린지 프로그램), 정서원(매거진+인증 갤러리), 김서현(지기 신청+커뮤니티)">
-  <meta name="description" content="BAC(블랙야크알파인클럽) PC 사이트의 챌린지 프로그램 페이지 벤치마킹 - 등산+러닝 인증지 지도와 GPS 발도장 인증">
-  <title>챌린지 프로그램 | BAC 벤치마킹</title>
+  <meta name="description" content="명산100 등산 인증지를 지도에서 찾고 GPS 발도장을 남기는 NAC 챌린지">
+  <title>NAC | 명산100 챌린지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="14_NAC_challenge.css">
 </head>
-<body class="cp-body" data-cp-view="map">
-  <!-- 팀 공통 헤더 자리 (통합 시 교체) -->
+<body class="cp-body cp-view-map">
   <header class="cp-site-header">
     <a href="14_NAC_index.html" class="cp-logo">NAC</a>
-    <nav aria-label="주 메뉴">
-      <a href="14_NAC_index.html">홈</a><a href="14_NAC_challenge.html" aria-current="page">챌린지</a>
-      <a href="14_NAC_magazine.html">매거진</a><a href="14_NAC_mate.html">지기 신청</a>
+    <nav>
+      <a href="14_NAC_index.html">홈</a>
+      <a href="14_NAC_challenge.html" class="cp-current">챌린지</a>
+      <a href="14_NAC_magazine.html">매거진</a>
+      <a href="14_NAC_mate.html">지기 신청</a>
     </nav>
   </header>
 
-  <main class="cp-main">
+  <section class="cp-main">
     <div class="cp-toolbar">
-      <div class="cp-tabs" role="tablist" aria-label="프로그램 필터">
-        <button type="button" role="tab" class="cp-tab is-active" data-filter="all" aria-selected="true">전체</button>
-        <button type="button" role="tab" class="cp-tab" data-filter="hike" aria-selected="false">등산 · 명산100</button>
-        <button type="button" role="tab" class="cp-tab" data-filter="run" aria-selected="false">러닝 · 오늘도런</button>
-      </div>
-      <div class="cp-progress" id="cpProgress" aria-live="polite"></div>
+      <h1 class="cp-heading">명산100 챌린지</h1>
+      <div class="cp-progress" id="cpProgress"></div>
       <div class="cp-actions">
-        <button type="button" id="cpOpenGps" class="cp-btn cp-btn-primary">📍 GPS 인증</button>
-        <button type="button" id="cpMobileToggle" class="cp-btn cp-only-mobile" aria-controls="cpList">목록 보기</button>
+        <button type="button" id="cpOpenGps" class="cp-btn cp-btn-primary">GPS 인증</button>
+        <button type="button" id="cpMobileToggle" class="cp-btn cp-only-mobile">인증지 검색</button>
       </div>
     </div>
 
     <div class="cp-layout">
-      <aside class="cp-list-wrap" id="cpList" aria-label="인증지 목록">
-        <h2 class="cp-list-title" id="cpTitle">전체 프로그램</h2>
-        <form class="cp-search" id="cpSearchForm" role="search">
-          <label for="cpSearch" class="cp-sr-only">인증지 검색</label>
-          <input id="cpSearch" type="search" placeholder="인증지를 검색하세요." autocomplete="off">
+      <aside class="cp-list-wrap" id="cpList">
+        <h2 class="cp-list-title">등산 인증지 찾기</h2>
+        <form class="cp-search" id="cpSearchForm">
+          <label for="cpSearch" class="cp-hidden-label">인증지 검색</label>
+          <input id="cpSearch" type="search" placeholder="인증지 이름 또는 지역">
           <button type="submit" class="cp-btn">검색</button>
         </form>
-        <div class="cp-index" id="cpIndex" role="navigation" aria-label="초성 인덱스"></div>
-        <p class="cp-intro" id="cpIntro"></p>
+        <p id="cpSearchStatus" role="status"></p>
         <ul class="cp-cards" id="cpCards"></ul>
       </aside>
 
-      <section class="cp-map-wrap" aria-label="인증지 지도">
+      <section class="cp-map-wrap">
         <div id="cpMap" class="cp-map"></div>
-        <label class="cp-demo"><input type="checkbox" id="cpDemo"> 데모 모드 (지도 클릭 = 가상 내 위치)</label>
-        <div class="cp-legend" aria-hidden="true">
-          <span><i class="cp-dot" style="background:#E8462B"></i>명산100</span>
-          <span><i class="cp-dot" style="background:#2F6BFF"></i>오늘도런</span>
-          <span><i class="cp-dot" style="background:#1F9D55"></i>인증 완료</span>
+        <label class="cp-demo"><input type="checkbox" id="cpDemo"> 데모 모드</label>
+        <div class="cp-legend">
+          <span><img src="14_marker_hike.svg" alt="" width="10"> 미인증</span>
+          <span><img src="14_marker_done.svg" alt="" width="10"> 인증 완료</span>
         </div>
       </section>
     </div>
-  </main>
+  </section>
 
-  <!-- GPS 인증 등록 (BAC 앱 화면 참고) -->
-  <div class="cp-gps" id="cpGps" role="dialog" aria-modal="true" aria-labelledby="cpGpsTitle" hidden>
+  <div class="cp-gps" id="cpGps">
     <div class="cp-gps-sheet">
       <div class="cp-gps-head">
         <button type="button" class="cp-circle" id="cpGpsClose">취소</button>
-        <h2 id="cpGpsTitle">인증 등록</h2>
-        <button type="button" class="cp-circle" id="cpGpsHelpBtn" aria-label="도움말" aria-expanded="false">?</button>
-      </div>
-      <div class="cp-gps-tabs" role="tablist" aria-label="인증 종류">
-        <button type="button" role="tab" class="is-active" aria-selected="true">일반인증</button>
-        <button type="button" role="tab" disabled>종주</button>
-        <button type="button" role="tab" disabled>긴급인증</button>
-        <button type="button" role="tab" disabled>이벤트</button>
-        <button type="button" role="tab" disabled>트레일런</button>
+        <h2>인증 등록</h2>
+        <button type="button" class="cp-circle" id="cpGpsHelpBtn">도움말</button>
       </div>
       <div class="cp-gps-body">
-        <p class="cp-help" id="cpGpsHelp" hidden>내 위치에서 인증 반경(명산100 200m, 오늘도런 100m) 안에 있는 인증지만 "GPS 발도장"이 활성화됩니다. <!-- 기록은 이 로컬에만 저장됩니다.--> </p> 
+        <p class="cp-help" id="cpGpsHelp" style="display: none;">인증지 반경 안에서 GPS 발도장을 찍을 수 있습니다. 인증 기록은 이 브라우저에 저장됩니다.</p>
         <div class="cp-gps-bar">
           <button type="button" id="cpLocate" class="cp-btn cp-btn-primary">내 위치 찾기</button>
           <span id="cpLocStatus" class="cp-status" role="status"></span>
         </div>
-        <h3>주변 인증지</h3>
+        <h3 id="cpNearTitle">주변 인증지</h3>
         <ul class="cp-near" id="cpNear"></ul>
-        <p class="cp-notice" id="cpNotice">ⓘ GPS 정보 활용을 위해 위치 정보 접근을 허용해 주세요.</p>
         <h3>내 인증 기록 <span id="cpHistCount"></span></h3>
         <ol class="cp-history" id="cpHistory"></ol>
         <button type="button" id="cpReset" class="cp-btn cp-btn-ghost">인증 기록 초기화</button>
       </div>
-      <button type="button" class="cp-banner" id="cpBanner">
-        <span class="cp-banner-logo">BAC</span>
-        <span><strong>지도에서 근처 인증지 보기</strong><small>내 위치에서 가까운 인증지를 지도에서 확인하세요.</small></span>
-        <span class="cp-banner-arrow" aria-hidden="true">→</span>
-      </button>
+      <button type="button" class="cp-banner" id="cpBanner">지도에서 근처 인증지 보기 →</button>
     </div>
   </div>
 
-  <div id="cpToast" class="cp-toast" role="status" aria-live="polite"></div>
-  <!-- 팀 공통 푸터 자리 (통합 시 교체) -->
+  <div id="cpToast" class="cp-toast"></div>
   <footer class="cp-site-footer">© 2026 웹프로그래밍 팀프로젝트 · BAC(블랙야크알파인클럽) 벤치마킹 학습용</footer>
 
-  <!-- YOUR_JS_APP_KEY 를 (내꺼) 카카오 디벨로퍼스 JavaScript 키로 교체함 ==> 카카오지도 api 가져옴 -->
   <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=98e3712d8adb7f214dbd7c45e0b54dcd&libraries=services,clusterer&autoload=false"></script>
   <script src="14_NAC_challenge.js"></script>
 </body>
