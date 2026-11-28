@@ -7,12 +7,13 @@
     <link href="https://fonts.googleapis.com" />
     <link href="https://fonts.gstatic.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=Noto+Serif+KR:wght@200;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./css/14_NAC_home.css" />
+    <link rel="stylesheet" href="./css/14_NAC_service.css" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./css/14_NAC_header.css" />
@@ -116,9 +117,103 @@
           />
         </a>
       </section>
-      <section id="intro" class="intro" aria-labelledby="intro-title">
-        <h2 id="intro-title">산수유람</h2>
-        <!-- 산수유람 콘텐츠를 이곳에 추가합니다. -->
+      <section id="intro" class="mountain-banner" aria-label="산수유람">
+        <p class="mountain-poem">
+          발아래 운무 깔고 구름길 디뎌 올라,<br />
+          하늘과 맞닿은 곳 나만의 산수유람
+        </p>
+        <div class="mountain-stat">
+          <p class="mountain-label">한국의 산</p>
+          <div
+            class="mountain-count"
+            id="mountain-count"
+            aria-label="4,440개 이상"
+          >
+            <span id="mountain-count-value" aria-hidden="true">4,440+</span>
+          </div>
+          <p class="mountain-source">산림청 기준</p>
+        </div>
+      </section>
+      <!-- Our Service: 고정 크기의 세 영역 구성 -->
+      <section id="our-service" aria-labelledby="service-title">
+        <div class="service-header">
+          <p class="service-label">our service</p>
+          <h2 id="service-title">
+            자연에서 얻은 영감을 공유하며 함께 성장하는 공간<br /><span
+              >— SHARE &amp; GROW</span
+            >
+          </h2>
+        </div>
+        <div class="service-body">
+          <div class="service-detail" id="service-detail" hidden>
+            <div id="service-description" aria-live="polite" aria-atomic="true">
+              <h3 id="detail-title">Our Service</h3>
+              <p id="detail-text">
+                오른쪽 서비스의 자세히 보기 버튼을 선택해 보세요.
+              </p>
+            </div>
+          </div>
+          <article class="service-item challenge-item" id="challenge-service">
+            <h3>한 걸음의 수양으로 나를<br />단련하는 사람들의 모임</h3>
+            <p>
+              화강암 바위틈에 뿌리내린 소나무처럼, 가파른 산길을 오르며 일상의
+              소음을 비워내고 묵묵히 자신의 한계를 넘어서는 산행자들을 위한
+              공간입니다.
+            </p>
+            <div class="service-actions">
+              <button
+                type="button"
+                id="challenge-btn"
+                aria-controls="service-description"
+                aria-pressed="false"
+                aria-label="도전과 성장 자세히 보기"
+              >
+                자세히 보기 <span aria-hidden="true">+</span>
+              </button>
+              <a href="#challenge">챌린지 바로가기 ↗</a>
+            </div>
+          </article>
+          <article class="service-item archive-item" id="gallery-service">
+            <h3>자연의 숨결을 기록하고,<br />사유를 나누는 아카이브</h3>
+            <!-- 갤러리 본문은 가이드에 원문이 없어 작성한 제안 문구입니다. -->
+            <p>
+              산길에서 마주한 풍경과 마음에 남은 순간을 기록합니다. 각자의
+              시선으로 담아낸 자연과 이야기를 나누며, 함께 걸어갈 다음 여정의
+              영감을 발견합니다.
+            </p>
+            <div class="service-actions">
+              <button
+                type="button"
+                id="gallery-btn"
+                aria-controls="service-description"
+                aria-pressed="false"
+                aria-label="기록과 공유 자세히 보기"
+              >
+                자세히 보기 <span aria-hidden="true">+</span>
+              </button>
+              <a href="#gallery">갤러리 바로가기 ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- 팀원의 실제 배너가 완성되면 아래 영역을 교체하고 id를 유지하세요. -->
+      <section
+        id="challenge"
+        class="service-destination"
+        aria-labelledby="challenge-title"
+      >
+        <h2 id="challenge-title">챌린지</h2>
+        <p>함께 도전할 산행 프로그램을 준비하고 있습니다.</p>
+        <a href="#our-service">서비스 소개로 돌아가기</a>
+      </section>
+      <section
+        id="gallery"
+        class="service-destination"
+        aria-labelledby="gallery-title"
+      >
+        <h2 id="gallery-title">갤러리</h2>
+        <p>산행의 풍경과 기록을 나눌 공간을 준비하고 있습니다.</p>
+        <a href="#our-service">서비스 소개로 돌아가기</a>
       </section>
     </main>
     <script src="./js/14_NAC_home.js"></script>

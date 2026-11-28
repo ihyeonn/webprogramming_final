@@ -173,13 +173,82 @@ body {
   height: 24px;
 }
 
-.intro {
-  min-height: 100vh;
-  padding: 80px 24px;
+.mountain-banner {
+  width: 100%;
+  min-height: 800px;
+  padding: 180px 24px;
+  background-color: rgba(167, 183, 177, 0.251);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
-.intro h2 {
+.mountain-poem {
+  margin: 0 0 80px;
+  font-family: "Noto Serif KR", serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: #17221d;
+  line-height: 64px;
+  letter-spacing: 0;
+  word-break: keep-all;
+}
+
+.mountain-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.mountain-label {
   margin: 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #758078;
+  letter-spacing: 2px;
+  line-height: 17px;
+}
+
+.mountain-count {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 120px;
+  font-weight: 400;
+  color: #17221d;
+  letter-spacing: -2px;
+  line-height: 145px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mountain-source {
+  margin: 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #758078;
+  line-height: 14px;
+}
+
+@media (max-width: 640px) {
+  .mountain-banner {
+    min-height: 700px;
+    padding: 140px 24px;
+  }
+
+  .mountain-poem {
+    margin-bottom: 64px;
+    font-size: clamp(16px, 4vw, 24px);
+    line-height: 2;
+  }
+
+  .mountain-count {
+    font-size: clamp(64px, 18vw, 100px);
+    line-height: 1.21;
+  }
 }
 
 
