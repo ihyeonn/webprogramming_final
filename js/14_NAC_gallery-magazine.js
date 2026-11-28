@@ -77,8 +77,8 @@ setupList(
   '#gallery-filters button',
   '#gallery-list li',
   '#gallery .more-btn',
-  4,
-  4,
+  6,
+  6,
 );
 setupList(
   '#magazine-filters button',
@@ -112,3 +112,45 @@ for (let i = 0; i < likeButtons.length; i++) {
     likeCounts[i].innerText = count;
   });
 }
+
+/*-----인증샷 상세 팝업-------*/
+const modal = document.querySelector('#photo-modal');
+const modalImg = document.querySelector('#modal-img');
+const modalTitle = document.querySelector('#modal-title');
+const modalUser = document.querySelector('#modal-user');
+const modalLikes = document.querySelector('#modal-likes');
+const modalClose = document.querySelector('#modal-close');
+
+const photoLinks = document.querySelectorAll('#gallery-list li a');
+const photoImgs = document.querySelectorAll('#gallery-list li a img');
+const photoTitles = document.querySelectorAll('#gallery-list h3');
+const photoUsers = document.querySelectorAll('#gallery-list .cert-user');
+const commentCounts = document.querySelectorAll('.comment-count');
+
+/*------사진 누르면 팝업에 정보 등장-----*/
+for (let i = 0; i < photoLinks.length; i++) {
+  photoLinks[i].addEventListener('click', (event) => {
+    event.preventDefault(); /*이거 해야 페이지가 맨 위로 튀지 않음(cause, href=#)*/
+
+    modalImg.setAttribute('src', photoImgs[i].getAttribute('src'));
+    modalImg.setAttribute('alt', photoImgs[i].getAttribute('alt'));
+    modalTitle.innerText = photoTitles[i].innerText;
+    modalTitle.innerText = photoUsers[i].innerText;
+
+    modalLikes.innerText =
+      '❤' + likeCounts[i].innerText + ' ' + commentCounts[i].innerText;
+    modal.style.display = 'flex';
+  });
+}
+
+/*-------팝업 단기-------*/
+function closeModal() {
+  modal.style.display = 'none';
+}
+modalClose.addEventListener('click', closeModal);
+
+modal.addEventListener('click', (event) => {
+  if (event.target === modal) {
+    closeModal();
+  }
+});

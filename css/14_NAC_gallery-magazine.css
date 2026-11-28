@@ -12,7 +12,7 @@ body {
 article {
   max-width: 1380px;
   margin: 0 auto;
-  padding-bottom: 100px;
+  padding: 0 35px 100px;
 }
 /*링크 모양*/
 article a {
@@ -355,4 +355,60 @@ h3 {
 #magasize-list a:hover .category,
 #magasize-list a:hover p {
   font-weight: bold;
+}
+
+/*-----인증샷 상세 팝업-------*/
+#photo-modal {
+  display: none; /*안보임*/
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /*색상 + 투명도*/
+  z-index: 100; /*다른 요소들보다 위에 뜸*/
+  justify-content: center;
+  align-items: center;
+}
+#photo-modal-box {
+  position: relative;
+  width: 90%;
+  max-width: 560px;
+  background-color: white;
+  border-radius: 5px;
+}
+
+#modal-img {
+  display: block;
+  width: 100%;
+  max-height: 60vw;
+  object-fit: cover;
+}
+#modal-info {
+  padding: 20px 24px 24px;
+}
+#modal-info h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+#modal-user {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #777;
+}
+#modal-likes {
+  margin: 0;
+  font-size: 13px;
+}
+#modal-close {
+  position: absolute;
+  top: 12px;
+  right: 32px;
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+  background-color: white;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
 }
