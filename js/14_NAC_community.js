@@ -31,7 +31,7 @@ function escapeHTML(text) {
 }
 
 // JSON 데이터 불러오기
-fetch("14_NAC_community.json")
+fetch("./json/14_NAC_community.json")
     .then(function(response) {
         if (!response.ok) {
             throw new Error("데이터를 불러오지 못했습니다.");
@@ -85,7 +85,7 @@ function renderPosts() {
         const id = String(post.id);
         const liked = likedPosts.includes(id);
         const bookmarked = bookmarkedPosts.includes(id);
-        const image = post.image || "14_mountain_5.jpg";
+        const image = "./images/" + (post.image || "14_mountain_5.jpg");
         const postComments = comments[id] || [];
 
         let commentHTML = "";

@@ -84,7 +84,7 @@ a {
     align-items: flex-end;
     background:
         linear-gradient(to top, rgba(0,0,0,0.35), rgba(0,0,0,0.05)),
-        url("14_community_main.jpg") center 50% / cover,
+        url("../images/14_community_main.jpg") center 50% / cover,
         #344032;
 }
 
