@@ -252,3 +252,77 @@ body {
 }
 
 
+
+/* NAC brand banner (Frame 2) */
+.nac-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 507px;
+  margin: 0;
+  padding: 0 24px;
+  background-color: #c64932;
+  font-family: "Inter", sans-serif;
+}
+
+.nac-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(3.5px);
+}
+
+.nac-title {
+  margin: 0;
+  color: #000;
+  font-size: 160px;
+  font-weight: 900;
+  line-height: 144px;
+  letter-spacing: -9.6px;
+}
+
+.nac-subtitle {
+  position: relative;
+  text-align: center;
+}
+
+.nac-subtitle p {
+  margin: 0;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 38px;
+  letter-spacing: -1.92px;
+}
+
+.nac-subtitle img {
+  position: absolute;
+  top: -28px;
+  left: calc(50% + 157px);
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+@media (max-width: 640px) {
+  .nac-banner {
+    height: 360px;
+  }
+
+  .nac-title {
+    font-size: clamp(80px, 25vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+
+  .nac-subtitle p {
+    font-size: clamp(16px, 5vw, 24px);
+    line-height: 1.1875;
+    letter-spacing: -0.06em;
+  }
+
+  .nac-subtitle img {
+    left: calc(100% - 14px);
+  }
+}
