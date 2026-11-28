@@ -7,7 +7,7 @@ header.innerHTML = `
       <a href="./14_NAC_home.html" class="logo">NAC</a>
 
       <nav class="nav">
-        <a href="./14_NAC_home.html#challenge">챌린지</a>
+        <a href="./14_NAC_challenge.html">챌린지</a>
         <a href="./14_NAC_home.html#gallery">갤러리</a>
         <a href="./14_NAC_community.html">커뮤니티</a>
       </nav>
