@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAC | 커뮤니티</title>
+
+    <meta name="author" content="2513890 이유민">
+    <meta name="author" content="2514303 김민주">
+    <meta name="author" content="2516661 김서현">
+    <meta name="author" content="2410914 정서원">
+
+    <link rel="stylesheet" href="14_NAC_community.css">
+    <script src="14_NAC_community.js" defer></script>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header" id="top">
+        <div class="header-inner">
+
+            <a href="#top" class="brand">
+                <span class="brand-logo">NAC<span>.</span></span>
+                <small>BLACKYAK ALPINE CLUB</small>
+            </a>
+
+            <nav class="header-nav">
+                <a href="#community">BAC 프로그램 / SHOP</a>
+                <a href="#community">매거진</a>
+                <a href="#hiking">명산100버스</a>
+                <a href="#community">아카데미</a>
+                <a href="#hiking">트레일러닝</a>
+                <a href="#community">BAC 센터</a>
+                <a href="#footer">BYN몰</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN BANNER -->
+    <section class="hero">
+        <div class="hero-content">
+            <p>LOCATION BASED IN YONGSAN, SEOUL</p>
+            <h1>산에서 만난 순간,<br>눈송이와 함께 나누는 이야기.</h1>
+            <span>NOONSONGI ALPINE CLUB COMMUNITY</span>
+        </div>
+    </section>
+
+
+    <main>
+
+        <!-- COMMUNITY FEED -->
+        <section class="story-section" id="community">
+
+            <!-- TITLE -->
+            <div class="section-heading">
+                <div>
+                    <h2>산행 이야기</h2>
+                    <p>다양한 산행 경험과 등산 정보를 확인해 보세요.</p>
+                </div>
+            </div>
+
+
+            <!-- CATEGORY MENU -->
+            <div class="community-tools">
+
+                <div class="category-list">
+                    <button class="category-btn active" data-category="전체">전체</button>
+                    <button class="category-btn" data-category="산행 후기">산행 후기</button>
+                    <button class="category-btn" data-category="등산 정보">등산 정보</button>
+                    <button class="category-btn" data-category="질문">질문</button>
+                    <button class="category-btn" data-category="자유 이야기">자유 이야기</button>
+                </div>
+
+                <div class="tool-right">
+                    <input type="text" id="searchInput" placeholder="게시글 검색">
+                    <button type="button" id="writeBtn" class="write-btn">글쓰기 +</button>
+                </div>
+
+            </div>
+
+
+            <!-- WRITE FORM -->
+            <form id="postForm" class="write-form hidden">
+
+                <h3>새로운 이야기 작성</h3>
+
+                <input type="text" id="postTitle" placeholder="제목을 입력하세요." required>
+
+                <select id="postCategory">
+                    <option value="산행 후기">산행 후기</option>
+                    <option value="등산 정보">등산 정보</option>
+                    <option value="질문">질문</option>
+                    <option value="자유 이야기">자유 이야기</option>
+                </select>
+
+                <textarea id="postContent" placeholder="산에서의 경험이나 이야기를 공유해 주세요." required></textarea>
+
+                <div class="form-bottom">
+                    <button type="button" id="cancelWrite" class="cancel-btn">취소</button>
+                    <button type="submit" class="submit-btn">등록하기</button>
+                </div>
+
+            </form>
+
+
+            <!-- POST LIST -->
+            <div id="postFeed" class="post-grid">
+                게시글을 불러오는 중입니다.
+            </div>
+
+
+            <!-- MORE BUTTON -->
+            <p class="more-box">
+                <button type="button" id="loadMoreBtn" class="more-btn">더보기</button>
+            </p>
+
+        </section>
+
+
+        <!-- TOGETHER HIKING -->
+        <section class="together-section" id="hiking">
+
+            <div class="section-heading">
+                <div>
+                    <h2>같이 산행해요</h2>
+                    <p>혼자 가기 망설여졌던 산, 새로운 지기와 함께 올라가요.</p>
+                </div>
+
+                <button type="button" id="myApplicationBtn" class="my-application-btn">
+                    ☰ 내 지기 신청 내역
+                </button>
+            </div>
+
+            <div id="hikingList" class="hiking-grid">
+                산행 정보를 불러오는 중입니다.
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- APPLICATION DRAWER -->
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+
+    <aside id="applicationDrawer" class="application-drawer" aria-hidden="true">
+
+        <div class="drawer-heading">
+            <div>
+                <h2>내 지기 신청</h2>
+            </div>
+
+            <button type="button" id="closeDrawer" class="close-btn">×</button>
+        </div>
+
+        <p class="drawer-description">내가 신청한 산행을 확인할 수 있어요.</p>
+
+        <div id="applicationList" class="application-list"></div>
+
+    </aside>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="footer">
+
+        <div class="footer-inner">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+                    <h2>BAC<span>.</span></h2>
+                    <strong>BLACKYAK ALPINE CLUB</strong>
+                    <p>산에서 만난 순간, 함께 나누는 이야기.</p>
+                </div>
+
+                <div class="footer-links">
+                    <div>
+                        <a href="#top">HOME</a>
+                        <a href="#community">COMMUNITY</a>
+                        <a href="#hiking">TOGETHER HIKING</a>
+                    </div>
+
+                    <div>
+                        <a href="#community">산행 이야기</a>
+                        <a href="#hiking">지기 모집</a>
+                        <a href="#footer">CONTACT</a>
+                    </div>
+                </div>
+
+                <a href="#top" class="top-button">↑</a>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>개인정보처리방침　　이용약관</p>
+                <p>Copyright © 2026 NAC COMMUNITY. ALL RIGHTS RESERVED.</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
