@@ -82,7 +82,7 @@ setupList(
 );
 setupList(
   '#magazine-filters button',
-  '#magasize-list li',
+  '#magazine-list li',
   '#magazine .more-btn',
   3,
   3,
