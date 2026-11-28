@@ -3,8 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="team" content="14팀 NAC">
-    <title>NAC COMMUNITY</title>
+    <title>NAC | 커뮤니티</title>
+
+    <meta name="author" content="2513890 이유민">
+    <meta name="author" content="2514303 김민주">
+    <meta name="author" content="2516661 김서현">
+    <meta name="author" content="2410914 정서원">
+
     <link rel="stylesheet" href="14_NAC_community.css">
     <script src="14_NAC_community.js" defer></script>
 </head>
@@ -15,7 +20,7 @@
         <div class="header-inner">
 
             <a href="#top" class="brand">
-                <span class="brand-logo">BAC<span>.</span></span>
+                <span class="brand-logo">NAC<span>.</span></span>
                 <small>BLACKYAK ALPINE CLUB</small>
             </a>
 
@@ -36,80 +41,80 @@
     <!-- MAIN BANNER -->
     <section class="hero">
         <div class="hero-content">
-            <p>LOCATION BASED IN SEOUL, KOREA</p>
-            <h1>산에서 만난 순간,<br>함께 나누는 이야기.</h1>
-            <span>BLACKYAK ALPINE CLUB COMMUNITY</span>
+            <p>LOCATION BASED IN YONGSAN, SEOUL</p>
+            <h1>산에서 만난 순간,<br>눈송이와 함께 나누는 이야기.</h1>
+            <span>NOONSONGI ALPINE CLUB COMMUNITY</span>
         </div>
-        <div class="hero-scroll">SCROLL <span>↓</span></div>
     </section>
 
 
     <main>
 
-        <!-- PAGE INTRO -->
-        <section class="page-intro" id="community">
-            <p class="section-label">NAC COMMUNITY</p>
-            <h2>커뮤니티</h2>
-            <p>산을 좋아하는 사람들이 모여 산행의 경험과 정보를 나누는 공간입니다.</p>
-        </section>
-
-
-        <!-- CATEGORY MENU -->
-        <section class="community-tools">
-
-            <div class="category-list">
-                <button class="category-btn active" data-category="전체">전체</button>
-                <button class="category-btn" data-category="산행 후기">산행 후기</button>
-                <button class="category-btn" data-category="등산 정보">등산 정보</button>
-                <button class="category-btn" data-category="질문">질문</button>
-                <button class="category-btn" data-category="자유 이야기">자유 이야기</button>
-            </div>
-
-            <div class="tool-right">
-                <input type="text" id="searchInput" placeholder="게시글 검색">
-                <button type="button" id="writeBtn" class="write-btn">글쓰기 +</button>
-            </div>
-
-        </section>
-
-
-        <!-- WRITE FORM -->
-        <form id="postForm" class="write-form hidden">
-            <h3>새로운 이야기 작성</h3>
-
-            <input type="text" id="postTitle" placeholder="제목을 입력하세요." required>
-
-            <select id="postCategory">
-                <option value="산행 후기">산행 후기</option>
-                <option value="등산 정보">등산 정보</option>
-                <option value="질문">질문</option>
-                <option value="자유 이야기">자유 이야기</option>
-            </select>
-
-            <textarea id="postContent" placeholder="산에서의 경험이나 이야기를 공유해 주세요." required></textarea>
-
-            <div class="form-bottom">
-                <button type="button" id="cancelWrite" class="cancel-btn">취소</button>
-                <button type="submit" class="submit-btn">등록하기</button>
-            </div>
-        </form>
-
-
         <!-- COMMUNITY FEED -->
-        <section class="story-section">
+        <section class="story-section" id="community">
 
+            <!-- TITLE -->
             <div class="section-heading">
                 <div>
-                    <p class="section-label">01 / STORIES</p>
                     <h2>산행 이야기</h2>
                     <p>다양한 산행 경험과 등산 정보를 확인해 보세요.</p>
                 </div>
-                <span class="heading-more">NAC PEOPLE</span>
             </div>
 
+
+            <!-- CATEGORY MENU -->
+            <div class="community-tools">
+
+                <div class="category-list">
+                    <button class="category-btn active" data-category="전체">전체</button>
+                    <button class="category-btn" data-category="산행 후기">산행 후기</button>
+                    <button class="category-btn" data-category="등산 정보">등산 정보</button>
+                    <button class="category-btn" data-category="질문">질문</button>
+                    <button class="category-btn" data-category="자유 이야기">자유 이야기</button>
+                </div>
+
+                <div class="tool-right">
+                    <input type="text" id="searchInput" placeholder="게시글 검색">
+                    <button type="button" id="writeBtn" class="write-btn">글쓰기 +</button>
+                </div>
+
+            </div>
+
+
+            <!-- WRITE FORM -->
+            <form id="postForm" class="write-form hidden">
+
+                <h3>새로운 이야기 작성</h3>
+
+                <input type="text" id="postTitle" placeholder="제목을 입력하세요." required>
+
+                <select id="postCategory">
+                    <option value="산행 후기">산행 후기</option>
+                    <option value="등산 정보">등산 정보</option>
+                    <option value="질문">질문</option>
+                    <option value="자유 이야기">자유 이야기</option>
+                </select>
+
+                <textarea id="postContent" placeholder="산에서의 경험이나 이야기를 공유해 주세요." required></textarea>
+
+                <div class="form-bottom">
+                    <button type="button" id="cancelWrite" class="cancel-btn">취소</button>
+                    <button type="submit" class="submit-btn">등록하기</button>
+                </div>
+
+            </form>
+
+
+            <!-- POST LIST -->
             <div id="postFeed" class="post-grid">
                 게시글을 불러오는 중입니다.
             </div>
+
+
+            <!-- MORE BUTTON -->
+            <p class="more-box">
+                <button type="button" id="loadMoreBtn" class="more-btn">더보기</button>
+            </p>
 
         </section>
 
@@ -119,7 +124,6 @@
 
             <div class="section-heading">
                 <div>
-                    <p class="section-label">02 / TOGETHER HIKING</p>
                     <h2>같이 산행해요</h2>
                     <p>혼자 가기 망설여졌던 산, 새로운 지기와 함께 올라가요.</p>
                 </div>
@@ -145,9 +149,9 @@
 
         <div class="drawer-heading">
             <div>
-                <p class="section-label">MY ACTIVITY</p>
                 <h2>내 지기 신청</h2>
             </div>
+
             <button type="button" id="closeDrawer" class="close-btn">×</button>
         </div>
 

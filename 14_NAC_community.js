@@ -8,6 +8,7 @@ let posts = [];
 let hikes = [];
 
 let selectedCategory = "전체";
+let visiblePostCount = 6;
 
 let savedPosts = JSON.parse(localStorage.getItem("nacPosts")) || [];
 let likedPosts = JSON.parse(localStorage.getItem("nacLikes")) || [];
@@ -65,19 +66,26 @@ function renderPosts() {
 
         return matchCategory && matchKeyword;
     });
-
+    
+    const isAllCategory = selectedCategory === "전체";
+    
+    const displayedPosts = isAllCategory
+    ? filteredPosts.slice(0, visiblePostCount)
+    : filteredPosts;
+    
     if (filteredPosts.length === 0) {
         postFeed.innerHTML = '<div class="empty-message">게시글이 없습니다.</div>';
+        document.getElementById("loadMoreBtn").style.display = "none";
         return;
     }
 
     let html = "";
 
-    filteredPosts.forEach(function(post) {
+    displayedPosts.forEach(function(post) {
         const id = String(post.id);
         const liked = likedPosts.includes(id);
         const bookmarked = bookmarkedPosts.includes(id);
-        const image = post.image || "14_mountain_1.jpg";
+        const image = post.image || "14_mountain_5.jpg";
         const postComments = comments[id] || [];
 
         let commentHTML = "";
@@ -154,6 +162,13 @@ function renderPosts() {
     });
 
     postFeed.innerHTML = html;
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    
+    if (isAllCategory && filteredPosts.length > visiblePostCount) {
+        loadMoreBtn.style.display = "block"
+    } else {
+        loadMoreBtn.style.display = "none";
+    }
 }
 
 // 카테고리 선택
@@ -165,14 +180,27 @@ document.querySelectorAll(".category-btn").forEach(function(button) {
 
         button.classList.add("active");
         selectedCategory = button.dataset.category;
+        visiblePostCount = 6;
 
         renderPosts();
     });
 });
 
-
 // 게시글 검색
-document.getElementById("searchInput").addEventListener("input", function() {
+document.getElementById("searchInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+
+        searchKeyword = this.value.trim().toLowerCase();
+        visiblePostCount = 6;
+
+        renderPosts();
+    }
+});
+
+// 더보기 버튼 클릭
+document.getElementById("loadMoreBtn").addEventListener("click", function() {
+    visiblePostCount += 6;
     renderPosts();
 });
 
@@ -196,7 +224,7 @@ postForm.addEventListener("submit", function(event) {
 
     const newPost = {
         id: "user-" + Date.now(),
-        author: "NAC 멤버",
+        author: "눈송이",
         category: document.getElementById("postCategory").value,
         title: document.getElementById("postTitle").value,
         content: document.getElementById("postContent").value,
@@ -219,6 +247,7 @@ postForm.addEventListener("submit", function(event) {
     });
 
     document.getElementById("searchInput").value = "";
+    searchKeyword = "";
 
     renderPosts();
 });
@@ -450,7 +479,7 @@ postFeed.addEventListener("submit", function(event) {
     }
 
     comments[id].push({
-        author: "NAC 멤버",
+        author: "눈송이",
         content: content,
         date: new Date().toISOString().slice(0, 10)
     });
