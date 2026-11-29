@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="author"
+      content="14팀 NAC | 김민주(메인 홈), 이유민(챌린지 프로그램), 정서원(매거진+인증 갤러리), 김서현(지기 신청+커뮤니티)"
+    />
+    <meta
+      name="description"
+      content="NAC 눈송 산악회에서 산행 챌린지를 발견하고, 갤러리의 기록과 커뮤니티의 이야기를 만나보세요."
+    />
     <title>NAC | Home</title>
     <link href="https://fonts.googleapis.com" />
     <link href="https://fonts.gstatic.com" />
@@ -225,8 +233,21 @@
           </h2>
         </div>
         <div class="challenge-content" aria-busy="true">
-          <p role="status">? ??? ???? ????.</p>
-          <noscript>? ??? ??? JavaScript? ???? ???.</noscript>
+          <p role="status" class="challenge-loading">
+            산 정보를 불러오고 있습니다.
+          </p>
+          <noscript>
+            <style>
+              .challenge-loading {
+                display: none;
+              }
+            </style>
+            <p>
+              산 정보를 보려면 JavaScript를 활성화해 주세요.
+              <a href="./14_NAC_challenge.html">챌린지 페이지로 이동</a>할 수도
+              있습니다.
+            </p>
+          </noscript>
         </div>
       </section>
       <section id="gallery" class="gallery" aria-labelledby="gallery-title">
@@ -236,7 +257,11 @@
             <p>산행의 풍경과 기록을 나누는 공간</p>
           </div>
           <div class="gallery-word share"><span>SHARE</span></div>
-          <div class="gallery-photo gallery-photo-hanok">
+          <a
+            class="gallery-photo gallery-photo-hanok"
+            href="./images/14_gallery_hanok.jpg"
+            aria-label="한국의 전통 한옥 크게 보기"
+          >
             <img
               src="./images/14_gallery_hanok.jpg"
               alt="한국의 전통 한옥"
@@ -244,9 +269,13 @@
               height="196"
               loading="lazy"
             />
-          </div>
+          </a>
           <div class="gallery-word traditional"><span>TRADITIONAL</span></div>
-          <div class="gallery-photo gallery-photo-jar">
+          <a
+            class="gallery-photo gallery-photo-jar"
+            href="./images/14_gallery_jar.jpg"
+            aria-label="한국의 전통 항아리 크게 보기"
+          >
             <img
               src="./images/14_gallery_jar.jpg"
               alt="한국의 전통 항아리"
@@ -254,8 +283,12 @@
               height="196"
               loading="lazy"
             />
-          </div>
-          <div class="gallery-photo gallery-photo-ridge">
+          </a>
+          <a
+            class="gallery-photo gallery-photo-ridge"
+            href="./images/14_mountain_1.jpg"
+            aria-label="산행에서 담은 풍경 크게 보기"
+          >
             <img
               src="./images/14_mountain_1.jpg"
               alt="산행에서 담은 풍경"
@@ -263,8 +296,12 @@
               height="196"
               loading="lazy"
             />
-          </div>
-          <div class="gallery-photo gallery-photo-trail">
+          </a>
+          <a
+            class="gallery-photo gallery-photo-trail"
+            href="./images/14_mountain_5.jpg"
+            aria-label="산행에서 담은 풍경 크게 보기"
+          >
             <img
               src="./images/14_mountain_5.jpg"
               alt="산행에서 담은 풍경"
@@ -272,12 +309,20 @@
               height="196"
               loading="lazy"
             />
-          </div>
+          </a>
           <div class="gallery-word korea"><span>KOREA</span></div>
+        </div>
+        <div class="home-section-actions">
+          <p>
+            사진을 선택해 크게 보고, 갤러리에서 더 많은 산행 기록을 만나보세요.
+          </p>
+          <a class="home-section-link" href="./14_NAC_gallery-magazine.html"
+            >갤러리 · 매거진 둘러보기 <span aria-hidden="true">↗</span></a
+          >
         </div>
       </section>
 
-      <!-- Frame 6: 기존 산행 사진으로 구성한 커뮤니티 소개 -->
+      <!-- 기존 산행 사진으로 구성한 커뮤니티 소개 -->
       <section
         class="community"
         id="community"
@@ -287,6 +332,12 @@
         <h2 class="community-title" id="community-title">
           한국의 가사<br />산의 메아리<br />사람들의 이야기
         </h2>
+        <div class="home-section-actions">
+          <p>산행 이야기를 나누고, 함께 걸을 동료를 만나보세요.</p>
+          <a class="home-section-link" href="./14_NAC_community.html"
+            >커뮤니티 참여하기 <span aria-hidden="true">↗</span></a
+          >
+        </div>
         <div class="community-gallery" aria-hidden="true">
           <div class="slide-container">
             <div class="slide-track" id="top-track">
@@ -302,6 +353,19 @@
       </section>
       <div id="footer"></div>
     </main>
+    <dialog
+      class="gallery-dialog"
+      aria-label="갤러리 사진 크게 보기"
+      aria-describedby="gallery-caption"
+    >
+      <button class="gallery-close" type="button" autofocus>
+        닫기 <span aria-hidden="true">×</span>
+      </button>
+      <figure>
+        <img class="gallery-expanded" alt="" />
+        <figcaption id="gallery-caption"></figcaption>
+      </figure>
+    </dialog>
     <script src="./js/14_NAC_home.js"></script>
     <script src="./js/14_NAC_home-intro.js"></script>
     <script src="./js/14_NAC_home-service.js"></script>
