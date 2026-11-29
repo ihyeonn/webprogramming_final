@@ -1,5 +1,7 @@
 /* Frame 6: 다른 팀 영역과 충돌하지 않도록 선택자를 제한합니다. */
-.community, .community * { box-sizing: border-box; }
+.community, .community * {
+  box-sizing: border-box;
+}
 .community {
   width: 100%;
   /* 마지막 줄 그림자 여유 8px + padding 90px = 카드 아래 98px */
@@ -33,8 +35,15 @@
   margin-top: 64px;
   gap: 31px; /* 그림자 여유 8px를 합치면 카드 사이 39px */
 }
-.community .slide-container { width: 100%; overflow: hidden; padding-bottom: 8px; }
-.community .slide-track { display: flex; width: max-content; }
+.community .slide-container {
+  width: 100%;
+  overflow: hidden;
+  padding-bottom: 8px;
+}
+.community .slide-track {
+  display: flex;
+  width: max-content;
+}
 .community .card-group {
   display: flex;
   flex-shrink: 0;
@@ -50,12 +59,35 @@
   border-radius: 5px;
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
-.community .story-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.community #top-track { transform: translateX(-10px); }
-.community #bottom-track { transform: translateX(-134px); }
+.community .story-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.community #top-track {
+  transform: translateX(-10px);
+}
+.community #bottom-track {
+  transform: translateX(-134px);
+}
 @media (max-width: 768px) {
-  .community { min-height: auto; padding: 60px 0 52px; }
-  .community .community-label { font-size: 22px; line-height: 28px; letter-spacing: -1px; }
-  .community .community-title { margin-top: 40px; font-size: clamp(28px, 7vw, 40px); line-height: 1.3; }
-  .community .community-gallery { margin-top: 40px; gap: 20px; }
+  .community {
+    min-height: auto;
+    padding: 60px 0 52px;
+  }
+  .community .community-label {
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: -1px;
+  }
+  .community .community-title {
+    margin-top: 40px;
+    font-size: clamp(28px, 7vw, 40px);
+    line-height: 1.3;
+  }
+  .community .community-gallery {
+    margin-top: 40px;
+    gap: 20px;
+  }
 }
