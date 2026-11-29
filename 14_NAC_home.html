@@ -7,10 +7,12 @@
     <link href="https://fonts.googleapis.com" />
     <link href="https://fonts.gstatic.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=Noto+Serif+KR:wght@200;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=Noto+Serif+KR:wght@200;400;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./css/14_NAC_home.css" />
+    <link rel="stylesheet" href="./css/14_NAC_home-community.css" />
+    <script src="./js/14_NAC_home-community.js" defer></script>
     <link rel="stylesheet" href="./css/14_NAC_service.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap"
@@ -293,6 +295,40 @@
         <a href="#our-service">서비스 소개로 돌아가기</a>
       </section>
 
+      <!-- Frame 6: 장식용 빈 카드로 구성한 커뮤니티 소개 -->
+      <section class="community" id="community" aria-labelledby="community-title">
+        <p class="community-label">Community | 커뮤니티</p>
+        <h2 class="community-title" id="community-title">
+          한국의 가사<br />산의 메아리<br />사람들의 이야기
+        </h2>
+        <div class="community-gallery" aria-hidden="true">
+          <div class="slide-container">
+            <div class="slide-track" id="top-track">
+              <div class="card-group">
+                <div class="story-card"></div>
+                <div class="story-card"></div>
+                <div class="story-card"></div>
+                <div class="story-card"></div>
+                <div class="story-card"></div>
+                <div class="story-card"></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-container">
+            <div class="slide-track" id="bottom-track">
+              <div class="card-group">
+                <div class="story-card"></div>
+                <div class="story-card"></div>
+                <div class="story-card"></div>
+                <div class="story-card"></div>
+                <div class="story-card"></div>
+                <div class="story-card"></div>
+                <div class="story-card"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
       <div id="footer"></div>
     </main>
     <script src="./js/14_NAC_home.js"></script>
