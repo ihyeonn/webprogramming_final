@@ -19,13 +19,15 @@
 
 .header .logo {
   display: inline-flex;
-  align-items: baseline;
-  gap: 3px;
+  align-items: center;
   flex-shrink: 0;
-  font-size: 24px;
-  font-weight: 700;
-  color: #111827;
   text-decoration: none;
+}
+
+.header .logo img {
+  display: block;
+  width: 76px;
+  height: auto;
 }
 
 .header .nav {
@@ -43,13 +45,6 @@
 
 .header .nav a:hover {
   opacity: 0.6;
-}
-
-.header .header-red-dot {
-  display: block;
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
 }
 
 .header .login-btn {
@@ -73,11 +68,6 @@
 }
 
 @media (max-width: 600px) {
-    .header .header-red-dot {
-    width: 7px;
-    height: 7px;
-  }
-
   .header .nav {
     gap: 12px;
   }
@@ -86,8 +76,8 @@
     font-size: 12px;
   }
 
-  .header .logo {
-    font-size: 20px;
+  .header .logo img {
+    width: 63px;
   }
 
   .header .login-btn {
@@ -96,3 +86,57 @@
     font-size: 12px;
   }
 }
+
+/* 공통 헤더의 산행 신청 미리보기 */
+.header { position: relative; z-index: 8; }
+.header .jigi-menu { position: relative; flex-shrink: 0; }
+.header .jigi-button {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 39px; padding: 0 15px; border: 0; border-radius: 6px;
+  background: #111827; color: #fff; font: 700 14px 'Noto Sans KR', sans-serif;
+  cursor: pointer; white-space: nowrap;
+}
+.header .jigi-button:hover, .header .jigi-button[aria-expanded="true"] { background: #2d635c; }
+.header .jigi-chevron { transition: transform 160ms ease; }
+.header .jigi-button[aria-expanded="true"] .jigi-chevron { transform: rotate(180deg); }
+.header .jigi-panel {
+  position: absolute; right: 0; top: calc(100% + 12px);
+  width: 320px; max-width: calc(100vw - 32px); box-sizing: border-box;
+  padding: 22px; background: #fff; color: #111827;
+  border: 1px solid #e5e7eb; border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(17, 24, 39, .14);
+  max-height: calc(100dvh - 100px); overflow-y: auto;
+}
+.header .jigi-panel[hidden] { display: none; }
+.header .jigi-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.header .jigi-heading h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.header .jigi-count { color: #2d635c; font-size: 14px; font-weight: 700; }
+.header .jigi-item { display: flex; flex-direction: column; gap: 5px; padding: 15px 0; color: #111827; text-decoration: none; border-bottom: 1px solid #edf0ee; overflow-wrap: anywhere; }
+.header .jigi-item strong { font-size: 15px; }
+.header .jigi-item span { font-size: 14px; line-height: 1.5; color: #59645f; }
+.header .jigi-item:hover strong { color: #2d635c; }
+.header .jigi-empty { margin: 0; padding: 20px 0; color: #59645f; font-size: 14px; line-height: 1.8; }
+.header .jigi-links { display: grid; gap: 10px; margin-top: 16px; }
+.header .jigi-links a { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 6px; color: #2d635c; background: #f1f6f3; text-decoration: none; font-size: 14px; font-weight: 700; }
+.header .jigi-links a:last-child { background: transparent; color: #59645f; }
+.header .jigi-links a:hover { background: #e5eee8; }
+.header .jigi-menu :focus-visible { outline: 2px solid #2d635c; outline-offset: 4px; }
+@media (max-width: 600px) {
+  .header .header-inner { padding: 0 16px; }
+  .header .nav { gap: 10px; }
+  .header .jigi-button { padding: 0 10px; gap: 6px; min-height: 36px; font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .header .header-inner { padding: 0 10px; }
+  .header .nav { gap: 7px; }
+  .header .jigi-button { padding: 0 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header .jigi-chevron { transition: none; }
+}
+
+.header .jigi-group { margin-top: 18px; }
+.header .jigi-group + .jigi-group { padding-top: 18px; border-top: 1px solid #dce5df; }
+.header .jigi-group h3 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; font-size: 14px; font-weight: 700; }
+.header .jigi-group .jigi-empty { padding: 12px 0 4px; }
+.header .jigi-group .jigi-item:last-child { border-bottom: 0; }

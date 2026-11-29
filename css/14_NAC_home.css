@@ -59,7 +59,6 @@ main > section {
 
 .hero-logo {
   position: absolute;
-  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   display: flex;
@@ -72,17 +71,13 @@ main > section {
 
 .hero-logo h1 {
   margin: 0;
-  font-family: "Noto Sans KR";
-  font-size: 160px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -9.6px;
-  color: #000;
+  line-height: 0;
 }
 
 .hero-logo img {
-  width: 28px;
-  height: 28px;
+  display: block;
+  width: min(378px, calc(100vw - 48px));
+  height: auto;
 }
 
 .ridge-navigation {
@@ -91,7 +86,7 @@ main > section {
   aspect-ratio: 1312 / 340;
   left: 50%;
   transform: translateX(-50%);
-  bottom: 110px;
+  bottom: 40px;
   z-index: 4;
 }
 
@@ -283,11 +278,13 @@ main > section {
 
 .nac-title {
   margin: 0;
-  color: #000;
-  font-size: 160px;
-  font-weight: 900;
-  line-height: 144px;
-  letter-spacing: -9.6px;
+  line-height: 0;
+}
+
+.nac-title img {
+  display: block;
+  width: min(378px, calc(100vw - 48px));
+  height: auto;
 }
 
 .nac-subtitle {
@@ -304,24 +301,13 @@ main > section {
   letter-spacing: -1.92px;
 }
 
-.nac-subtitle img {
-  position: absolute;
-  top: -28px;
-  left: calc(50% + 157px);
-  display: block;
-  width: 28px;
-  height: 28px;
-}
-
 @media (max-width: 640px) {
   .nac-banner {
     height: 360px;
   }
 
-  .nac-title {
-    font-size: clamp(80px, 25vw, 120px);
-    line-height: 0.9;
-    letter-spacing: -0.06em;
+  .nac-title img {
+    width: min(clamp(189px, 59vw, 284px), calc(100vw - 48px));
   }
 
   .nac-subtitle p {
@@ -330,9 +316,6 @@ main > section {
     letter-spacing: -0.06em;
   }
 
-  .nac-subtitle img {
-    left: calc(100% - 14px);
-  }
 }
 
 /* Frame 3: selectors stay inside .challenge to avoid team-section conflicts. */
