@@ -146,9 +146,3 @@ function closeModal() {
   modal.style.display = 'none';
 }
 modalClose.addEventListener('click', closeModal);
-
-modal.addEventListener('click', (event) => {
-  if (event.target === modal) {
-    closeModal();
-  }
-});
