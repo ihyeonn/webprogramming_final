@@ -95,7 +95,7 @@ const likeHearts = document.querySelectorAll('.like-heart');
 
 for (let i = 0; i < likeButtons.length; i++) {
   likeButtons[i].addEventListener('click', () => {
-    /*글자 250 댓글을 숫자로 바꿈*/
+    /*글자를 숫자로 바꿈*/
     let count = parseInt(likeCounts[i].innerText);
     /*이미 눌러져있으면 취소 및 -1*/
     if (likeButtons[i].getAttribute('class') === 'like-btn on') {
@@ -125,7 +125,6 @@ const photoLinks = document.querySelectorAll('#gallery-list li a');
 const photoImgs = document.querySelectorAll('#gallery-list li a img');
 const photoTitles = document.querySelectorAll('#gallery-list h3');
 const photoUsers = document.querySelectorAll('#gallery-list .cert-user');
-const commentCounts = document.querySelectorAll('.comment-count');
 
 /*------사진 누르면 팝업에 정보 등장-----*/
 for (let i = 0; i < photoLinks.length; i++) {
@@ -135,10 +134,9 @@ for (let i = 0; i < photoLinks.length; i++) {
     modalImg.setAttribute('src', photoImgs[i].getAttribute('src'));
     modalImg.setAttribute('alt', photoImgs[i].getAttribute('alt'));
     modalTitle.innerText = photoTitles[i].innerText;
-    modalTitle.innerText = photoUsers[i].innerText;
+    modalUser.innerText = photoUsers[i].innerText;
 
-    modalLikes.innerText =
-      '❤' + likeCounts[i].innerText + ' ' + commentCounts[i].innerText;
+    modalLikes.innerText = '❤' + likeCounts[i].innerText;
     modal.style.display = 'flex';
   });
 }
