@@ -5,14 +5,15 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const words = gallery.querySelectorAll('.gallery-word span');
-  words.forEach((word) => {
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i];
     word.addEventListener('mouseover', () => {
       if (!reducedMotion.matches) word.style.transform = 'scale(1.07)';
     });
     word.addEventListener('mouseout', () => {
       word.style.transform = 'scale(1)';
     });
-  });
+  }
 
   if (reducedMotion.matches) return;
   gallery.classList.add('gallery-motion-ready');
@@ -40,7 +41,9 @@
   const expanded = dialog.querySelector('.gallery-expanded');
   const caption = dialog.querySelector('figcaption');
   let opener;
-  document.querySelectorAll('.gallery-photo').forEach((link) => {
+  const links = document.querySelectorAll('.gallery-photo');
+  for (let i = 0; i < links.length; i++) {
+    const link = links[i];
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -52,7 +55,7 @@
       dialog.showModal();
       document.documentElement.classList.add('gallery-modal-open');
     });
-  });
+  }
   dialog.querySelector('.gallery-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {
     const bounds = dialog.getBoundingClientRect();
@@ -60,6 +63,8 @@
   });
   dialog.addEventListener('close', () => {
     document.documentElement.classList.remove('gallery-modal-open');
-    opener?.focus({ preventScroll: true });
+    if (opener) {
+      opener.focus({ preventScroll: true });
+    }
   });
 })();

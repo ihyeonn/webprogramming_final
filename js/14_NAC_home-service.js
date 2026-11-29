@@ -20,8 +20,6 @@
     document.getElementById("challenge-service").classList.toggle("is-selected", type === 1);
     document.getElementById("gallery-service").classList.toggle("is-selected", type === 2);
     document.getElementById("service-detail").hidden = type !== 1 && type !== 2;
-    const resetButton = document.getElementById("service-reset");
-    if (resetButton) resetButton.hidden = type !== 1 && type !== 2;
   }
 
   document.getElementById("challenge-btn").addEventListener("click", function () {
@@ -29,10 +27,5 @@
   });
   document.getElementById("gallery-btn").addEventListener("click", function () {
     showService(2);
-  });
-  document.getElementById("service-reset")?.addEventListener("click", function () {
-    showService(0);
-    // 초기화 버튼이 숨겨지므로 첫 서비스 버튼으로 키보드 초점을 돌려줍니다.
-    document.getElementById("challenge-btn").focus();
   });
 })();

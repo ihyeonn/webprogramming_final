@@ -1,7 +1,5 @@
 // Frame 6 전용: 다른 홈 스크립트와 변수를 분리합니다.
-(async function () {
-  // JSON?? ??? ?? ? DOM ??? ?????? ?????.
-  if (!(await window.nacHomeReady)) return;
+function initHomeCommunity() {
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function startSlide(trackId, direction, startPosition) {
@@ -46,4 +44,4 @@
   }
   startSlide("top-track", -1, -10);
   startSlide("bottom-track", 1, -134);
-})();
+}
