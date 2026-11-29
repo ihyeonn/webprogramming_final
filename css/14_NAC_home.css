@@ -361,6 +361,7 @@ main > section {
   position: relative;
   aspect-ratio: 560 / 651;
   overflow: hidden;
+  border-radius: 5px;
   background: #a7b7b1;
 }
 .challenge .mountain-image img {
@@ -416,7 +417,7 @@ main > section {
 .gallery-word.share { top: 21.564%; left: 0; }
 .gallery-word.together { top: 44.469%; left: 0; right: 0; width: max-content; margin-inline: auto; }
 .gallery-word.korea { top: 72.402%; right: 0; }
-.gallery-photo { position: absolute; z-index: 1; display: block; width: 13.611%; aspect-ratio: 1; overflow: hidden; background: #39443e; }
+.gallery-photo { position: absolute; z-index: 1; display: block; width: 13.611%; aspect-ratio: 1; overflow: hidden; border-radius: 5px; background: #39443e; }
 .gallery-photo-summit { top: 22.011%; right: 3.75%; }
 .gallery-photo-valley { top: 72.849%; left: 5.625%; }
 .gallery-photo-ridge { top: 22.011%; right: 20%; }
