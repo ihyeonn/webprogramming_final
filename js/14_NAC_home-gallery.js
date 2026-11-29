@@ -1,3 +1,38 @@
+// Reveal the banner once; hover scales only the inner text.
+(() => {
+  const gallery = document.querySelector('#gallery.gallery');
+  if (!gallery) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const words = gallery.querySelectorAll('.gallery-word span');
+  words.forEach((word) => {
+    word.addEventListener('mouseover', () => {
+      if (!reducedMotion.matches) word.style.transform = 'scale(1.07)';
+    });
+    word.addEventListener('mouseout', () => {
+      word.style.transform = 'scale(1)';
+    });
+  });
+
+  if (reducedMotion.matches) return;
+  gallery.classList.add('gallery-motion-ready');
+
+  function revealGallery() {
+    const bounds = gallery.getBoundingClientRect();
+    if (bounds.top < window.innerHeight * 0.85 && bounds.bottom > 0) {
+      gallery.classList.add('gallery-visible');
+      window.removeEventListener('scroll', revealGallery);
+      window.removeEventListener('resize', revealGallery);
+    }
+  }
+
+  window.addEventListener('scroll', revealGallery, { passive: true });
+  window.addEventListener('resize', revealGallery);
+  // Flush the initial hidden state so direct navigation also transitions.
+  gallery.getBoundingClientRect();
+  revealGallery();
+})();
+
 // Native dialog supplies focus trapping and Escape-to-close behavior.
 (() => {
   const dialog = document.querySelector('.gallery-dialog');
