@@ -160,7 +160,8 @@
             "level": "초급 | 약 3시간",
             "description": "천천히 걸으며 가을 산행을 즐겨요!",
             "people": 2,
-            "capacity": 5
+            "capacity": 5,
+            "status" : "마감"
         },
         {
             "id": "h2",
@@ -168,7 +169,7 @@
             "date": "2026-12-05 (토)",
             "meeting": "서울대 입구",
             "level": "중급 | 약 4시간",
-            "description": "함께 정상까지 도전해 볼 지기를 모집합니다.",
+            "description": "함께 정상까지 도전해 볼 지기를 모집해요.",
             "people": 3,
             "capacity": 5
         },

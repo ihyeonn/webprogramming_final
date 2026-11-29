@@ -73,12 +73,6 @@ a {
     margin: 0 0 12px;
 }
 
-.section-heading > div > p {
-    font-size: 13px;
-    color: #888;
-    margin: 0;
-}
-
 /* RED POINT */
 .story-section .section-heading h2::before,
 .together-section .section-heading h2::before {
@@ -448,11 +442,6 @@ a {
     transition: transform 0.35s ease;
 }
 
-.hiking-card {
-    flex: 0 0 calc((100% - 60px) / 3);
-    min-width: 0;
-}
-
 /* 위엔 캐러셀이고 이건 산행 캐러셀 화살표 */
 .hiking-arrow {
     border: none;
@@ -472,6 +461,8 @@ a {
 }
 
 .hiking-card {
+    flex: 0 0 calc((100% - 60px) / 3);
+    min-width: 0;
     padding: 23px 20px;
     border-top: 2px solid #333;
     border-bottom: 1px solid #ddd;
@@ -559,8 +550,6 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 22px;
 }
 
 .drawer-heading h2 {
@@ -572,12 +561,6 @@ a {
     border: none;
     background: none;
     font-size: 26px;
-}
-
-.drawer-description {
-    color: #888;
-    font-size: 12px;
-    margin: 20px 0;
 }
 
 .application-item {
@@ -616,8 +599,7 @@ a {
 /* RESPONSIVE */
 @media (max-width: 1000px) {
 
-    .post-grid,
-    .hiking-grid {
+    .post-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -874,6 +856,10 @@ a {
 /* 내 산행 활동 */
 .my-hike-section {
     margin-top: 30px;
+}
+
+.my-hike-section + .my-hike-section {
+    margin-top: 90px;
 }
 
 .my-hike-section h3 {

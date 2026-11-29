@@ -9,6 +9,7 @@ let hikes = [];
 
 let selectedCategory = "전체";
 let visiblePostCount = 6;
+let searchKeyword = "";
 let createdHikes = JSON.parse(localStorage.getItem("nacCreatedHikes")) || [];
 let hikingIndex = 0;
 
@@ -57,7 +58,7 @@ fetch("./json/14_NAC_community.json")
 
 // 게시글 화면에 표시하기
 function renderPosts() {
-    const keyword = document.getElementById("searchInput").value.toLowerCase();
+    const keyword = searchKeyword;
 
     const filteredPosts = posts.filter(function(post) {
         const matchCategory = selectedCategory === "전체" || post.category === selectedCategory;
@@ -323,6 +324,15 @@ postFeed.addEventListener("click", function(event) {
     }
 });
 
+// 산행 모집 지난 거 내역
+function isHikeClosed(hike) {
+    const hikeDate = new Date(String(hike.date).substring(0, 10) + "T00:00:00");
+    const today = new Date();
+
+    today.setHours(0, 0, 0, 0);
+
+    return hike.status === "마감" || hikeDate < today;
+}
 
 // 산행 모집 카드 표시
 function renderHikes() {
@@ -336,6 +346,7 @@ function renderHikes() {
             return String(item.id) === id;
         });
 
+        const closed = isHikeClosed(hike);
         const currentPeople = Number(hike.people) + (applied ? 1 : 0);
         const full = !applied && currentPeople >= Number(hike.capacity);
 
@@ -357,9 +368,9 @@ function renderHikes() {
                 <button type="button"
                     class="apply-btn ${applied ? "applied" : ""}"
                     data-id="${escapeHTML(id)}"
-                    ${(mine || full) ? "disabled" : ""}>
+                    ${(mine || closed || full) ? "disabled" : ""}>
 
-                    ${mine ? "내가 등록한 모집글" : applied ? "신청 취소" : full ? "모집 마감" : "지기 신청하기"}
+                    ${mine ? "내가 등록한 모집글" : (closed || full) ? "모집 마감" : applied ? "신청 취소" : "지기 신청하기"}
 
                 </button>
 
@@ -413,7 +424,6 @@ function updateHikingCarousel() {
     next.style.visibility = hikes.length > visibleCount ? "visible" : "hidden";
 }
 
-
 // 지기 신청 및 취소
 hikingList.addEventListener("click", function(event) {
     const button = event.target.closest(".apply-btn");
@@ -424,15 +434,19 @@ hikingList.addEventListener("click", function(event) {
 
     const id = button.dataset.id;
 
+    const hike = hikes.find(function(item) {
+        return String(item.id) === id;
+    });
+
+    if (!hike || isHikeClosed(hike)) {
+        return;
+    }
+
     if (applications.includes(id)) {
         applications = applications.filter(function(item) {
             return item !== id;
         });
     } else {
-        const hike = hikes.find(function(item) {
-            return String(item.id) === id;
-        });
-
         if (Number(hike.people) >= Number(hike.capacity)) {
             return;
         }
@@ -445,7 +459,6 @@ hikingList.addEventListener("click", function(event) {
     renderHikes();
     renderApplications();
 });
-
 
 // 내 신청 내역 표시
 function renderApplications() {
@@ -505,6 +518,8 @@ function renderCreatedHikes() {
 
     createdHikes.forEach(function(hike) {
 
+        const closed = isHikeClosed(hike) || Number(hike.people) >= Number(hike.capacity);
+
         html += `
             <div class="my-created-item">
 
@@ -517,7 +532,7 @@ function renderCreatedHikes() {
                     모집 인원 : ${hike.people} / ${hike.capacity}명
                 </p>
 
-                <span>모집 중</span>
+                <span>${closed ? "모집 마감" : "모집 중"}</span>
 
                 <button type="button"
                     class="delete-my-hike"
