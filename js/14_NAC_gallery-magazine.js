@@ -77,15 +77,15 @@ setupList(
   '#gallery-filters button',
   '#gallery-list li',
   '#gallery .more-btn',
-  6,
-  6,
+  8,
+  8,
 );
 setupList(
   '#magazine-filters button',
   '#magazine-list li',
   '#magazine .more-btn',
-  3,
-  3,
+  6,
+  6,
 );
 
 /*--------좋아요 버튼-------*/
