@@ -238,10 +238,6 @@ h3 {
   background-color: #e7e9e2;
 }
 
-#hero-side img:hover {
-  opacity: 0.7;
-}
-
 /*-----------인증 갤러리--------------*/
 #gallery-list {
   display: flex;
