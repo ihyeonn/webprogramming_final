@@ -1,3 +1,5 @@
+console.log("JS 정상 실행됨");
+
 (function () {
   const activePointImage = "./images/14_banner_point_filled.svg";
   const inactivePointImage = "./images/14_banner_point_unfilled.svg";
