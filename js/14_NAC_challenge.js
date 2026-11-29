@@ -88,7 +88,7 @@ function initMap() {
 }
 
 function getMarkerImage(place) {
-  const src = isCertified(place.id) ? "./images/14_marker_done.svg" : "./images/14_marker_hike.svg";
+  const src = isCertified(place.id) ? "./images/14_marker_done.svg" : "./images/14_marker_mountain.svg";
   return new kakao.maps.MarkerImage(src, new kakao.maps.Size(25, 30), { offset: new kakao.maps.Point(12, 30) });
 }
 
