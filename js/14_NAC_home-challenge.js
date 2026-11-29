@@ -1,5 +1,7 @@
 // Keep Frame 3 variables separate from the home/header scripts.
-(function () {
+(async function () {
+  // JSON?? ??? ?? ? DOM ??? ?????? ?????.
+  if (!(await window.nacHomeReady)) return;
   const challenge = document.querySelector(".challenge");
   if (!challenge) return;
   const content = challenge.querySelector(".challenge-content");

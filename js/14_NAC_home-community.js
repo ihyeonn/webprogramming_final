@@ -1,5 +1,7 @@
 // Frame 6 전용: 다른 홈 스크립트와 변수를 분리합니다.
-(function () {
+(async function () {
+  // JSON?? ??? ?? ? DOM ??? ?????? ?????.
+  if (!(await window.nacHomeReady)) return;
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function startSlide(trackId, direction, startPosition) {

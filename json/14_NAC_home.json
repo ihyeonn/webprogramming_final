@@ -1,0 +1,53 @@
+{
+  "mountains": [
+    {
+      "name": "설악산",
+      "description": "바위 능선을 따라 만나는 새로운 풍경",
+      "image": "./images/gallery-magazine/14_cert1.jpg",
+      "alt": "설악산 산행 사진"
+    },
+    {
+      "name": "북한산",
+      "description": "도시 가까이에서 시작하는 산행",
+      "image": "./images/gallery-magazine/14_cert2.jpg",
+      "alt": "북한산 산행 사진"
+    },
+    {
+      "name": "지리산",
+      "description": "겹겹이 이어지는 능선 위를 걷다",
+      "image": "./images/gallery-magazine/14_cert5.jpg",
+      "alt": "지리산 산행 사진"
+    },
+    {
+      "name": "한라산",
+      "description": "제주에서 만나는 특별한 도전",
+      "image": "./images/gallery-magazine/14_cert6.jpg",
+      "alt": "한라산 산행 사진"
+    },
+    {
+      "name": "덕유산",
+      "description": "계절마다 다른 풍경을 만나는 길",
+      "image": "./images/gallery-magazine/14_cert8.jpg",
+      "alt": "덕유산 산행 사진"
+    }
+  ],
+  "community": {
+    "topImages": [
+      "./images/14_mountain_1.jpg",
+      "./images/14_mountain_2.jpg",
+      "./images/14_mountain_3.jpg",
+      "./images/14_mountain_4.jpg",
+      "./images/14_mountain_5.jpg",
+      "./images/14_gallery_hanok.jpg"
+    ],
+    "bottomImages": [
+      "./images/14_gallery_jar.jpg",
+      "./images/gallery-magazine/14_cert1.jpg",
+      "./images/gallery-magazine/14_cert2.jpg",
+      "./images/gallery-magazine/14_cert4.jpg",
+      "./images/gallery-magazine/14_cert5.jpg",
+      "./images/gallery-magazine/14_cert6.jpg",
+      "./images/gallery-magazine/14_cert8.jpg"
+    ]
+  }
+}
