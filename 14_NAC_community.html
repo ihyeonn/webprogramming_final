@@ -11,36 +11,69 @@
     <meta name="author" content="2410914 정서원" />
 
     <link rel="stylesheet" href="./css/14_NAC_community.css" />
-    <script src="./js/14_NAC_community.js" defer></script>
+    <link rel="stylesheet" href="./css/14_NAC_header.css" />
+    <link rel="stylesheet" href="./css/14_NAC_footer.css" />
+
   </head>
   <body>
-    <!-- HEADER -->
-    <header class="site-header" id="top">
-      <div class="header-inner">
-        <a href="#top" class="brand">
-          <span class="brand-logo">NAC<span>.</span></span>
-          <small>BLACKYAK ALPINE CLUB</small>
-        </a>
 
-        <nav class="header-nav">
-          <a href="#community">BAC 프로그램 / SHOP</a>
-          <a href="./14_NAC_gallery-magazine.html#magazine">매거진</a>
-          <a href="#hiking">명산100버스</a>
-          <a href="#community">아카데미</a>
-          <a href="#hiking">트레일러닝</a>
-          <a href="#community">BAC 센터</a>
-          <a href="#footer">BYN몰</a>
-        </nav>
-      </div>
-    </header>
+    <div id="header"></div>
 
     <!-- MAIN BANNER -->
     <section class="hero">
       <div class="hero-content">
         <p>LOCATION BASED IN YONGSAN, SEOUL</p>
         <h1>산에서 만난 순간,<br />눈송이와 함께 나누는 이야기.</h1>
-        <span>NOONSONGI ALPINE CLUB COMMUNITY</span>
+        <span>NOONSONG ALPINE CLUB COMMUNITY</span>
       </div>
+    </section>
+
+    <!-- EVENT BANNER -->
+    <section class="event-section">
+
+        <button type="button" id="eventPrev" class="event-arrow">
+            〈
+        </button>
+
+        <div class="event-window">
+
+            <div class="event-track" id="eventTrack">
+
+                <!-- 이벤트 1 -->
+                <a href="./14_NAC_gallery-magazine.html#magazine" class="event-slide">
+                    <img src="./images/14_mountain_2.jpg" alt="국내 산행 풍경">
+                    <div class="event-text">
+                        <h2>산악인의 백두대간 종주</h2>
+                        <p>한국의 산에서 만나는 특별한 풍경</p>
+                    </div>
+                </a>
+
+                <!-- 이벤트 2 -->
+                <a href="./14_NAC_gallery-magazine.html#magazine" class="event-slide">
+                    <img src="./images/14_mountain_4.jpg" alt="국내 산행 기록">
+                    <div class="event-text">
+                        <h2>HCC 2026 NAMCHE</h2>
+                        <p>우리나라 산에 담긴 다양한 이야기</p>
+                    </div>
+                </a>
+
+                <!-- 이벤트 3 -->
+                <a href="./14_NAC_gallery-magazine.html#magazine" class="event-slide">
+                    <img src="./images/14_mountain_1.jpg" alt="우리나라의 산 풍경">
+                    <div class="event-text">
+                        <h2>AMA DABLAM 백팩 펀딩 프로젝트</h2>
+                        <p>산행의 경험과 기쁨을 함께 나누어 봐요</p>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+
+        <button type="button" id="eventNext" class="event-arrow">
+            〉
+        </button>
+
     </section>
 
     <main>
@@ -125,76 +158,134 @@
 
       <!-- TOGETHER HIKING -->
       <section class="together-section" id="hiking">
+
         <div class="section-heading">
           <div>
             <h2>같이 산행해요</h2>
             <p>혼자 가기 망설여졌던 산, 새로운 지기와 함께 올라가요.</p>
           </div>
 
-          <button
-            type="button"
-            id="myApplicationBtn"
-            class="my-application-btn"
-          >
-            ☰ 내 지기 신청 내역
+          <div class="hiking-controls">
+            <button type="button" id="hikeWriteBtn" class="hike-write-btn">
+                + 산행 모집하기
+            </button>
+
+            <button type="button" id="myApplicationBtn" class="my-application-btn">
+                ☰ 내 활동
+            </button>
+          </div>
+        </div>
+        
+        <!-- 산행 모집 글쓰기 -->
+        <form id="hikePostForm" class="hike-write-form hidden">
+          <h3>새로운 산행 모집</h3>
+          
+          <div class="hike-form-grid">
+
+            <input type="text" id="hikeMountain"
+                placeholder="산 이름 (예: 북한산)" required>
+
+            <input type="date" id="hikeDate" required>
+
+            <input type="text" id="hikeMeeting"
+                placeholder="집결 장소" required>
+
+            <select id="hikeLevel" required>
+                <option value="초급">초급</option>
+                <option value="중급">중급</option>
+                <option value="고급">고급</option>
+            </select>
+
+            <input type="number" id="hikeCapacity"
+                placeholder="모집 인원" min="2" max="20" value="4" required>
+
+          </div>
+
+          <textarea id="hikeDescription"
+            placeholder="산행 일정과 소개를 작성해 주세요." required></textarea>
+
+          <div class="hike-form-bottom">
+            <button type="button" id="cancelHikeWrite" class="cancel-btn">
+                취소
+            </button>
+
+            <button type="submit" class="hike-submit-btn">
+                모집 글 등록하기
+            </button>
+          </div>
+
+        </form>
+
+
+    <!-- 산행 모집 캐러셀 -->
+        <div class="hiking-carousel">
+
+          <button type="button" id="hikingPrev" class="hiking-arrow">
+            〈
           </button>
+
+          <div class="hiking-window">
+
+              <div id="hikingList" class="hiking-grid">
+                  산행 정보를 불러오는 중입니다.
+              </div>
+
+          </div>
+
+          <button type="button" id="hikingNext" class="hiking-arrow">
+            〉
+          </button>
+
         </div>
 
-        <div id="hikingList" class="hiking-grid">
-          산행 정보를 불러오는 중입니다.
-        </div>
       </section>
+
     </main>
 
-    <!-- APPLICATION DRAWER -->
+    <!-- MY ACTIVITY DRAWER -->
     <div id="drawerOverlay" class="drawer-overlay"></div>
 
     <aside id="applicationDrawer" class="application-drawer" aria-hidden="true">
-      <div class="drawer-heading">
-        <div>
-          <h2>내 지기 신청</h2>
+
+        <div class="drawer-heading">
+            <div>
+                <p class="section-label">MY ACTIVITY</p>
+                <h2>내 산행 활동</h2>
+            </div>
+
+            <button type="button" id="closeDrawer" class="close-btn">×</button>
         </div>
 
-        <button type="button" id="closeDrawer" class="close-btn">×</button>
-      </div>
+        <p class="drawer-description">
+            내가 모집하거나 신청한 산행을 확인할 수 있어요.
+        </p>
 
-      <p class="drawer-description">내가 신청한 산행을 확인할 수 있어요.</p>
 
-      <div id="applicationList" class="application-list"></div>
+      <!-- 내가 올린 모집글 -->
+        <section class="my-hike-section">
+
+            <h3>내가 올린 모집글</h3>
+
+            <div id="createdHikeList" class="my-hike-list"></div>
+
+        </section>
+
+
+        <!-- 내가 신청한 산행 -->
+        <section class="my-hike-section">
+
+            <h3>내가 신청한 산행</h3>
+
+            <div id="applicationList" class="application-list"></div>
+
+        </section>
+
     </aside>
 
-    <!-- FOOTER -->
-    <footer class="site-footer" id="footer">
-      <div class="footer-inner">
-        <div class="footer-main">
-          <div class="footer-brand">
-            <h2>BAC<span>.</span></h2>
-            <strong>BLACKYAK ALPINE CLUB</strong>
-            <p>산에서 만난 순간, 함께 나누는 이야기.</p>
-          </div>
+      <div id="footer"></div>
 
-          <div class="footer-links">
-            <div>
-              <a href="#top">HOME</a>
-              <a href="#community">COMMUNITY</a>
-              <a href="#hiking">TOGETHER HIKING</a>
-            </div>
-
-            <div>
-              <a href="#community">산행 이야기</a>
-              <a href="#hiking">지기 모집</a>
-              <a href="#footer">CONTACT</a>
-            </div>
-          </div>
-
-          <a href="#top" class="top-button">↑</a>
-        </div>
-
-        <div class="footer-bottom">
-          <p>개인정보처리방침　　이용약관</p>
-          <p>Copyright © 2026 NAC COMMUNITY. ALL RIGHTS RESERVED.</p>
-        </div>
-      </div>
-    </footer>
+      <script src="./js/14_NAC_community.js"></script>
+      <script src="./js/14_NAC_header.js"></script>
+      <script src="./js/14_NAC_footer.js"></script>    
   </body>
 </html>
