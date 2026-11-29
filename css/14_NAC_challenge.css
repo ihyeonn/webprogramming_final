@@ -1,12 +1,16 @@
 .cp-body {
   margin: 0;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
   font-family: 'Noto Sans KR', sans-serif;
   color: #1A1E1D;
   background-color: #F6F7F4;
 }
+.cp-viewport {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.cp-viewport > #header { flex-shrink: 0; }
 .cp-main, .cp-main *, .cp-gps, .cp-gps *, .cp-toast { box-sizing: border-box; }
 .cp-main button,
 .cp-main input,
@@ -53,7 +57,7 @@
 .cp-btn {
   border: 1px solid #D5D9D2;
   background-color: #F6F7F4;
-  border-radius: 8px;
+  border-radius: 3px;
   padding: 8px 12px;
   font-size: 14px;
 }
