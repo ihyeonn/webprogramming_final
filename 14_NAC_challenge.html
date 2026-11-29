@@ -1,84 +1,126 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="author" content="14팀 NAC | 김민주(메인 홈), 이유민(챌린지 프로그램), 정서원(매거진+인증 갤러리), 김서현(지기 신청+커뮤니티)">
-  <meta name="description" content="명산100 등산 인증지를 지도에서 찾고 GPS 발도장을 남기는 NAC 챌린지">
-  <title>NAC | 명산100 챌린지</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/14_NAC_challenge.css">
-  <link rel="stylesheet" href="./css/14_NAC_header.css" />
-  <link rel="stylesheet" href="./css/14_NAC_footer.css" />
-</head>
-<body class="cp-body cp-view-map">
-  <div class="cp-viewport">
-    <div id="header"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <section class="cp-main">
-      <div class="cp-toolbar">
-        <h1 class="cp-heading">명산100 챌린지</h1>
-        <div class="cp-progress" id="cpProgress"></div>
-        <div class="cp-actions">
-          <button type="button" id="cpOpenGps" class="cp-btn cp-btn-primary">GPS 인증</button>
-          <button type="button" id="cpMobileToggle" class="cp-btn cp-only-mobile">인증지 검색</button>
-        </div>
-      </div>
+    <meta name="author" content="2513890 이유민" />
+    <meta name="author" content="2514303 김민주" />
+    <meta name="author" content="2516661 김서현" />
+    <meta name="author" content="2410914 정서원" />
 
-      <div class="cp-layout">
-        <aside class="cp-list-wrap" id="cpList">
-          <h2 class="cp-list-title">등산 인증지 찾기</h2>
-          <form class="cp-search" id="cpSearchForm">
-            <label for="cpSearch" class="cp-hidden-label">인증지 검색</label>
-            <input id="cpSearch" type="search" placeholder="인증지 이름 또는 지역">
-            <button type="submit" class="cp-btn">검색</button>
-          </form>
-          <p id="cpSearchStatus" role="status"></p>
-          <ul class="cp-cards" id="cpCards"></ul>
-        </aside>
+    <meta
+      name="description"
+      content="명산100 등산 인증지를 지도에서 찾고 GPS 발도장을 남기는 NAC 챌린지"
+    />
+    <title>NAC | 명산100 챌린지</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/14_NAC_challenge.css" />
+    <link rel="stylesheet" href="./css/14_NAC_header.css" />
+    <link rel="stylesheet" href="./css/14_NAC_footer.css" />
+  </head>
+  <body class="cp-body cp-view-map">
+    <div class="cp-viewport">
+      <div id="header"></div>
 
-        <section class="cp-map-wrap">
-          <div id="cpMap" class="cp-map"></div>
-          <label class="cp-demo"><input type="checkbox" id="cpDemo"> 데모 모드</label>
-          <div class="cp-legend">
-            <span><img src="./images/14_marker_mountain.svg" alt="" width="10"> 미인증</span>
-            <span><img src="./images/14_marker_done.svg" alt="" width="10"> 인증 완료</span>
+      <section class="cp-main">
+        <div class="cp-toolbar">
+          <h1 class="cp-heading">명산100 챌린지</h1>
+          <div class="cp-progress" id="cpProgress"></div>
+          <div class="cp-actions">
+            <button type="button" id="cpOpenGps" class="cp-btn cp-btn-primary">
+              GPS 인증
+            </button>
+            <button
+              type="button"
+              id="cpMobileToggle"
+              class="cp-btn cp-only-mobile"
+            >
+              인증지 검색
+            </button>
           </div>
-        </section>
-      </div>
-    </section>
-  </div>
-
-  <div class="cp-gps" id="cpGps">
-    <div class="cp-gps-sheet">
-      <div class="cp-gps-head">
-        <button type="button" class="cp-circle" id="cpGpsClose">취소</button>
-        <h2>인증 등록</h2>
-        <button type="button" class="cp-circle" id="cpGpsHelpBtn">도움말</button>
-      </div>
-      <div class="cp-gps-body">
-        <p class="cp-help" id="cpGpsHelp" style="display: none;">인증지 반경 안에서 GPS 발도장을 찍을 수 있습니다. 인증 기록은 이 브라우저에 저장됩니다.</p>
-        <div class="cp-gps-bar">
-          <button type="button" id="cpLocate" class="cp-btn cp-btn-primary">내 위치 찾기</button>
-          <span id="cpLocStatus" class="cp-status" role="status"></span>
         </div>
-        <h3 id="cpNearTitle">주변 인증지</h3>
-        <ul class="cp-near" id="cpNear"></ul>
-        <h3>내 인증 기록 <span id="cpHistCount"></span></h3>
-        <ol class="cp-history" id="cpHistory"></ol>
-        <button type="button" id="cpReset" class="cp-btn cp-btn-ghost">인증 기록 초기화</button>
-      </div>
-      <button type="button" class="cp-banner" id="cpBanner">지도에서 근처 인증지 보기 →</button>
-    </div>
-  </div>
 
-  <div id="cpToast" class="cp-toast"></div>
-  <div id="footer"></div>
-  <script src="./js/14_NAC_header.js"></script>
-  <script src="./js/14_NAC_footer.js"></script>
-  <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=98e3712d8adb7f214dbd7c45e0b54dcd&libraries=services,clusterer&autoload=false"></script>
-  <script src="./js/14_NAC_challenge.js"></script>
-</body>
+        <div class="cp-layout">
+          <aside class="cp-list-wrap" id="cpList">
+            <h2 class="cp-list-title">등산 인증지 찾기</h2>
+            <form class="cp-search" id="cpSearchForm">
+              <label for="cpSearch" class="cp-hidden-label">인증지 검색</label>
+              <input
+                id="cpSearch"
+                type="search"
+                placeholder="인증지 이름 또는 지역"
+              />
+              <button type="submit" class="cp-btn">검색</button>
+            </form>
+            <p id="cpSearchStatus" role="status"></p>
+            <ul class="cp-cards" id="cpCards"></ul>
+          </aside>
+
+          <section class="cp-map-wrap">
+            <div id="cpMap" class="cp-map"></div>
+            <label class="cp-demo"
+              ><input type="checkbox" id="cpDemo" /> 데모 모드</label
+            >
+            <div class="cp-legend">
+              <span
+                ><img src="./images/14_marker_mountain.svg" alt="" width="10" />
+                미인증</span
+              >
+              <span
+                ><img src="./images/14_marker_done.svg" alt="" width="10" />
+                인증 완료</span
+              >
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <div class="cp-gps" id="cpGps">
+      <div class="cp-gps-sheet">
+        <div class="cp-gps-head">
+          <button type="button" class="cp-circle" id="cpGpsClose">취소</button>
+          <h2>인증 등록</h2>
+          <button type="button" class="cp-circle" id="cpGpsHelpBtn">
+            도움말
+          </button>
+        </div>
+        <div class="cp-gps-body">
+          <p class="cp-help" id="cpGpsHelp" style="display: none">
+            인증지 반경 안에서 GPS 발도장을 찍을 수 있습니다. 인증 기록은 이
+            브라우저에 저장됩니다.
+          </p>
+          <div class="cp-gps-bar">
+            <button type="button" id="cpLocate" class="cp-btn cp-btn-primary">
+              내 위치 찾기
+            </button>
+            <span id="cpLocStatus" class="cp-status" role="status"></span>
+          </div>
+          <h3 id="cpNearTitle">주변 인증지</h3>
+          <ul class="cp-near" id="cpNear"></ul>
+          <h3>내 인증 기록 <span id="cpHistCount"></span></h3>
+          <ol class="cp-history" id="cpHistory"></ol>
+          <button type="button" id="cpReset" class="cp-btn cp-btn-ghost">
+            인증 기록 초기화
+          </button>
+        </div>
+        <button type="button" class="cp-banner" id="cpBanner">
+          지도에서 근처 인증지 보기 →
+        </button>
+      </div>
+    </div>
+
+    <div id="cpToast" class="cp-toast"></div>
+    <div id="footer"></div>
+    <script src="./js/14_NAC_header.js"></script>
+    <script src="./js/14_NAC_footer.js"></script>
+    <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=98e3712d8adb7f214dbd7c45e0b54dcd&libraries=services,clusterer&autoload=false"></script>
+    <script src="./js/14_NAC_challenge.js"></script>
+  </body>
 </html>
