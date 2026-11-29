@@ -7,12 +7,12 @@
   color: #1A1E1D;
   background-color: #F6F7F4;
 }
-.cp-body * { box-sizing: border-box; }
-.cp-body button,
-.cp-body input { font-family: 'Noto Sans KR', sans-serif; color: #1A1E1D; }
+.cp-main, .cp-main *, .cp-gps, .cp-gps *, .cp-toast { box-sizing: border-box; }
+.cp-main button,
+.cp-main input,
+.cp-gps button { font-family: 'Noto Sans KR', sans-serif; color: #1A1E1D; }
 .cp-hidden-label { position: absolute; left: -9999px; }
 
-.cp-logo,
 .cp-list-title,
 .cp-card-name,
 .cp-ov-head strong,
@@ -21,18 +21,6 @@
 .cp-near-name {
   font-family: 'Noto Serif KR', serif;
 }
-
-.cp-site-header {
-  min-height: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-  background-color: #1A1E1D;
-}
-.cp-site-header a { color: #F6F7F4; text-decoration: none; margin-left: 16px; padding-bottom: 2px; }
-.cp-site-header .cp-logo { margin-left: 0; font-weight: bold; font-size: 18px; }
-.cp-site-header .cp-current { border-bottom: 2px solid #C64932; }
 
 .cp-main {
   flex-grow: 1;
@@ -285,7 +273,6 @@
   color: #F6F7F4;
   font-size: 14px;
 }
-.cp-site-footer { padding: 12px 20px; font-size: 12px; color: #6B716E; border-top: 1px solid #D5D9D2; }
 
 @media screen and (max-width: 768px) {
   .cp-toolbar { gap: 6px; padding: 8px 12px; }
