@@ -1,0 +1,19 @@
+footer {
+  width: 100%;
+  min-height: 235px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #1A1E1D;
+  color: #A7B7B1;
+  flex-direction: column;
+}
+h3{
+    margin: 1px;
+    
+}
+p{
+    margin: 1px;
+    
+}

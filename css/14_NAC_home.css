@@ -1,0 +1,452 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 720px;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #344438;
+}
+
+.hero-background,
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-background {
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  z-index: 0;
+}
+
+.midnight {
+  background-image: url("../images/14_banner_midnight.jpg");
+  opacity: 1;
+}
+
+.morning {
+  background-image: url("../images/14_banner_morning.jpg");
+}
+
+.afternoon {
+  background-image: url("../images/14_banner_afternoon.jpg");
+}
+
+.night {
+  background-image: url("../images/14_banner_night.jpg");
+}
+
+.hero-overlay {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.32));
+  z-index: 2;
+}
+
+.hero-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  opacity: 1;
+  z-index: 3;
+}
+
+.hero-logo h1 {
+  margin: 0;
+  font-family: "Noto Sans KR";
+  font-size: 160px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -9.6px;
+  color: #000;
+}
+
+.hero-logo img {
+  width: 28px;
+  height: 28px;
+}
+
+.ridge-navigation {
+  position: absolute;
+  width: 1312px;
+  height: 340px;
+  right: 64px;
+  bottom: 110px;
+  z-index: 4;
+}
+
+.ridge {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  pointer-events: none;
+}
+
+.point {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.point img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.point:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.point1 {
+  left: 58.4px;
+  top: 210.29px;
+}
+
+.point2 {
+  left: 413.73px;
+  top: 76.57px;
+}
+
+.point3 {
+  left: 769.07px;
+  top: 164px;
+}
+
+.point4 {
+  left: 1124.4px;
+  top: -16px;
+}
+.point:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.point:active {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.scroll-guide {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: #fff;
+  text-decoration: none;
+  z-index: 5;
+}
+
+.scroll-guide:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 10px;
+}
+
+.scroll-icon {
+  position: relative;
+  top: 0;
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.mountain-banner {
+  width: 100%;
+  min-height: 800px;
+  padding: 180px 24px;
+  background-color: rgba(167, 183, 177, 0.251);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.mountain-poem {
+  margin: 0 0 80px;
+  font-family: "Noto Serif KR", serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: #17221d;
+  line-height: 64px;
+  letter-spacing: 0;
+  word-break: keep-all;
+}
+
+.mountain-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.mountain-label {
+  margin: 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #758078;
+  letter-spacing: 2px;
+  line-height: 17px;
+}
+
+.mountain-count {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 120px;
+  font-weight: 400;
+  color: #17221d;
+  letter-spacing: -2px;
+  line-height: 145px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mountain-source {
+  margin: 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #758078;
+  line-height: 14px;
+}
+
+@media (max-width: 640px) {
+  .mountain-banner {
+    min-height: 700px;
+    padding: 140px 24px;
+  }
+
+  .mountain-poem {
+    margin-bottom: 64px;
+    font-size: clamp(16px, 4vw, 24px);
+    line-height: 2;
+  }
+
+  .mountain-count {
+    font-size: clamp(64px, 18vw, 100px);
+    line-height: 1.21;
+  }
+}
+
+
+
+/* NAC brand banner (Frame 2) */
+.nac-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 507px;
+  margin: 0;
+  padding: 0 24px;
+  background-color: #c64932;
+  font-family: "Inter", sans-serif;
+}
+
+.nac-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(3.5px);
+}
+
+.nac-title {
+  margin: 0;
+  color: #000;
+  font-size: 160px;
+  font-weight: 900;
+  line-height: 144px;
+  letter-spacing: -9.6px;
+}
+
+.nac-subtitle {
+  position: relative;
+  text-align: center;
+}
+
+.nac-subtitle p {
+  margin: 0;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 38px;
+  letter-spacing: -1.92px;
+}
+
+.nac-subtitle img {
+  position: absolute;
+  top: -28px;
+  left: calc(50% + 157px);
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+@media (max-width: 640px) {
+  .nac-banner {
+    height: 360px;
+  }
+
+  .nac-title {
+    font-size: clamp(80px, 25vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+
+  .nac-subtitle p {
+    font-size: clamp(16px, 5vw, 24px);
+    line-height: 1.1875;
+    letter-spacing: -0.06em;
+  }
+
+  .nac-subtitle img {
+    left: calc(100% - 14px);
+  }
+}
+
+/* Frame 3: selectors stay inside .challenge to avoid team-section conflicts. */
+.challenge {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 76px min(6.875vw, 99px) 90px min(5.764vw, 83px);
+  background: #f6f7f4;
+  color: #1a1e1d;
+  font-family: "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+}
+.challenge .challenge-label {
+  margin: 0 0 24px;
+  font-family: "Noto Serif KR", serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 38px;
+}
+.challenge .challenge-title {
+  margin: 0;
+  font-size: clamp(32px, 4.445vw, 64px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+.challenge .challenge-content {
+  position: relative;
+  margin-top: 103px;
+  aspect-ratio: 1258 / 1908;
+}
+.challenge .mountain-card {
+  position: absolute;
+  width: 44.5151%;
+  z-index: 1;
+}
+.challenge .card-1 { right: 0; top: 0; }
+.challenge .card-2 { left: 0; top: 30.8700%; }
+.challenge .card-3 { right: 0; top: 61.1635%; }
+.challenge .mountain-image {
+  position: relative;
+  aspect-ratio: 560 / 651;
+  overflow: hidden;
+  background: #a7b7b1;
+}
+.challenge .mountain-image img {
+  position: absolute;
+  top: -7.5%;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 115%;
+  object-fit: cover;
+}
+.challenge .mountain-info { padding-top: 20px; }
+.challenge .mountain-info h3 { margin: 0; font-size: 32px; line-height: 1.4; }
+.challenge .mountain-info p { margin: 6px 0 0; font-size: 24px; line-height: 1.5; }
+.challenge .connection {
+  position: absolute;
+  height: 2px;
+  transform-origin: left center;
+  pointer-events: none;
+}
+.challenge .line-dashed, .challenge .line-solid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  border-top: 2px dashed #999;
+}
+.challenge .line-solid { width: 0; border-top-style: solid; border-top-color: #222; }
+/* Static connectors also work without JavaScript. JS refines their endpoints on resize. */
+.challenge .path-1 { left: 55.4849%; top: 17.0597%; width: 48.0902%; transform: rotate(103.186deg); }
+.challenge .path-2 { left: 44.5151%; top: 47.9298%; width: 47.2394%; transform: rotate(76.572deg); }
+@media (max-width: 700px) {
+  .challenge { padding: 56px 24px 64px; }
+  .challenge .challenge-label { font-size: 22px; margin-bottom: 20px; }
+  .challenge .challenge-title { font-size: 36px; line-height: 1.4; }
+  .challenge .challenge-content { aspect-ratio: auto; margin-top: 48px; }
+  .challenge .mountain-card { position: relative; width: 100%; top: auto; left: auto; right: auto; }
+  .challenge .mountain-card + .connection { position: relative; left: 50%; top: auto; width: 100px; height: 0; margin: 32px 0 132px; transform: rotate(90deg); }
+  .challenge .mountain-info { padding-top: 16px; }
+  .challenge .mountain-info h3 { font-size: 26px; }
+  .challenge .mountain-info p { font-size: 18px; }
+}
+
+/* At 1440px, all coordinates include the header within the 895px frame. */
+.gallery { background: #1a1e1d; overflow: hidden; color: #fff; }
+.gallery-canvas { position: relative; width: 100%; max-width: 1440px; aspect-ratio: 1440 / 895; margin: 0 auto; container-type: inline-size; }
+.gallery-header { position: absolute; top: 5.36%; left: 4.03%; right: 3.75%; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.gallery-header h2 { margin: 0; font: 400 clamp(20px, 2.222cqw, 32px)/1.5 "Noto Serif KR", serif; }
+.gallery-header p { margin: 0; font: 700 clamp(24px, 4.444cqw, 64px)/1.3 "Noto Sans KR", sans-serif; letter-spacing: -0.04em; }
+.gallery-word { position: absolute; font: 700 11.736cqw/1.2 "Noto Sans KR", sans-serif; color: rgba(45, 99, 92, 0.5); white-space: nowrap; }
+.gallery-word.share { top: 21.564%; left: 0; }
+.gallery-word.traditional { top: 44.469%; left: 11.528%; }
+.gallery-word.korea { top: 72.402%; right: 0; }
+.gallery-photo { position: absolute; z-index: 1; display: block; width: 13.611%; aspect-ratio: 1; overflow: hidden; background: #39443e; }
+.gallery-photo-hanok { top: 22.011%; right: 3.75%; }
+.gallery-photo-jar { top: 72.849%; left: 5.625%; }
+.gallery-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 250ms ease; }
+.gallery-photo:hover img, .gallery-photo:focus-visible img { transform: scale(1.08); }
+.gallery-photo:focus-visible, .gallery-close:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+.gallery-dialog { width: min(920px, 92vw); max-height: 92dvh; padding: 56px 20px 20px; border: 1px solid #65786f; background: #1a1e1d; color: #fff; }
+.gallery-dialog::backdrop { background: rgb(0 0 0 / 85%); }
+.gallery-dialog figure { margin: 0; }
+.gallery-expanded { display: block; width: 100%; max-height: 70dvh; object-fit: contain; }
+.gallery-dialog figcaption { margin-top: 16px; font: 400 16px/1.5 "Noto Sans KR", sans-serif; text-align: center; }
+.gallery-close { position: absolute; top: 12px; right: 16px; padding: 6px 10px; border: 0; background: transparent; color: #fff; font: 500 16px/1.5 "Noto Sans KR", sans-serif; cursor: pointer; }
+html.gallery-modal-open { overflow: hidden; }
+@media (max-width: 700px) {
+  .gallery-canvas { min-height: 680px; aspect-ratio: auto; }
+  .gallery-header { top: 32px; left: 24px; right: 24px; display: block; }
+  .gallery-header h2 { font-size: 22px; }
+  .gallery-header p { margin-top: 20px; font-size: clamp(26px, 6.5vw, 40px); }
+  .gallery-word { font-size: 12cqw; }
+  .gallery-word.share { top: 235px; left: 5%; }
+  .gallery-word.traditional { top: 380px; left: 3%; font-size: 10.8cqw; }
+  .gallery-word.korea { top: 530px; right: 5%; }
+  .gallery-photo { width: clamp(100px, 25%, 150px); }
+  .gallery-photo-hanok { top: 225px; right: 6%; }
+  .gallery-photo-jar { top: 490px; left: 6%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-photo img { transition: none; }
+}

@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NAC | 인증 갤러리/매거진</title>
+
+    <meta name="author" content="2513890 이유민" />
+    <meta name="author" content="2514303 김민주" />
+    <meta name="author" content="2516661 김서현" />
+    <meta name="author" content="2410914 정서원" />
+
+    <link rel="stylesheet" href="./css/14_NAC_gallery-magazine.css" />
+  </head>
+  <body>
+    <section id="banner">
+      <div id="banner-content">
+        <p>NAC GALLERY | MAGAZINE</p>
+        <h1>산과 함께하는 사람들</h1>
+        <span>인증 갤러리와 매거진을 한곳에서</span>
+      </div>
+    </section>
+
+    <article>
+      <section id="top">
+        <ul id="anchor-tabs">
+          <li><a href="#top">전체</a></li>
+          <li><a href="#gallery">인증 갤러리</a></li>
+          <li><a href="#magazine">매거진</a></li>
+        </ul>
+
+        <div id="hero">
+          <figure id="hero-main">
+            <img
+              src="./images/gallery-magazine/14_mag1.jpg"
+              alt="대표 기사 이미지"
+              width="800"
+              height="450"
+            />
+            <figcaption>
+              <small>이번 주 주목할 만한 기사</small>
+              <h2>14좌 산악인의 백두대간 종주</h2>
+              <a href="#magazine">매거진 보러가기</a>
+            </figcaption>
+          </figure>
+
+          <aside id="hero-side">
+            <h3>이번 주 인기 인증샷</h3>
+            <ul>
+              <li>
+                <img
+                  src="./images/gallery-magazine/14_photo1.jpg"
+                  alt="인증샷 1"
+                  width="150"
+                  height="150"
+                />
+              </li>
+              <li>
+                <img
+                  src="./images/gallery-magazine/14_photo2.jpg"
+                  alt="인증샷 2"
+                  width="150"
+                  height="150"
+                />
+              </li>
+              <li>
+                <img
+                  src="./images/gallery-magazine/14_photo3.jpg"
+                  alt="인증샷 3"
+                  width="150"
+                  height="150"
+                />
+              </li>
+              <li>
+                <img
+                  src="./images/gallery-magazine/14_photo4.jpg"
+                  alt="인증샷 4"
+                  width="150"
+                  height="150"
+                />
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+      <section id="gallery">
+        <h2>인증 갤러리</h2>
+
+        <ul id="gallery-filters">
+          <li>
+            <button type="button" class="on" data-filter="all">전체</button>
+          </li>
+          <li><button type="button" data-filter="new">최신</button></li>
+          <li><button type="button" data-filter="popular">인기</button></li>
+        </ul>
+
+        <ul id="gallery-list">
+          <li class="big" data-category="popular">
+            <figure>
+              <a href="#">
+                <img
+                  src="./images/gallery-magazine/14_cert1.jpg"
+                  alt="설악산 인증샷"
+                  width="400"
+                  height="400"
+                />
+              </a>
+              <figcaption>
+                <h3>설악산</h3>
+                <p class="cert-user">@mountainlover</p>
+                <div class="cert-actions">
+                  <button type="button" class="like-btn">
+                    <span class="like-heart">♡</span>
+                    <span class="like-count">250</span>
+                  </button>
+                  <span class="comment-count">댓글 30</span>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+
+          <li data-category="popular">
+            <figure>
+              <a href="#">
+                <img
+                  src="./images/gallery-magazine/14_cert2.jpg"
+                  alt="북한산 인증샷"
+                  width="200"
+                  height="200"
+                />
+              </a>
+              <figcaption>
+                <h3>북한산</h3>
+                <p class="cert-user">@hiker</p>
+                <div class="cert-actions">
+                  <button type="button" class="like-btn">
+                    <span class="like-heart">♡</span>
+                    <span class="like-count">120</span>
+                  </button>
+                  <span class="comment-count">댓글 8</span>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+
+          <li data-category="new">
+            <figure>
+              <a href="#">
+                <img
+                  src="./images/gallery-magazine/14_cert3.jpg"
+                  alt="관악산 인증샷"
+                  width="200"
+                  height="200"
+                />
+              </a>
+              <figcaption>
+                <h3>관악산</h3>
+                <p class="cert-user">@mt_loVer</p>
+                <div class="cert-actions">
+                  <button type="button" class="like-btn">
+                    <span class="like-heart">♡</span>
+                    <span class="like-count">53</span>
+                  </button>
+                  <span class="comment-count">댓글 2</span>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+
+          <li data-category="new">
+            <figure>
+              <a href="#">
+                <img
+                  src="./images/gallery-magazine/14_cert4.jpg"
+                  alt="도봉산 인증샷"
+                  width="200"
+                  height="200"
+                />
+              </a>
+              <figcaption>
+                <h3>도봉산</h3>
+                <p class="cert-user">@mounntt</p>
+                <div class="cert-actions">
+                  <button type="button" class="like-btn">
+                    <span class="like-heart">♡</span>
+                    <span class="like-count">32</span>
+                  </button>
+                  <span class="comment-count">댓글 5</span>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+
+          <li data-category="normal">
+            <figure>
+              <a href="#">
+                <img
+                  src="./images/gallery-magazine/14_cert5.jpg"
+                  alt="지리산 인증샷"
+                  width="200"
+                  height="200"
+                />
+              </a>
+              <figcaption>
+                <h3>지리산</h3>
+                <p class="cert-user">@hiker</p>
+                <div class="cert-actions">
+                  <button type="button" class="like-btn">
+                    <span class="like-heart">♡</span>
+                    <span class="like-count">90</span>
+                  </button>
+                  <span class="comment-count">댓글 9</span>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+
+          <li class="big" data-category="new">
+            <figure>
+              <a href="#">
+                <img
+                  src="./images/gallery-magazine/14_cert6.jpg"
+                  alt="한라산 인증샷"
+                  width="200"
+                  height="200"
+                />
+              </a>
+              <figcaption>
+                <h3>한라산</h3>
+                <p class="cert-user">@MTmt</p>
+                <div class="cert-actions">
+                  <button type="button" class="like-btn">
+                    <span class="like-heart">♡</span>
+                    <span class="like-count">14</span>
+                  </button>
+                  <span class="comment-count">댓글 2</span>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+
+          <li data-category="popular">
+            <figure>
+              <a href="#">
+                <img
+                  src="./images/gallery-magazine/14_cert7.jpg"
+                  alt="팔공산 인증샷"
+                  width="200"
+                  height="200"
+                />
+              </a>
+              <figcaption>
+                <h3>팔공산</h3>
+                <p class="cert-user">@mounmountt</p>
+                <div class="cert-actions">
+                  <button type="button" class="like-btn">
+                    <span class="like-heart">♡</span>
+                    <span class="like-count">241</span>
+                  </button>
+                  <span class="comment-count">댓글 21</span>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+
+          <li data-category="normal">
+            <figure>
+              <a href="#">
+                <img
+                  src="./images/gallery-magazine/14_cert8.jpg"
+                  alt="덕유산 인증샷"
+                  width="200"
+                  height="200"
+                />
+              </a>
+              <figcaption>
+                <h3>덕유산</h3>
+                <p class="cert-user">@hiker____hi</p>
+                <div class="cert-actions">
+                  <button type="button" class="like-btn">
+                    <span class="like-heart">♡</span>
+                    <span class="like-count">23</span>
+                  </button>
+                  <span class="comment-count">댓글 1</span>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+
+        <p class="more-box">
+          <!--중앙 정렬하려고-->
+          <button type="button" class="more-btn">더보기</button>
+        </p>
+      </section>
+      <section id="magazine">
+        <h2>매거진</h2>
+
+        <ul id="magazine-filters">
+          <li>
+            <button type="button" class="on" data-filter="all">전체</button>
+          </li>
+          <li>
+            <button type="button" data-filter="program">프로그램 가이드</button>
+          </li>
+          <li><button type="button" data-filter="news">NAC NEWS</button></li>
+          <li><button type="button" data-filter="gear">NEW GEAR</button></li>
+          <li>
+            <button type="button" data-filter="people">NAC PEOPLE</button>
+          </li>
+        </ul>
+
+        <ul id="magazine-list">
+          <li data-category="program">
+            <a href="#">
+              <figure>
+                <img
+                  src="./images/gallery-magazine/14_mag1.jpg"
+                  alt="14좌 산악인의 백두대간 종주 썸네일"
+                  width="300"
+                  height="225"
+                />
+                <figcaption>
+                  <small class="category">프로그램 가이드</small>
+                  <h3>14좌 산악인의 백두대간 종주</h3>
+                  <p>
+                    <small>2024. 01. 26 | NAC익스트림팀<br />읽음 18.209</small>
+                  </p>
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+
+          <li data-category="news">
+            <a href="#">
+              <figure>
+                <img
+                  src="./images/gallery-magazine/14_mag2.jpg"
+                  alt="HCC 2026 NAMCHE 썸네일"
+                  width="300"
+                  height="225"
+                />
+                <figcaption>
+                  <small class="category">NAC NEWS</small>
+                  <h3>HCC 2026 NAMCHE</h3>
+                  <p>
+                    <small>2026. 07. 31 | NAC익스트림팀<br />읽음 4,953</small>
+                  </p>
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+
+          <li data-category="gear">
+            <a href="#">
+              <figure>
+                <img
+                  src="./images/gallery-magazine/14_mag3.jpg"
+                  alt="AMA DABLAM 백팩 펀딩 프로젝트 썸네일"
+                  width="300"
+                  height="225"
+                />
+                <figcaption>
+                  <small class="category">NEW GEAR</small>
+                  <h3>AMA DABLAM 백팩 펀딩 프로젝트</h3>
+                  <p>
+                    <small>2025. 08. 13 | BAC익스트림팀<br />읽음 20,290</small>
+                  </p>
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+
+          <li data-category="people">
+            <a href="#">
+              <figure>
+                <img
+                  src="./images/gallery-magazine/14_mag4.jpg"
+                  alt="이도현, IFSC 월드컵 우승 썸네일"
+                  width="300"
+                  height="225"
+                />
+                <figcaption>
+                  <small class="category">NAC PEOPLE</small>
+                  <h3>이도현, IFSC 월드컵 우승</h3>
+                  <p>
+                    <small>2024. 10. 15 | BAC익스트림팀<br />읽음 2,818</small>
+                  </p>
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+
+          <li data-category="program">
+            <a href="#">
+              <figure>
+                <img
+                  src="./images/gallery-magazine/14_mag5.jpg"
+                  alt="'인천 섬산 20' 출간 썸네일"
+                  width="300"
+                  height="225"
+                />
+                <figcaption>
+                  <small class="category">프로그램 가이드</small>
+                  <h3>'인천 섬산 20' 출간</h3>
+                  <p>
+                    <small>2025. 01. 23 | BAC익스트림팀<br />읽음 16,767</small>
+                  </p>
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+
+          <li data-category="news">
+            <a href="#">
+              <figure>
+                <img
+                  src="./images/gallery-magazine/14_mag6.jpg"
+                  alt="히말라야에서 진심을 만나다!-2026 블랙야크 히말라야 광고 촬영 현장. 썸네일"
+                  width="300"
+                  height="225"
+                />
+                <figcaption>
+                  <small class="category">NAC NEWS</small>
+                  <h3>
+                    히말라야에서 진심을 만나다!-2026 블랙야크 히말라야 광고 촬영
+                    현장.
+                  </h3>
+                  <p>
+                    <small>2026. 03. 23 | BAC익스트림팀<br />읽음 5,201</small>
+                  </p>
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+        </ul>
+        <p class="more-box">
+          <!--중앙 정렬하려고-->
+          <button type="button" class="more-btn">더보기</button>
+        </p>
+      </section>
+    </article>
+
+    <!--인증샷 자세히 보여지게-->
+    <div id="photo-modal">
+      <div id="photo-modal-box">
+        <button type="button" id="modal-close">X</button>
+        <img id="modal-img" src="" alt="" />
+        <div id="modal-info">
+          <h3 id="modal-title"></h3>
+          <p id="modal-user"></p>
+          <p id="modal-likes"></p>
+        </div>
+      </div>
+    </div>
+    <script src="./js/14_NAC_gallery-magazine.js"></script>
+  </body>
+</html>

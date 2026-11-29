@@ -1,0 +1,406 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', 'Noto Serif KR', sans-serif;
+  background-color: white;
+  color: #252525;
+}
+/*------article 상세--------*/
+article {
+  max-width: 1380px;
+  margin: 0 10%;
+  padding: 0 35px 100px;
+}
+/*링크 모양*/
+article a {
+  color: #1a1e1d;
+  text-decoration: none;
+}
+article a:hover {
+  font-weight: 600;
+}
+/*리스트 모양*/
+article li {
+  list-style: none;
+}
+article ul {
+  margin: 0;
+  padding: 0;
+}
+/*이미지 너비 제한*/
+article img {
+  max-width: 100%;
+}
+article figure {
+  margin: 0;
+}
+/*---- # 요소 틀 상세----*/
+#banner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 440px;
+  background: #777; /*나중에 이쁘게 수정하기!!!!!!!!!!*/
+}
+
+#top {
+  padding-top: 100px;
+}
+#gallery,
+#magazine {
+  margin: 0;
+  padding-top: 200px;
+}
+#gallery h2,
+#magazine h2 {
+  font-size: 29px;
+  text-align: center;
+  margin: 0 0 35px;
+}
+h3 {
+  font-size: 18px;
+}
+
+/*-------배너--------*/
+#banner-content {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 10%;
+  padding: 0 35px 65px;
+  color: white;
+}
+
+#banner-content p {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 1.5px; /*자간 넓게*/
+}
+
+#banner-content h1 {
+  margin: 18px 0;
+  font-size: 40px;
+  line-height: 1.4;
+}
+#banner-content span {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/*-----앵커 탭, 필터-----*/
+#anchor-tabs,
+#gallery-filters,
+#magazine-filters {
+  display: flex;
+  justify-content: flex-start;
+  border-bottom: 1px solid #ddd;
+  margin: 0 0 35px;
+}
+
+#anchor-tabs li,
+#gallery-filters li,
+#magazine-filters li {
+  margin: 0 30px 0 0;
+}
+
+#anchor-tabs a,
+#gallery-filters button,
+#magazine-filters button {
+  display: block;
+  position: relative;
+  top: 0;
+  padding: 10px 0;
+  font-size: 14px;
+  color: #777;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid white;
+}
+
+#anchor-tabs a:hover,
+#gallery-filters button:hover,
+#magazine-filters button:hover {
+  top: -4px;
+  color: #222;
+  border-bottom-color: #e32119;
+}
+
+/*---------hero----------*/
+#hero {
+  display: flex;
+  align-items: stretch;
+}
+/* 대표 기사 (왼쪽)*/
+#hero-main {
+  position: relative; /*main 사진 위 글씨의 기준이 되도록*/
+  width: 64%;
+  margin: 0 4% 0 0;
+  border-radius: 5px;
+}
+
+#hero-main img {
+  display: block;
+  width: 100%;
+  height: 30vw;
+  object-fit: cover;
+  background-color: #e7e9e2;
+}
+
+#hero-main figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 24px;
+  background-color: #252525;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.5s ease; /*애니메이션, 천천히 뜨게*/
+}
+
+#hero-main:hover figcaption {
+  opacity: 1;
+}
+
+#hero-main figcaption h2 {
+  margin: 4px 0 20px;
+  font-size: 22px;
+}
+
+#hero-main figcaption a {
+  color: white;
+  font-size: 12px;
+  border: 1px solid white;
+  border-radius: 5px;
+  padding: 6px 10px;
+  transition: background-color 0.5s ease; /*애니메이션, 천천히 뜨게*/
+}
+
+#hero-main figcaption a:hover {
+  background-color: white;
+  color: #252525;
+}
+
+/*인기인증샷 (오른쪽 2*2) */
+#hero-side {
+  display: flex;
+  flex-direction: column; /*남은 높이 꽉꽉 채워라*/
+  width: 32%;
+}
+
+#hero-side h3 {
+  margin: 0 0 16px;
+}
+
+#hero-side ul {
+  display: flex;
+  flex-wrap: wrap;
+  flex-grow: 1;
+  align-content: space-between;
+}
+
+#hero-side li {
+  /*2행으로 정렬*/
+  width: 46%;
+  height: 48%;
+  margin: 0 4% 0 0;
+}
+
+#hero-side img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  background-color: #e7e9e2;
+}
+
+#hero-side img:hover {
+  opacity: 0.7;
+}
+
+/*-----------인증 갤러리--------------*/
+#gallery-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+}
+#gallery-list h3 {
+  margin: 0 0 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+#gallery-list .cert-user {
+  margin: 0;
+  font-size: 12px;
+  color: #777;
+}
+#gallery-list .cert-actions {
+  margin-top: 18px;
+}
+#gallery-list li {
+  width: 25%;
+  padding: 15px;
+}
+#gallery-list li.big {
+  width: 50%;
+}
+#gallery-list img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 5px;
+  background-color: #e7e9e2;
+}
+#gallery-list figcaption {
+  padding: 17px 0 22px;
+  border-bottom: 1px solid #ddd;
+}
+
+.like-btn {
+  padding: 0;
+  margin-right: 20px;
+  font-size: 12px;
+  color: #777;
+  background: none;
+  border: 0;
+}
+.like-btn.on {
+  color: #df392d;
+  font-weight: bold;
+}
+.comment-count {
+  font-size: 12px;
+  color: #777;
+}
+
+/*더 보기 버튼*/
+.more-box {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.more-btn {
+  padding: 12px 40px;
+  font-size: 12px;
+  background: white;
+  border: 1px solid #333;
+  border-radius: 5px;
+}
+.more-btn:hover {
+  background-color: #252525;
+  color: white;
+}
+
+/*-----------매거진------------*/
+#magazine-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+}
+
+/*카드 하나*/
+#magazine-list li {
+  width: 33%;
+  padding: 0 15px 35px;
+}
+
+#magazine-list img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 5px;
+  background-color: #e7e9e2;
+}
+
+#magazine-list figcaption {
+  padding: 17px 0 22px;
+  border-bottom: 1px solid #ddd;
+}
+/*카드 글자*/
+#magazine-list .category {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 400;
+  color: #777f53;
+}
+
+#magazine-list h3 {
+  /*한 줄 넘치면 밑에 줄로 가게*/
+  margin: 0 0 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+#magazine-list p {
+  margin: 0;
+  color: #777;
+  font-size: 12px;
+}
+
+#magazine-list a:hover h3,
+#magazine-list a:hover .category,
+#magazine-list a:hover p {
+  font-weight: bold;
+}
+
+/*-----인증샷 상세 팝업-------*/
+#photo-modal {
+  display: none; /*안보임*/
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  opacity: 0.6;
+  z-index: 100; /*다른 요소들보다 위에 뜸*/
+  justify-content: center;
+  align-items: center;
+}
+#photo-modal-box {
+  position: relative;
+  width: 90%;
+  max-width: 560px;
+  background-color: white;
+  border-radius: 5px;
+}
+
+#modal-img {
+  display: block;
+  width: 100%;
+  max-height: 60vw;
+  object-fit: cover;
+}
+#modal-info {
+  padding: 20px 24px 24px;
+}
+#modal-info h3 {
+  margin: 0 0 8px;
+}
+#modal-user {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #777;
+}
+#modal-likes {
+  margin: 0;
+  font-size: 13px;
+}
+#modal-close {
+  position: absolute;
+  top: 12px;
+  right: 32px;
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+  background-color: white;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}

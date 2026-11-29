@@ -1,5 +1,5 @@
 // 인증지 파일, 인증 기준, 지도에서 쓰는 상태를 모아둠.
-const DATA_URL = "14_NAC_challenge.json";
+const DATA_URL = "./json/14_NAC_challenge.json";
 const STORAGE_KEY = "nacCertRecords";
 const PROGRAM_ID = "m100";
 const CERT_RADIUS = 200; // 시연용 반경(m)
@@ -88,7 +88,7 @@ function initMap() {
 }
 
 function getMarkerImage(place) {
-  const src = isCertified(place.id) ? "14_marker_done.svg" : "14_marker_hike.svg";
+  const src = isCertified(place.id) ? "./images/14_marker_done.svg" : "./images/14_marker_hike.svg";
   return new kakao.maps.MarkerImage(src, new kakao.maps.Size(25, 30), { offset: new kakao.maps.Point(12, 30) });
 }
 
