@@ -10,7 +10,7 @@ header.innerHTML = `
         <a href="./14_NAC_community.html">커뮤니티</a>
       </nav>
       <div class="jigi-menu">
-        <button type="button" class="jigi-button" aria-expanded="false" aria-controls="jigi-panel">나의 지기들 <span class="jigi-chevron" aria-hidden="true">⌄</span></button>
+        <button type="button" class="jigi-button" aria-expanded="false" aria-controls="jigi-panel">나의 지기들</button>
         <section id="jigi-panel" class="jigi-panel" aria-labelledby="jigi-title" hidden>
           <div class="jigi-heading"><h2 id="jigi-title">나의 산행 활동</h2></div>
           <div class="jigi-list" aria-live="polite"></div>

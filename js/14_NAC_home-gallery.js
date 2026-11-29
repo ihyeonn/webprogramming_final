@@ -3,6 +3,19 @@
   const gallery = document.querySelector('#gallery.gallery');
   if (!gallery) return;
 
+  // Keep photo pairs aligned after font loading and responsive resizing.
+  const canvas = gallery.querySelector('.gallery-canvas');
+  const share = gallery.querySelector('.gallery-word.share');
+  const korea = gallery.querySelector('.gallery-word.korea');
+  function alignPhotos() {
+    canvas.style.setProperty('--share-width', share.getBoundingClientRect().width + 'px');
+    canvas.style.setProperty('--korea-width', korea.getBoundingClientRect().width + 'px');
+  }
+  const wordObserver = new ResizeObserver(alignPhotos);
+  wordObserver.observe(share);
+  wordObserver.observe(korea);
+  alignPhotos();
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const words = gallery.querySelectorAll('.gallery-word span');
   for (let i = 0; i < words.length; i++) {

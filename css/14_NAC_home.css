@@ -488,7 +488,20 @@ html.gallery-modal-open { overflow: hidden; }
   .gallery-photo:hover img, .gallery-photo:focus-visible img { transform: none; }
 }
 
-.home-photo-credits { padding: 20px max(24px, calc((100% - 1200px) / 2)); background: #f6f7f4; color: #344438; font: 14px/1.7 "Noto Sans KR", sans-serif; }
-.home-photo-credits summary { cursor: pointer; }
-.home-photo-credits a { color: inherit; text-underline-offset: 3px; }
-.home-photo-credits ul { padding-left: 20px; }
+/* Match each photo pair to the word on the opposite row. */
+.gallery-canvas { --photo-gap: 24px; --share-width: 39%; --korea-width: 39%; }
+.gallery-photo { aspect-ratio: auto; height: 13.611cqw; }
+.gallery-photo-valley, .gallery-photo-trail { width: calc((var(--share-width) - var(--photo-gap)) / 2); }
+.gallery-photo-summit, .gallery-photo-ridge { width: calc((var(--korea-width) - var(--photo-gap)) / 2); }
+.gallery-photo-valley { left: 0; }
+.gallery-photo-trail { left: calc((var(--share-width) + var(--photo-gap)) / 2); }
+.gallery-photo-summit { right: 0; }
+.gallery-photo-ridge { right: calc((var(--korea-width) + var(--photo-gap)) / 2); }
+@media (max-width: 1000px) {
+  .gallery-canvas { --photo-gap: 16px; }
+  .gallery-word.share { left: 0; }
+  .gallery-word.korea { top: 490px; right: 0; }
+  .gallery-word.together { top: 350px; }
+  .gallery-photo { height: clamp(80px, 18cqw, 150px); }
+  .gallery-photo-summit, .gallery-photo-ridge { top: 185px; }
+}

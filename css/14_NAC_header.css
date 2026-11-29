@@ -97,8 +97,6 @@
   cursor: pointer; white-space: nowrap;
 }
 .header .jigi-button:hover, .header .jigi-button[aria-expanded="true"] { background: #2d635c; }
-.header .jigi-chevron { transition: transform 160ms ease; }
-.header .jigi-button[aria-expanded="true"] .jigi-chevron { transform: rotate(180deg); }
 .header .jigi-panel {
   position: absolute; right: 0; top: calc(100% + 12px);
   width: 320px; max-width: calc(100vw - 32px); box-sizing: border-box;
@@ -130,9 +128,6 @@
   .header .header-inner { padding: 0 10px; }
   .header .nav { gap: 7px; }
   .header .jigi-button { padding: 0 7px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .header .jigi-chevron { transition: none; }
 }
 
 .header .jigi-group { margin-top: 18px; }
