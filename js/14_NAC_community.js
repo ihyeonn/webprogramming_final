@@ -23,7 +23,6 @@ likedPosts = likedPosts.map(String);
 bookmarkedPosts = bookmarkedPosts.map(String);
 applications = applications.map(String);
 
-// 입력한 내용을 안전하게 표시하기
 function escapeHTML(text) {
     return String(text)
         .replace(/&/g, "&amp;")
@@ -33,7 +32,7 @@ function escapeHTML(text) {
         .replace(/'/g, "&#039;");
 }
 
-// JSON 데이터 불러오기
+// JSON 데이터 불러오는 거임
 fetch("./json/14_NAC_community.json")
     .then(function(response) {
         if (!response.ok) {
@@ -56,7 +55,7 @@ fetch("./json/14_NAC_community.json")
     });
 
 
-// 게시글 화면에 표시하기
+// 게시글 화면에 표시 잘 보이게!!
 function renderPosts() {
     const keyword = searchKeyword;
 
@@ -175,7 +174,7 @@ function renderPosts() {
     }
 }
 
-// EVENT SLIDE
+// 이벤트 슬라이드 되는 부분
 const eventTrack = document.getElementById("eventTrack");
 const eventSlides = document.querySelectorAll(".event-slide");
 
@@ -196,17 +195,17 @@ function showEvent(index) {
         "translateX(-" + currentEvent * 100 + "%)";
 }
 
-// 이전 배너
+// 전 꺼
 document.getElementById("eventPrev").addEventListener("click", function() {
     showEvent(currentEvent - 1);
 });
 
-// 다음 배너
+// 다음 꺼
 document.getElementById("eventNext").addEventListener("click", function() {
     showEvent(currentEvent + 1);
 });
 
-// 카테고리 선택
+// 카테고리 선택하기
 document.querySelectorAll(".category-btn").forEach(function(button) {
     button.addEventListener("click", function() {
         document.querySelectorAll(".category-btn").forEach(function(btn) {
@@ -221,7 +220,7 @@ document.querySelectorAll(".category-btn").forEach(function(button) {
     });
 });
 
-// 게시글 검색
+// 게시글 검색하는 거
 document.getElementById("searchInput").addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
         event.preventDefault();
@@ -233,14 +232,14 @@ document.getElementById("searchInput").addEventListener("keydown", function(even
     }
 });
 
-// 더보기 버튼 클릭
+// 더보기 버튼 누르는 거
 document.getElementById("loadMoreBtn").addEventListener("click", function() {
     visiblePostCount += 6;
     renderPosts();
 });
 
 
-// 글쓰기 창 열기
+// 글쓰기 창 오픈
 document.getElementById("writeBtn").addEventListener("click", function() {
     postForm.classList.toggle("hidden");
 });
@@ -253,7 +252,7 @@ document.getElementById("cancelWrite").addEventListener("click", function() {
 });
 
 
-// 게시글 등록
+// 게시글 등록하기
 postForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -384,7 +383,7 @@ function renderHikes() {
 }
 
 
-// 캐러셀 이동 위치 계산
+// 캐러셀 이동 위치 (위치 정도)
 function updateHikingCarousel() {
 
     const card = hikingList.querySelector(".hiking-card");

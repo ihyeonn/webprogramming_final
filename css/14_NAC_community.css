@@ -23,7 +23,7 @@ a {
 }
 
 
-/* MAIN BANNER */
+/* 메인배너 >> 사진 고민고민*/
 .hero {
     height: 440px;
     position: relative;
@@ -60,7 +60,7 @@ a {
 }
 
 
-/* SECTION HEADING */
+/* 섹션 해딩 */
 .section-heading {
     display: flex;
     align-items: flex-end;
@@ -73,7 +73,7 @@ a {
     margin: 0 0 12px;
 }
 
-/* RED POINT */
+/* 점 */
 .story-section .section-heading h2::before,
 .together-section .section-heading h2::before {
     content: "";
@@ -87,7 +87,7 @@ a {
 }
 
 
-/* COMMUNITY SECTION */
+/* 커뮤니티 */
 .story-section,
 .together-section {
     max-width: 1380px;
@@ -95,13 +95,12 @@ a {
     padding: 0 35px;
 }
 
-/* 제목과 필터 사이 간격 */
 .story-section .section-heading {
     margin-bottom: 15px;
 }
 
 
-/* CATEGORY MENU */
+/* 카테고리 메뉴 */
 .community-tools {
     max-width: none;
     margin: 0 0 25px;
@@ -165,7 +164,7 @@ a {
 }
 
 
-/* WRITE FORM */
+/* 글쓰기 */
 .write-form {
     max-width: none;
     margin: 0 0 25px;
@@ -217,7 +216,7 @@ a {
 }
 
 
-/* POST GRID */
+/* 포스트 칸 -- 갤러리랑 맞춤 */
 .post-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -315,7 +314,7 @@ a {
 }
 
 
-/* MORE BUTTON */
+/* 더보기 */
 .more-box {
     text-align: center;
     margin: 40px 0 0;
@@ -343,7 +342,7 @@ a {
 }
 
 
-/* COMMENT */
+/* 댓글 */
 .comment-section {
     margin-top: 22px;
     padding-top: 15px;
@@ -410,7 +409,7 @@ a {
 }
 
 
-/* TOGETHER HIKING */
+/* 같이 산행해요 */
 .together-section {
     border-top: 1px solid #ddd;
     padding-top: 65px;
@@ -512,7 +511,7 @@ a {
 }
 
 
-/* MY APPLICATION DRAWER */
+/* 내 내역 부분 */
 .drawer-overlay {
     position: fixed;
     inset: 0;
@@ -596,7 +595,7 @@ a {
 }
 
 
-/* RESPONSIVE */
+/* 반응형 추가 */
 @media (max-width: 1000px) {
 
     .post-grid {
@@ -663,7 +662,7 @@ a {
     }
 
 }
-/* EVENT BANNER */
+/* 이벤트 배너 추가함! 이건 보더 둥글게 X */
 .event-section {
     max-width: 1380px;
     margin: 35px auto 0;
@@ -685,7 +684,7 @@ a {
     transition: transform 0.4s ease;
 }
 
-/* 각각의 배너 */
+/* 각 배너 */
 .event-slide {
     position: relative;
     display: block;
@@ -749,7 +748,7 @@ a {
     color: #e32119;
 }
 
-/* 모바일 */
+/* 모바일일 때 반응형 (수정 버전) */
 @media (max-width: 650px) {
     .event-section {
         padding: 0 15px;
@@ -853,7 +852,7 @@ a {
     font-size: 12px;
 }
 
-/* 내 산행 활동 */
+/* 내 산행 활동 >> 내 내역에서 보는 거임 */
 .my-hike-section {
     margin-top: 30px;
 }
