@@ -266,9 +266,7 @@ h3 {
   width: 25%;
   padding: 15px;
 }
-#gallery-list li.big {
-  width: 50%;
-}
+
 #gallery-list img {
   display: block;
   width: 100%;
