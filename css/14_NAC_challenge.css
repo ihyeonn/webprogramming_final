@@ -54,7 +54,10 @@
   overflow: hidden;
 }
 .cp-bar span { display: block; height: 100%; background-color: #2D635C; }
-18px;
+.cp-btn {
+  border: 1px solid #D5D9D2;
+  background-color: #F6F7F4;
+  border-radius: 8px;
   padding: 8px 12px;
   font-size: 14px;
 }
