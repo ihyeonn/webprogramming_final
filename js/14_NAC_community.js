@@ -9,6 +9,8 @@ let hikes = [];
 
 let selectedCategory = "전체";
 let visiblePostCount = 6;
+let createdHikes = JSON.parse(localStorage.getItem("nacCreatedHikes")) || [];
+let hikingIndex = 0;
 
 let savedPosts = JSON.parse(localStorage.getItem("nacPosts")) || [];
 let likedPosts = JSON.parse(localStorage.getItem("nacLikes")) || [];
@@ -40,11 +42,12 @@ fetch("./json/14_NAC_community.json")
     })
     .then(function(data) {
         posts = data.posts.concat(savedPosts);
-        hikes = data.hikes;
+        hikes = createdHikes.concat(data.hikes);
 
         renderPosts();
         renderHikes();
         renderApplications();
+        renderCreatedHikes();
     })
     .catch(function(error) {
         postFeed.innerHTML = "데이터를 불러오지 못했습니다. VS Code의 Live Server로 실행해 주세요.";
@@ -170,6 +173,37 @@ function renderPosts() {
         loadMoreBtn.style.display = "none";
     }
 }
+
+// EVENT SLIDE
+const eventTrack = document.getElementById("eventTrack");
+const eventSlides = document.querySelectorAll(".event-slide");
+
+let currentEvent = 0;
+
+// 배너 이동
+function showEvent(index) {
+
+    if (index >= eventSlides.length) {
+        currentEvent = 0;
+    } else if (index < 0) {
+        currentEvent = eventSlides.length - 1;
+    } else {
+        currentEvent = index;
+    }
+
+    eventTrack.style.transform =
+        "translateX(-" + currentEvent * 100 + "%)";
+}
+
+// 이전 배너
+document.getElementById("eventPrev").addEventListener("click", function() {
+    showEvent(currentEvent - 1);
+});
+
+// 다음 배너
+document.getElementById("eventNext").addEventListener("click", function() {
+    showEvent(currentEvent + 1);
+});
 
 // 카테고리 선택
 document.querySelectorAll(".category-btn").forEach(function(button) {
@@ -298,6 +332,10 @@ function renderHikes() {
         const id = String(hike.id);
         const applied = applications.includes(id);
 
+        const mine = createdHikes.some(function(item) {
+            return String(item.id) === id;
+        });
+
         const currentPeople = Number(hike.people) + (applied ? 1 : 0);
         const full = !applied && currentPeople >= Number(hike.capacity);
 
@@ -319,9 +357,9 @@ function renderHikes() {
                 <button type="button"
                     class="apply-btn ${applied ? "applied" : ""}"
                     data-id="${escapeHTML(id)}"
-                    ${full ? "disabled" : ""}>
+                    ${(mine || full) ? "disabled" : ""}>
 
-                    ${applied ? "신청 취소" : full ? "모집 마감" : "지기 신청하기"}
+                    ${mine ? "내가 등록한 모집글" : applied ? "신청 취소" : full ? "모집 마감" : "지기 신청하기"}
 
                 </button>
 
@@ -330,6 +368,49 @@ function renderHikes() {
     });
 
     hikingList.innerHTML = html;
+
+    updateHikingCarousel();
+}
+
+
+// 캐러셀 이동 위치 계산
+function updateHikingCarousel() {
+
+    const card = hikingList.querySelector(".hiking-card");
+
+    const prev = document.getElementById("hikingPrev");
+    const next = document.getElementById("hikingNext");
+
+    if (!card) {
+        prev.style.visibility = "hidden";
+        next.style.visibility = "hidden";
+        return;
+    }
+
+    let visibleCount = 3;
+
+    if (window.innerWidth <= 650) {
+        visibleCount = 1;
+    } else if (window.innerWidth <= 1000) {
+        visibleCount = 2;
+    }
+
+    const maxIndex = Math.max(0, hikes.length - visibleCount);
+
+    if (hikingIndex > maxIndex) {
+        hikingIndex = maxIndex;
+    }
+
+    const gap = parseFloat(getComputedStyle(hikingList).gap) || 0;
+    const move = (card.offsetWidth + gap) * hikingIndex;
+
+    hikingList.style.transform = "translateX(-" + move + "px)";
+
+    prev.disabled = hikingIndex === 0;
+    next.disabled = hikingIndex >= maxIndex;
+
+    prev.style.visibility = hikes.length > visibleCount ? "visible" : "hidden";
+    next.style.visibility = hikes.length > visibleCount ? "visible" : "hidden";
 }
 
 
@@ -409,6 +490,47 @@ function renderApplications() {
     applicationList.innerHTML = html;
 }
 
+// 내가 올린 모집글 표시
+function renderCreatedHikes() {
+
+    const createdHikeList = document.getElementById("createdHikeList");
+
+    if (createdHikes.length === 0) {
+        createdHikeList.innerHTML =
+            '<div class="empty-message">아직 작성한 모집글이 없습니다.</div>';
+        return;
+    }
+
+    let html = "";
+
+    createdHikes.forEach(function(hike) {
+
+        html += `
+            <div class="my-created-item">
+
+                <h4>${escapeHTML(hike.mountain)} 산행</h4>
+
+                <p>
+                    날짜 : ${escapeHTML(hike.date)}<br>
+                    장소 : ${escapeHTML(hike.meeting)}<br>
+                    난이도 : ${escapeHTML(hike.level)}<br>
+                    모집 인원 : ${hike.people} / ${hike.capacity}명
+                </p>
+
+                <span>모집 중</span>
+
+                <button type="button"
+                    class="delete-my-hike"
+                    data-id="${escapeHTML(hike.id)}">
+                    모집글 삭제
+                </button>
+
+            </div>
+        `;
+    });
+
+    createdHikeList.innerHTML = html;
+}
 
 // 신청 내역에서 취소
 document.getElementById("applicationList").addEventListener("click", function(event) {
@@ -487,4 +609,122 @@ postFeed.addEventListener("submit", function(event) {
     localStorage.setItem("nacComments", JSON.stringify(comments));
 
     renderPosts();
+});
+
+// 산행 모집 글쓰기 열기
+document.getElementById("hikeWriteBtn").addEventListener("click", function() {
+    document.getElementById("hikePostForm").classList.toggle("hidden");
+});
+
+
+// 모집글 작성 취소
+document.getElementById("cancelHikeWrite").addEventListener("click", function() {
+
+    document.getElementById("hikePostForm").reset();
+
+    document.getElementById("hikePostForm").classList.add("hidden");
+});
+
+
+// 모집글 등록
+document.getElementById("hikePostForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const newHike = {
+        id: "my-hike-" + Date.now(),
+        mountain: document.getElementById("hikeMountain").value.trim(),
+        date: document.getElementById("hikeDate").value,
+        meeting: document.getElementById("hikeMeeting").value.trim(),
+        level: document.getElementById("hikeLevel").value,
+        description: document.getElementById("hikeDescription").value.trim(),
+        people: 0,
+        capacity: Number(document.getElementById("hikeCapacity").value)
+    };
+
+    createdHikes.unshift(newHike);
+    hikes.unshift(newHike);
+
+    localStorage.setItem("nacCreatedHikes", JSON.stringify(createdHikes));
+
+    hikingIndex = 0;
+
+    renderHikes();
+    renderCreatedHikes();
+
+    document.getElementById("hikePostForm").reset();
+    document.getElementById("hikePostForm").classList.add("hidden");
+
+});
+// 내가 올린 모집글 삭제
+document.getElementById("createdHikeList").addEventListener("click", function(event) {
+
+    const button = event.target.closest(".delete-my-hike");
+
+    if (!button) {
+        return;
+    }
+
+    const id = button.dataset.id;
+
+    if (!confirm("이 모집글을 삭제할까요?")) {
+        return;
+    }
+
+    createdHikes = createdHikes.filter(function(hike) {
+        return String(hike.id) !== id;
+    });
+
+    hikes = hikes.filter(function(hike) {
+        return String(hike.id) !== id;
+    });
+
+    applications = applications.filter(function(item) {
+        return item !== id;
+    });
+
+    localStorage.setItem("nacCreatedHikes", JSON.stringify(createdHikes));
+    localStorage.setItem("nacApplications", JSON.stringify(applications));
+
+    renderHikes();
+    renderCreatedHikes();
+    renderApplications();
+
+});
+
+// 산행 모집 이전 카드
+document.getElementById("hikingPrev").addEventListener("click", function() {
+
+    if (hikingIndex > 0) {
+        hikingIndex--;
+        updateHikingCarousel();
+    }
+
+});
+
+
+// 산행 모집 다음 카드
+document.getElementById("hikingNext").addEventListener("click", function() {
+
+    let visibleCount = 3;
+
+    if (window.innerWidth <= 650) {
+        visibleCount = 1;
+    } else if (window.innerWidth <= 1000) {
+        visibleCount = 2;
+    }
+
+    const maxIndex = Math.max(0, hikes.length - visibleCount);
+
+    if (hikingIndex < maxIndex) {
+        hikingIndex++;
+        updateHikingCarousel();
+    }
+
+});
+
+
+// 화면 크기가 바뀌면 카드 위치 다시 계산
+window.addEventListener("resize", function() {
+    updateHikingCarousel();
 });

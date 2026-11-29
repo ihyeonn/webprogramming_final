@@ -23,59 +23,6 @@ a {
 }
 
 
-/* HEADER */
-.site-header {
-    height: 90px;
-    background: white;
-    border-bottom: 1px solid #eee;
-}
-
-.header-inner {
-    max-width: 1400px;
-    height: 100%;
-    margin: auto;
-    padding: 0 35px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 35px;
-}
-
-.brand {
-    flex-shrink: 0;
-}
-
-.brand-logo {
-    font-size: 32px;
-    font-weight: 900;
-    letter-spacing: -2px;
-}
-
-.brand-logo span,
-.footer-brand h2 span {
-    color: #e32119;
-}
-
-.brand small {
-    display: block;
-    font-size: 8px;
-    letter-spacing: 1px;
-}
-
-.header-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex: 1;
-    gap: 20px;
-}
-
-.header-nav a {
-    font-size: 13px;
-    white-space: nowrap;
-}
-
-
 /* MAIN BANNER */
 .hero {
     height: 440px;
@@ -184,6 +131,7 @@ a {
     color: #777;
     padding: 10px 0;
     font-size: 14px;
+    border-radius: 5px;
 }
 
 .category-btn.active {
@@ -219,6 +167,7 @@ a {
     border: 1px solid #333;
     padding: 10px 17px;
     font-size: 12px;
+    border-radius: 5px;
 }
 
 
@@ -385,6 +334,7 @@ a {
     background: white;
     border: 1px solid #333;
     font-size: 13px;
+    border-radius: 5px;
 }
 
 .more-btn:hover {
@@ -477,13 +427,48 @@ a {
     border: 1px solid #333;
     padding: 12px 17px;
     font-size: 12px;
-    border-radius: 3px;
+    border-radius: 5px;
+}
+
+.hiking-carousel {
+    display: grid;
+    grid-template-columns: 35px minmax(0, 1fr) 35px;
+    align-items: center;
+    gap: 12px;
+}
+
+.hiking-window {
+    width: 100%;
+    overflow: hidden;
 }
 
 .hiking-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
     gap: 30px;
+    transition: transform 0.35s ease;
+}
+
+.hiking-card {
+    flex: 0 0 calc((100% - 60px) / 3);
+    min-width: 0;
+}
+
+/* 위엔 캐러셀이고 이건 산행 캐러셀 화살표 */
+.hiking-arrow {
+    border: none;
+    background: none;
+    color: #333;
+    font-size: 25px;
+    padding: 5px;
+}
+
+.hiking-arrow:hover {
+    color: #e32119;
+}
+
+.hiking-arrow:disabled {
+    color: #ccc;
+    cursor: default;
 }
 
 .hiking-card {
@@ -628,104 +613,16 @@ a {
 }
 
 
-/* FOOTER */
-.site-footer {
-    background: #1d2024;
-    color: white;
-    margin-top: 100px;
-}
-
-.footer-inner {
-    max-width: 1400px;
-    margin: auto;
-    padding: 65px 35px 25px;
-}
-
-.footer-main {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding-bottom: 100px;
-}
-
-.footer-brand h2 {
-    font-size: 32px;
-    margin: 0 0 15px;
-}
-
-.footer-brand strong {
-    font-size: 14px;
-}
-
-.footer-brand p {
-    font-size: 12px;
-    color: #aaa;
-    margin-top: 20px;
-}
-
-.footer-links {
-    display: flex;
-    gap: 80px;
-}
-
-.footer-links div {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.footer-links a {
-    font-size: 13px;
-    color: #aaa;
-}
-
-.top-button {
-    width: 55px;
-    height: 55px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: white;
-    color: #222;
-    border-radius: 50%;
-    font-size: 25px;
-}
-
-.footer-bottom {
-    border-top: 1px solid #484b4f;
-    padding-top: 20px;
-    color: #888;
-    font-size: 11px;
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-}
-
-
 /* RESPONSIVE */
 @media (max-width: 1000px) {
-
-    .header-inner {
-        flex-direction: column;
-        justify-content: center;
-        gap: 12px;
-        height: auto;
-        padding: 15px;
-    }
-
-    .site-header {
-        height: auto;
-    }
-
-    .header-nav {
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-    }
 
     .post-grid,
     .hiking-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hiking-card {
+        flex: 0 0 calc((100% - 20px) / 2);
     }
 }
 
@@ -764,10 +661,17 @@ a {
         flex: 1;
     }
 
-    .post-grid,
+    .post-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    }
+
     .hiking-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
+    gap: 15px;
+    }
+
+    .hiking-card {
+    flex: 0 0 100%;
     }
 
     .section-heading {
@@ -776,16 +680,240 @@ a {
         gap: 20px;
     }
 
-    .footer-main {
-        flex-direction: column;
-        gap: 40px;
+}
+/* EVENT BANNER */
+.event-section {
+    max-width: 1380px;
+    margin: 35px auto 0;
+    padding: 0 35px;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 배너 영역 */
+.event-window {
+    overflow: hidden;
+    width: 100%;
+}
+
+.event-track {
+    display: flex;
+    transition: transform 0.4s ease;
+}
+
+/* 각각의 배너 */
+.event-slide {
+    position: relative;
+    display: block;
+    flex: 0 0 100%;
+    height: 175px;
+    overflow: hidden;
+    color: white;
+    text-decoration: none;
+}
+
+/* 배너 사진 */
+.event-slide img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    left: 0;
+    top: 0;
+}
+
+/* 사진 위 어두운 효과 */
+.event-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.05)
+    );
+}
+
+/* 배너 글자 */
+.event-text {
+    position: relative;
+    z-index: 1;
+    padding: 30px 40px;
+}
+
+.event-text h2 {
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.event-text p {
+    font-size: 12px;
+    margin: 0;
+}
+
+/* 좌우 화살표 */
+.event-arrow {
+    border: none;
+    background: none;
+    color: #333;
+    font-size: 27px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.event-arrow:hover {
+    color: #e32119;
+}
+
+/* 모바일 */
+@media (max-width: 650px) {
+    .event-section {
+        padding: 0 15px;
+        grid-template-columns: 25px minmax(0, 1fr) 25px;
+        gap: 5px;
     }
 
-    .footer-links {
-        gap: 35px;
+    .event-slide {
+        height: 140px;
     }
 
-    .footer-bottom {
-        flex-direction: column;
+    .event-text {
+        padding: 25px 20px;
     }
+
+    .event-text h2 {
+        font-size: 17px;
+    }
+
+    .event-text p {
+        font-size: 10px;
+    }
+
+    .event-arrow {
+        font-size: 20px;
+    }
+
+    .hiking-controls {
+    width: 100%;
+    }
+
+    .hiking-controls button {
+    flex: 1;
+    }
+
+    .hike-form-grid {
+    grid-template-columns: 1fr;
+    }
+
+}
+/* 산행 모집 글쓰기 */
+.hiking-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.hike-write-btn {
+    background: #e32119;
+    color: white;
+    border: 1px solid #e32119;
+    padding: 12px 17px;
+    font-size: 12px;
+    border-radius: 3px;
+}
+
+.hike-write-form {
+    margin-bottom: 30px;
+    padding: 25px;
+    border: 1px solid #ddd;
+}
+
+.hike-write-form h3 {
+    margin: 0 0 20px;
+    font-size: 18px;
+}
+
+.hike-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.hike-form-grid input,
+.hike-form-grid select,
+.hike-write-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    font-size: 13px;
+    background: white;
+}
+
+.hike-write-form textarea {
+    height: 100px;
+    margin-top: 12px;
+    resize: vertical;
+}
+
+.hike-form-bottom {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.hike-submit-btn {
+    background: #e32119;
+    color: white;
+    border: 1px solid #e32119;
+    padding: 10px 20px;
+    font-size: 12px;
+}
+
+/* 내 산행 활동 */
+.my-hike-section {
+    margin-top: 30px;
+}
+
+.my-hike-section h3 {
+    font-size: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.my-created-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.my-created-item h4 {
+    margin: 0 0 10px;
+    font-size: 15px;
+}
+
+.my-created-item p {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.my-created-item span {
+    color: #B3261E;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.delete-my-hike {
+    width: 100%;
+    padding: 9px;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+    background: white;
+    font-size: 11px;
+}
+
+.delete-my-hike:hover {
+    color: #e32119;
+    border-color: #e32119;
 }

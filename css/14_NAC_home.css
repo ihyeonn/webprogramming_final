@@ -6,6 +6,12 @@ body {
   margin: 0;
 }
 
+/* Shared home content width; header/footer keep their own styles. */
+main > section {
+  --home-gutter: max(24px, calc((100% - 1200px) / 2));
+  font-family: "Noto Sans KR", sans-serif;
+}
+
 .hero {
   position: relative;
   width: 100%;
@@ -80,24 +86,27 @@ body {
 
 .ridge-navigation {
   position: absolute;
-  width: 1312px;
-  height: 340px;
-  right: 64px;
+  width: min(1312px, calc(100% - 48px));
+  aspect-ratio: 1312 / 340;
+  left: 50%;
+  transform: translateX(-50%);
   bottom: 110px;
   z-index: 4;
 }
 
 .ridge {
   position: absolute;
-  top: 24px;
+  top: 7.0588%;
   left: 0;
+  width: 100%;
+  height: auto;
   pointer-events: none;
 }
 
 .point {
   position: absolute;
-  width: 80px;
-  height: 80px;
+  width: 6.0976%;
+  aspect-ratio: 1;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -117,23 +126,23 @@ body {
 }
 
 .point1 {
-  left: 58.4px;
-  top: 210.29px;
+  left: 4.4512%;
+  top: 61.85%;
 }
 
 .point2 {
-  left: 413.73px;
-  top: 76.57px;
+  left: 31.5343%;
+  top: 22.5206%;
 }
 
 .point3 {
-  left: 769.07px;
-  top: 164px;
+  left: 58.6181%;
+  top: 48.2353%;
 }
 
 .point4 {
-  left: 1124.4px;
-  top: -16px;
+  left: 85.7012%;
+  top: -4.7059%;
 }
 .point:hover {
   background-color: rgba(255, 255, 255, 0.15);
@@ -175,8 +184,7 @@ body {
 
 .mountain-banner {
   width: 100%;
-  min-height: 800px;
-  padding: 180px 24px;
+  padding: 100px 24px;
   background-color: rgba(167, 183, 177, 0.251);
   display: flex;
   flex-direction: column;
@@ -235,8 +243,7 @@ body {
 
 @media (max-width: 640px) {
   .mountain-banner {
-    min-height: 700px;
-    padding: 140px 24px;
+    padding: 64px 24px;
   }
 
   .mountain-poem {
@@ -329,9 +336,9 @@ body {
 
 /* Frame 3: selectors stay inside .challenge to avoid team-section conflicts. */
 .challenge {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 76px min(6.875vw, 99px) 90px min(5.764vw, 83px);
+  width: 100%;
+  margin: 0;
+  padding: 90px var(--home-gutter);
   background: #f6f7f4;
   color: #1a1e1d;
   font-family: "Noto Sans KR", sans-serif;
@@ -340,20 +347,20 @@ body {
 .challenge .challenge-label {
   margin: 0 0 24px;
   font-family: "Noto Serif KR", serif;
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 400;
-  line-height: 38px;
+  line-height: 1.3;
 }
 .challenge .challenge-title {
   margin: 0;
-  font-size: clamp(32px, 4.445vw, 64px);
+  font-size: clamp(28px, 3.334vw, 40px);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.3;
   letter-spacing: -0.04em;
 }
 .challenge .challenge-content {
   position: relative;
-  margin-top: 103px;
+  margin-top: 64px;
   aspect-ratio: 1258 / 1908;
 }
 .challenge .mountain-card {
@@ -380,8 +387,8 @@ body {
   object-fit: cover;
 }
 .challenge .mountain-info { padding-top: 20px; }
-.challenge .mountain-info h3 { margin: 0; font-size: 32px; line-height: 1.4; }
-.challenge .mountain-info p { margin: 6px 0 0; font-size: 24px; line-height: 1.5; }
+.challenge .mountain-info h3 { margin: 0; font-size: 24px; line-height: 1.3; }
+.challenge .mountain-info p { margin: 6px 0 0; font-size: 16px; line-height: 1.6; }
 .challenge .connection {
   position: absolute;
   height: 2px;
@@ -402,21 +409,21 @@ body {
 @media (max-width: 700px) {
   .challenge { padding: 56px 24px 64px; }
   .challenge .challenge-label { font-size: 22px; margin-bottom: 20px; }
-  .challenge .challenge-title { font-size: 36px; line-height: 1.4; }
+  .challenge .challenge-title { font-size: clamp(28px, 5vw, 36px); line-height: 1.3; }
   .challenge .challenge-content { aspect-ratio: auto; margin-top: 48px; }
   .challenge .mountain-card { position: relative; width: 100%; top: auto; left: auto; right: auto; }
   .challenge .mountain-card + .connection { position: relative; left: 50%; top: auto; width: 100px; height: 0; margin: 32px 0 132px; transform: rotate(90deg); }
   .challenge .mountain-info { padding-top: 16px; }
-  .challenge .mountain-info h3 { font-size: 26px; }
-  .challenge .mountain-info p { font-size: 18px; }
+  .challenge .mountain-info h3 { font-size: 24px; }
+  .challenge .mountain-info p { font-size: 16px; }
 }
 
-/* At 1440px, all coordinates include the header within the 895px frame. */
-.gallery { background: #1a1e1d; overflow: hidden; color: #fff; }
-.gallery-canvas { position: relative; width: 100%; max-width: 1440px; aspect-ratio: 1440 / 895; margin: 0 auto; container-type: inline-size; }
-.gallery-header { position: absolute; top: 5.36%; left: 4.03%; right: 3.75%; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
-.gallery-header h2 { margin: 0; font: 400 clamp(20px, 2.222cqw, 32px)/1.5 "Noto Serif KR", serif; }
-.gallery-header p { margin: 0; font: 700 clamp(24px, 4.444cqw, 64px)/1.3 "Noto Sans KR", sans-serif; letter-spacing: -0.04em; }
+/* Full-width background with a shared 1200px content canvas. */
+.gallery { padding: 90px 24px; background: #1a1e1d; overflow: hidden; color: #fff; }
+.gallery-canvas { position: relative; width: 100%; max-width: 1200px; aspect-ratio: 1440 / 895; margin: 0 auto; container-type: inline-size; }
+.gallery-header { position: absolute; top: 0; left: 0; right: 0; flex-wrap: wrap; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.gallery-header h2 { margin: 0; font: 400 clamp(20px, 2cqw, 24px)/1.3 "Noto Serif KR", serif; }
+.gallery-header p { margin: 0; font: 700 clamp(28px, 3.334cqw, 40px)/1.3 "Noto Sans KR", sans-serif; letter-spacing: -0.04em; }
 .gallery-word { position: absolute; font: 700 11.736cqw/1.2 "Noto Sans KR", sans-serif; color: rgba(45, 99, 92, 0.5); white-space: nowrap; }
 .gallery-word.share { top: 21.564%; left: 0; }
 .gallery-word.traditional { top: 44.469%; left: 11.528%; }
@@ -450,9 +457,10 @@ body {
 .gallery-dialog figcaption { margin-top: 16px; font: 400 16px/1.5 "Noto Sans KR", sans-serif; text-align: center; }
 .gallery-close { position: absolute; top: 12px; right: 16px; padding: 6px 10px; border: 0; background: transparent; color: #fff; font: 500 16px/1.5 "Noto Sans KR", sans-serif; cursor: pointer; }
 html.gallery-modal-open { overflow: hidden; }
-@media (max-width: 700px) {
+@media (max-width: 1000px) {
+  .gallery { padding: 64px 24px; }
   .gallery-canvas { min-height: 680px; aspect-ratio: auto; }
-  .gallery-header { top: 32px; left: 24px; right: 24px; display: block; }
+  .gallery-header { top: 0; left: 0; right: 0; display: block; }
   .gallery-header h2 { font-size: 22px; }
   .gallery-header p { margin-top: 20px; font-size: clamp(26px, 6.5vw, 40px); }
   .gallery-word { font-size: 12cqw; }
