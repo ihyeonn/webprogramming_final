@@ -414,18 +414,18 @@ main > section {
 .gallery-header p { margin: 0; font: 700 clamp(28px, 3.334cqw, 40px)/1.3 "Noto Sans KR", sans-serif; letter-spacing: -0.04em; }
 .gallery-word { position: absolute; font: 700 11.736cqw/1.2 "Noto Sans KR", sans-serif; color: rgba(45, 99, 92, 0.5); white-space: nowrap; }
 .gallery-word.share { top: 21.564%; left: 0; }
-.gallery-word.traditional { top: 44.469%; left: 11.528%; }
+.gallery-word.together { top: 44.469%; left: 11.528%; }
 .gallery-word.korea { top: 72.402%; right: 0; }
 .gallery-photo { position: absolute; z-index: 1; display: block; width: 13.611%; aspect-ratio: 1; overflow: hidden; background: #39443e; }
-.gallery-photo-hanok { top: 22.011%; right: 3.75%; }
-.gallery-photo-jar { top: 72.849%; left: 5.625%; }
+.gallery-photo-summit { top: 22.011%; right: 3.75%; }
+.gallery-photo-valley { top: 72.849%; left: 5.625%; }
 .gallery-photo-ridge { top: 22.011%; right: 20%; }
 .gallery-photo-trail { top: 72.849%; left: 22%; }
 .gallery-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 250ms ease; }
 .gallery-word span { display: inline-block; transition: transform 0.3s ease-in-out; }
 /* Keep the edge-aligned words inside the canvas during hover. */
 .gallery-word.share span { transform-origin: left center; }
-.gallery-word.traditional span, .gallery-word.korea span { transform-origin: right center; }
+.gallery-word.together span, .gallery-word.korea span { transform-origin: right center; }
 .gallery-motion-ready .gallery-word,
 .gallery-motion-ready .gallery-photo {
   opacity: 0;
@@ -435,9 +435,9 @@ main > section {
 .gallery-visible .gallery-word,
 .gallery-visible .gallery-photo { opacity: 1; transform: translateY(0); }
 .gallery-visible .share { transition-delay: 0s; }
-.gallery-visible .gallery-photo-hanok { transition-delay: 0.25s; }
-.gallery-visible .traditional { transition-delay: 0.5s; }
-.gallery-visible .gallery-photo-jar { transition-delay: 0.75s; }
+.gallery-visible .gallery-photo-summit { transition-delay: 0.25s; }
+.gallery-visible .together { transition-delay: 0.5s; }
+.gallery-visible .gallery-photo-valley { transition-delay: 0.75s; }
 .gallery-visible .korea { transition-delay: 1s; }
 .gallery-photo:focus-visible, .gallery-close:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
 .gallery-dialog { width: min(920px, 92vw); max-height: 92dvh; padding: 56px 20px 20px; border: 1px solid #65786f; background: #1a1e1d; color: #fff; }
@@ -455,11 +455,11 @@ html.gallery-modal-open { overflow: hidden; }
   .gallery-header p { margin-top: 20px; font-size: clamp(26px, 6.5vw, 40px); }
   .gallery-word { font-size: 12cqw; }
   .gallery-word.share { top: 185px; left: 5%; }
-  .gallery-word.traditional { top: 420px; left: 3%; font-size: 10.8cqw; }
+  .gallery-word.together { top: 420px; left: 3%; font-size: 10.8cqw; }
   .gallery-word.korea { top: 530px; right: 5%; }
   .gallery-photo { width: clamp(100px, 25%, 150px); }
-  .gallery-photo-hanok { top: 260px; right: 6%; }
-  .gallery-photo-jar { top: 490px; left: 6%; }
+  .gallery-photo-summit { top: 260px; right: 6%; }
+  .gallery-photo-valley { top: 490px; left: 6%; }
   .gallery-photo-ridge { top: 260px; right: calc(6% + clamp(100px, 25%, 150px) + 16px); }
   .gallery-photo-trail { top: 490px; left: calc(6% + clamp(100px, 25%, 150px) + 16px); }
   .gallery-word.korea { top: 610px; }
@@ -487,3 +487,8 @@ html.gallery-modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .gallery-photo:hover img, .gallery-photo:focus-visible img { transform: none; }
 }
+
+.home-photo-credits { padding: 20px max(24px, calc((100% - 1200px) / 2)); background: #f6f7f4; color: #344438; font: 14px/1.7 "Noto Sans KR", sans-serif; }
+.home-photo-credits summary { cursor: pointer; }
+.home-photo-credits a { color: inherit; text-underline-offset: 3px; }
+.home-photo-credits ul { padding-left: 20px; }
