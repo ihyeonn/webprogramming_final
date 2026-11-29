@@ -146,7 +146,7 @@ function updateProgress() {
 function makeOverlay(item) {
   const place = item.place;
   const done = isCertified(place.id);
-  let stateHtml = `<p>미인증 (시연 기준 반경 ${CERT_RADIUS}m)</p>`;
+  let stateHtml = `<p>미인증 (인증 반경 ${CERT_RADIUS}m)</p>`;
   if (done) stateHtml = '<p class="cp-ov-done">인증 완료</p>';
 
   let demoHtml = "";
