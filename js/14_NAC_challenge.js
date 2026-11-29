@@ -2,6 +2,7 @@
 const DATA_URL = "./json/14_NAC_challenge.json";
 const STORAGE_KEY = "nacCertRecords";
 const PROGRAM_ID = "m100";
+const CHALLENGE_TOTAL = 100;
 const CERT_RADIUS = 200; // 시연용 반경(m)
 
 let places = [];
@@ -136,9 +137,9 @@ function updateProgress() {
   const label = demoMode ? "시연 진행률" : "인증 진행률";
   const records = getRecords().filter(isCurrentRecord);
   const count = places.filter(place => records.some(record => record.placeId === place.id)).length;
-  const percent = places.length ? Math.round(count / places.length * 100) : 0;
+  const percent = Math.round(count / CHALLENGE_TOTAL * 100);
   document.getElementById("cpProgress").innerHTML = `
-    ${label} ${count}/${places.length}
+    ${label} ${count}/${CHALLENGE_TOTAL}
     <span class="cp-bar"><span style="width: ${percent}%;"></span></span>`;
 }
 
