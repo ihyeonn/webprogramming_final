@@ -3,31 +3,31 @@
     {
       "name": "설악산",
       "description": "바위 능선을 따라 만나는 새로운 풍경",
-      "image": "./images/home/seoraksan.jpg",
+      "image": "./images/14_banner_seoraksan.jpg",
       "alt": "설악산 산행 사진"
     },
     {
       "name": "북한산",
       "description": "도시 가까이에서 시작하는 산행",
-      "image": "./images/home/bukhansan.jpg",
+      "image": "./images/14_banner_bukhansan.jpg",
       "alt": "북한산 산행 사진"
     },
     {
       "name": "지리산",
       "description": "겹겹이 이어지는 능선 위를 걷다",
-      "image": "./images/home/jirisan.jpg",
+      "image": "./images/14_banner_jirisan.jpg",
       "alt": "지리산 산행 사진"
     },
     {
       "name": "한라산",
       "description": "제주에서 만나는 특별한 도전",
-      "image": "./images/home/hallasan.jpg",
+      "image": "./images/14_banner_hallasan.jpg",
       "alt": "한라산 산행 사진"
     },
     {
       "name": "덕유산",
       "description": "계절마다 다른 풍경을 만나는 길",
-      "image": "./images/home/deogyusan.jpg",
+      "image": "./images/14_banner_deogyusan.jpg",
       "alt": "덕유산 산행 사진"
     }
   ],
@@ -35,19 +35,19 @@
     "topImages": [
       "./images/14_mountain_1.jpg",
       "./images/14_mountain_2.jpg",
-      "./images/home/bukhansan.jpg",
-      "./images/home/jirisan.jpg",
-      "./images/home/seoraksan.jpg",
-      "./images/home/hallasan.jpg"
+      "./images/14_banner_bukhansan.jpg",
+      "./images/14_banner_jirisan.jpg",
+      "./images/14_banner_seoraksan.jpg",
+      "./images/14_banner_hallasan.jpg"
     ],
     "bottomImages": [
-      "./images/home/deogyusan.jpg",
-      "./images/home/seoraksan.jpg",
+      "./images/14_banner_deogyusan.jpg",
+      "./images/14_banner_seoraksan.jpg",
       "./images/14_mountain_2.jpg",
-      "./images/home/hallasan.jpg",
-      "./images/home/jirisan.jpg",
+      "./images/14_banner_hallasan.jpg",
+      "./images/14_banner_jirisan.jpg",
       "./images/14_mountain_1.jpg",
-      "./images/home/bukhansan.jpg"
+      "./images/14_banner_bukhansan.jpg"
     ]
   }
 }
