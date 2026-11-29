@@ -26,9 +26,9 @@
       const to = cards[i + 1];
       const fromImage = from.querySelector(".mountain-image");
       const toImage = to.querySelector(".mountain-image");
-      const x1 = from.offsetLeft + (i === 0 ? 0 : from.offsetWidth);
+      const x1 = from.offsetLeft + (i % 2 === 0 ? 0 : from.offsetWidth);
       const y1 = from.offsetTop + fromImage.offsetHeight / 2;
-      const x2 = to.offsetLeft + (i === 0 ? to.offsetWidth : 0);
+      const x2 = to.offsetLeft + (i % 2 === 0 ? to.offsetWidth : 0);
       const y2 = to.offsetTop + toImage.offsetHeight / 2;
       const dx = x2 - x1;
       const dy = y2 - y1;
@@ -86,14 +86,14 @@
         stage = 2;
         handleScroll();
       });
-    } else if (stage === 2 || stage === 5) {
-      const index = stage === 2 ? 0 : 1;
+    } else if (stage >= 2 && (stage - 2) % 3 === 0 && (stage - 2) / 3 < connections.length) {
+      const index = (stage - 2) / 3;
       if (connections[index].getBoundingClientRect().top >= threshold) return;
-      stage = index === 0 ? 3 : 6;
+      stage = 3 + index * 3;
       drawLine(index, function () {
-        stage = index === 0 ? 4 : 7;
+        stage = 4 + index * 3;
         revealCard(index + 1, function () {
-          stage = index === 0 ? 5 : 8;
+          stage = 5 + index * 3;
           // Recheck even after a fast scroll has stopped.
           handleScroll();
         });
@@ -103,7 +103,7 @@
 
   function finishMotion() {
     clearTimeout(timer);
-    stage = 8;
+    stage = 2 + connections.length * 3;
     for (let i = 0; i < cards.length; i++) {
       cards[i].style.opacity = 1;
       cards[i].style.transform = "none";

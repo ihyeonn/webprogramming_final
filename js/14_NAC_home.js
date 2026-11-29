@@ -6,7 +6,7 @@
   const backgrounds = document.querySelectorAll(".hero-background");
   const points = document.querySelectorAll(".point");
 
-  let currentScene = 0;
+  let currentScene = 1;
   let isAnimating = false;
 
   function updateNavigation(index) {
@@ -75,8 +75,8 @@
     });
   }
 
-  // changeScene(0)은 같은 장면이므로 초기 포인트는 직접 설정합니다.
-  updateNavigation(0);
+  // HTML과 동일하게 두 번째 장면에서 시작합니다.
+  updateNavigation(currentScene);
 
   // Animate the whole logo once when the page finishes loading.
   const logo = document.querySelector(".hero-logo");

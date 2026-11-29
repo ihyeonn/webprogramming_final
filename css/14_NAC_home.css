@@ -37,10 +37,10 @@ main > section {
 
 .midnight {
   background-image: url("../images/14_banner_midnight.jpg");
-  opacity: 1;
 }
 
 .morning {
+  opacity: 1;
   background-image: url("../images/14_banner_morning.jpg");
 }
 
@@ -66,7 +66,8 @@ main > section {
   align-items: flex-end;
   gap: 8px;
   opacity: 1;
-  z-index: 3;
+  z-index: 6;
+  pointer-events: none;
 }
 
 .hero-logo h1 {
@@ -361,7 +362,7 @@ main > section {
 .challenge .challenge-content {
   position: relative;
   margin-top: 64px;
-  aspect-ratio: 1258 / 1908;
+  aspect-ratio: 1258 / 3075;
 }
 .challenge .mountain-card {
   position: absolute;
@@ -369,8 +370,10 @@ main > section {
   z-index: 1;
 }
 .challenge .card-1 { right: 0; top: 0; }
-.challenge .card-2 { left: 0; top: 30.8700%; }
-.challenge .card-3 { right: 0; top: 61.1635%; }
+.challenge .card-2 { left: 0; top: 19.1545%; }
+.challenge .card-3 { right: 0; top: 37.9512%; }
+.challenge .card-4 { left: 0; top: 57.1057%; }
+.challenge .card-5 { right: 0; top: 75.9024%; }
 .challenge .mountain-image {
   position: relative;
   aspect-ratio: 560 / 651;
@@ -404,8 +407,10 @@ main > section {
 }
 .challenge .line-solid { width: 0; border-top-style: solid; border-top-color: #222; }
 /* Static connectors also work without JavaScript. JS refines their endpoints on resize. */
-.challenge .path-1 { left: 55.4849%; top: 17.0597%; width: 48.0902%; transform: rotate(103.186deg); }
-.challenge .path-2 { left: 44.5151%; top: 47.9298%; width: 47.2394%; transform: rotate(76.572deg); }
+.challenge .path-1 { left: 55.4849%; top: 10.5854%; width: 48.0902%; transform: rotate(103.186deg); }
+.challenge .path-2 { left: 44.5151%; top: 29.7398%; width: 47.2394%; transform: rotate(76.572deg); }
+.challenge .path-3 { left: 55.4849%; top: 48.5366%; width: 48.0902%; transform: rotate(103.186deg); }
+.challenge .path-4 { left: 44.5151%; top: 67.6911%; width: 47.2394%; transform: rotate(76.572deg); }
 @media (max-width: 700px) {
   .challenge { padding: 56px 24px 64px; }
   .challenge .challenge-label { font-size: 22px; margin-bottom: 20px; }
@@ -431,6 +436,8 @@ main > section {
 .gallery-photo { position: absolute; z-index: 1; display: block; width: 13.611%; aspect-ratio: 1; overflow: hidden; background: #39443e; }
 .gallery-photo-hanok { top: 22.011%; right: 3.75%; }
 .gallery-photo-jar { top: 72.849%; left: 5.625%; }
+.gallery-photo-ridge { top: 22.011%; right: 20%; }
+.gallery-photo-trail { top: 72.849%; left: 22%; }
 .gallery-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 250ms ease; }
 .gallery-word span { display: inline-block; transition: transform 0.3s ease-in-out; }
 /* Keep the edge-aligned words inside the canvas during hover. */
@@ -464,12 +471,16 @@ html.gallery-modal-open { overflow: hidden; }
   .gallery-header h2 { font-size: 22px; }
   .gallery-header p { margin-top: 20px; font-size: clamp(26px, 6.5vw, 40px); }
   .gallery-word { font-size: 12cqw; }
-  .gallery-word.share { top: 235px; left: 5%; }
-  .gallery-word.traditional { top: 380px; left: 3%; font-size: 10.8cqw; }
+  .gallery-word.share { top: 185px; left: 5%; }
+  .gallery-word.traditional { top: 420px; left: 3%; font-size: 10.8cqw; }
   .gallery-word.korea { top: 530px; right: 5%; }
   .gallery-photo { width: clamp(100px, 25%, 150px); }
-  .gallery-photo-hanok { top: 225px; right: 6%; }
+  .gallery-photo-hanok { top: 260px; right: 6%; }
   .gallery-photo-jar { top: 490px; left: 6%; }
+  .gallery-photo-ridge { top: 260px; right: calc(6% + clamp(100px, 25%, 150px) + 16px); }
+  .gallery-photo-trail { top: 490px; left: calc(6% + clamp(100px, 25%, 150px) + 16px); }
+  .gallery-word.korea { top: 610px; }
+  .gallery-canvas { min-height: 740px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery-photo img { transition: none; }

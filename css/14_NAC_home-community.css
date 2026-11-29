@@ -45,7 +45,8 @@
   flex-shrink: 0;
   width: 225px;
   height: 225px;
-  background: #ffe5e5;
+  background: #a7b7b1;
+  overflow: hidden;
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 .community .story-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
