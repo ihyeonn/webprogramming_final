@@ -43,7 +43,6 @@ article figure {
   display: flex;
   align-items: flex-end;
   height: 440px;
-  background: #777; /*나중에 이쁘게 수정하기!!!!!!!!!!*/
 }
 
 #top {
@@ -65,7 +64,25 @@ h3 {
 }
 
 /*-------배너--------*/
+#banner-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#banner-well {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  opacity: 0.4;
+}
 #banner-content {
+  position: relative;
   width: 100%;
   max-width: 1380px;
   margin: 0 10%;
