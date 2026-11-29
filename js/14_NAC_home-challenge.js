@@ -89,6 +89,8 @@ function initHomeChallenge() {
         stage = 2;
         handleScroll();
       });
+
+      //첫 카드를 보여준 후, 연결선과 다음 카드의 애니메이션을 3단계씩 반복
     } else if (stage >= 2 && (stage - 2) % 3 === 0 && (stage - 2) / 3 < connections.length) {
       const index = (stage - 2) / 3;
       if (connections[index].getBoundingClientRect().top >= threshold) return;
