@@ -24,7 +24,7 @@ header.innerHTML = `
   </header>
 `;
 
-// 다른 페이지의 전역 변수와 분리하고, 커뮤니티의 기존 저장 데이터를 사용합니다.
+// 바로 초기화 해주기
 (function initJigiMenu() {
   const menu = header.querySelector(".jigi-menu");
   const button = header.querySelector(".jigi-button");
@@ -36,6 +36,7 @@ header.innerHTML = `
   let failed = false;
   let closeTimer;
 
+  //localStorage에서 데이터를 읽어서 반환해주기 , try catch로 예외처리!!
   function readArray(key) {
     try {
       const value = JSON.parse(localStorage.getItem(key));
@@ -45,6 +46,7 @@ header.innerHTML = `
     }
   }
 
+  //산행 목록 정적으로 표시 생성, 
   function renderGroup(title, hikes, emptyMessage, message) {
     const section = document.createElement("section");
     section.className = "jigi-group";
@@ -92,7 +94,7 @@ header.innerHTML = `
     }
     renderGroup("내가 신청한 산행", applied,
       ids.length ? "신청한 산행 정보를 찾을 수 없어요. 내 활동을 확인해 주세요." : "아직 신청한 산행이 없어요. 새로운 지기를 만나보세요!", message);
-    // 모집글은 저장된 데이터를 읽기만 하므로 JSON 로딩 실패 시에도 표시합니다.
+    // 저장된 데이터를 읽기만 함 JSON 로딩 실패 시에도 표시된다
     renderGroup("내가 모집한 산행", created, "아직 올린 모집글이 없어요.");
   }
   function setOpen(open) {
@@ -111,7 +113,7 @@ header.innerHTML = `
     }, 160);
   });
   button.addEventListener("click", (event) => {
-    // 마우스로 호버한 직후 클릭해도 메뉴가 갑자기 닫히지 않습니다.
+    // 마우스로 호버한 직후 클릭해도 고정해주기
     if (event.detail > 0 && hover.matches) setOpen(true);
     else setOpen(panel.hidden);
   });
@@ -138,7 +140,6 @@ header.innerHTML = `
   panel.addEventListener("click", (event) => {
     if (event.target.closest("a")) setOpen(false);
   });
-  // Read current applications whenever the menu opens; community owns all writes.
   function openLinkedActivities() {
     if (window.location.hash !== "#my-activities") return;
     const activityButton = document.getElementById("myApplicationBtn");

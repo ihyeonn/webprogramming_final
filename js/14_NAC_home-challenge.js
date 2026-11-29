@@ -1,4 +1,3 @@
-// Keep Frame 3 variables separate from the home/header scripts.
 function initHomeChallenge() {
   const challenge = document.querySelector(".challenge");
   if (!challenge) return;
@@ -11,7 +10,7 @@ function initHomeChallenge() {
   let stage = 0;
   let timer;
 
-  // Use layout coordinates, unaffected by the card's reveal transform.
+  // 카드의 실제 배치 좌표를 기준으로 연결선 위치와 각도 계산해주기 (등장 효과로 움직인 위치는 제외)
   function positionConnections() {
     for (let i = 0; i < connections.length; i++) {
       const path = connections[i];
@@ -39,7 +38,7 @@ function initHomeChallenge() {
     }
   }
 
-  // setTimeout repeats DOM updates; elapsed time keeps the duration consistent.
+  // 경과 시간으로 진행률을 계산해서 애니메이션 공통 실행해주기 (끝나면 다음 동작 실행)
   function animate(duration, update, complete) {
     const start = Date.now();
     function tick() {
@@ -51,6 +50,7 @@ function initHomeChallenge() {
     tick();
   }
 
+  // 투명도와 세로 위치를 바꿔서 산행 카드가 아래에서 서서히 나타나게 해주기
   function revealCard(index, complete) {
     animate(800, function (progress) {
       cards[index].style.opacity = progress;
@@ -58,12 +58,14 @@ function initHomeChallenge() {
     }, complete);
   }
 
+  // 선 너비를 0%에서 100%까지 늘려서 연결선 그려주기
   function drawLine(index, complete) {
     animate(1000, function (progress) {
       lines[index].style.width = progress * 100 + "%";
     }, complete);
   }
 
+  // 스크롤 위치에 따라 이미지를 위아래로 움직여서 패럴랙스 효과 주기
   function updateParallax() {
     for (let i = 0; i < images.length; i++) {
       const rect = images[i].parentElement.getBoundingClientRect();
@@ -76,6 +78,7 @@ function initHomeChallenge() {
     }
   }
 
+  // 화면에 들어온 위치와 진행 단계를 확인해서 카드 등장 → 연결선 → 다음 카드 순서로 실행해주기
   function handleScroll() {
     if (motion.matches) return;
     updateParallax();
@@ -101,6 +104,7 @@ function initHomeChallenge() {
     }
   }
 
+  // 실행 중인 타이머를 멈추고 카드와 연결선을 완성 상태로 표시해서 애니메이션 생략
   function finishMotion() {
     clearTimeout(timer);
     stage = 2 + connections.length * 3;
@@ -112,6 +116,7 @@ function initHomeChallenge() {
     for (let i = 0; i < lines.length; i++) lines[i].style.width = "100%";
   }
 
+  // 연결선 위치와 카드 초기 상태를 설정하고 스크롤·화면 크기 변경 등의 이벤트 등록해주기
   function initChallenge() {
     positionConnections();
     if (motion.matches) finishMotion();

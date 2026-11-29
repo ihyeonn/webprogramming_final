@@ -1,4 +1,3 @@
-// Frame 6 전용: 다른 홈 스크립트와 변수를 분리합니다.
 function initHomeCommunity() {
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -10,7 +9,7 @@ function initHomeCommunity() {
     const groupWidth = group.offsetWidth;
     if (groupWidth === 0) return;
 
-    // 이동 범위는 -groupWidth ~ 0: 화면 너비에 묶음 하나를 더 확보합니다.
+    // 화면 너비에 묶음 하나를 더 확보합니다.
     function fillTrack() {
       const required = Math.ceil(container.clientWidth / groupWidth) + 1;
       while (track.children.length < required) {
@@ -27,7 +26,7 @@ function initHomeCommunity() {
 
     let position = startPosition;
     let isPaused = container.matches(":hover");
-    const speed = 0.6; // 20ms마다 0.6px → 초당 약 30px
+    const speed = 0.6; 
     track.style.transform = `translateX(${position}px)`;
 
     setInterval(function () {

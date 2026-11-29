@@ -70,14 +70,9 @@ console.log("JS 정상 실행됨");
     points[i].addEventListener("mouseover", function () {
       changeScene(i);
     });
-
-    // 모바일 터치와 키보드 버튼 실행도 지원합니다.
-    points[i].addEventListener("click", function () {
-      changeScene(i);
-    });
   }
 
-  // HTML과 동일하게 두 번째 장면에서 시작합니다.
+  // 두 번째 장면에서 시작
   updateNavigation(currentScene);
 
   // Animate the whole logo once when the page finishes loading.
