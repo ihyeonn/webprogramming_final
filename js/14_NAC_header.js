@@ -4,7 +4,7 @@ header.innerHTML = `
   <header class="header">
     <div class="header-inner">
 
-      <a href="./14_NAC_home.html" class="logo">NAC</a>
+      <a href="./14_NAC_home.html" class="logo">NAC<img class="header-red-dot" src="./images/14_banner_redpoint.svg" width="8" height="8" alt="" aria-hidden="true" /></a>
 
       <nav class="nav">
         <a href="./14_NAC_challenge.html">챌린지</a>
