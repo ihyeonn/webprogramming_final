@@ -18,6 +18,10 @@
 }
 
 .header .logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  flex-shrink: 0;
   font-size: 24px;
   font-weight: 700;
   color: #111827;
@@ -41,6 +45,13 @@
   opacity: 0.6;
 }
 
+.header .header-red-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+}
+
 .header .login-btn {
   display: flex;
   align-items: center;
@@ -62,6 +73,11 @@
 }
 
 @media (max-width: 600px) {
+    .header .header-red-dot {
+    width: 7px;
+    height: 7px;
+  }
+
   .header .nav {
     gap: 12px;
   }
