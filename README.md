@@ -17,7 +17,6 @@ webprogramming_final/
 │
 ├── css/                           # 페이지 및 영역별 스타일
 │   ├── 14_NAC_home.css
-│   ├── 14_NAC_home-*.css           # 메인 페이지 영역별 스타일
 │   ├── 14_NAC_challenge.css
 │   ├── 14_NAC_community.css
 │   ├── 14_NAC_gallery-magazine.css
@@ -26,8 +25,6 @@ webprogramming_final/
 │
 ├── js/                            # 페이지별 기능 및 이벤트 처리
 │   ├── 14_NAC_home.js
-│   ├── 14_NAC_home-data.js         # 메인 페이지 데이터 로딩
-│   ├── 14_NAC_home-*.js            # 메인 페이지 영역별 기능
 │   ├── 14_NAC_challenge.js
 │   ├── 14_NAC_community.js
 │   ├── 14_NAC_gallery-magazine.js
